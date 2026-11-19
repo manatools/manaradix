@@ -21,7 +21,10 @@ surfaces problems exactly when they need attention.
   (clicking the notification opens the GUI).
 - **Disk space monitoring** — notifies when a Btrfs filesystem drops
   below the warn threshold (default 85 % used) and again, more urgently,
-  below the critical threshold (default 95 %).
+  below the critical threshold (default 95 %).  The same check warns
+  when the free *metadata* space needed to delete snapshots is running
+  out, before removal becomes impossible — see
+  [Safe snapshot removal](removal-safety.md).
 - **Device health monitoring** — watches the five btrfs error counters
   (`device stats`) and, when UDisks2 provides SMART data, the SMART
   health state and the SATA link up/down cycles of every drive.  The
@@ -157,6 +160,8 @@ elevates.
 |---|---|---|
 | free space below warn | `Free space below 85% on /` | normal |
 | free space below critical | `Free space below 95% on /` | **critical** |
+| metadata room for removals low | `Space for snapshot removal is running out on /` | normal |
+| metadata room for removals exhausted | `Snapshot removal may fail on /` | **critical** |
 | btrfs error counters | `N corruption, N generation errors recorded by btrfs.` | critical |
 | SMART failing | `SMART health failing on /dev/sda` | **critical** |
 | SATA link up/down cycles | `SATA link up/down cycles: N on /dev/sda` | critical |

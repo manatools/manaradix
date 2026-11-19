@@ -2,277 +2,287 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the manaradix package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # Dennis Holierhoek <dennis.hh@hotmail.com>, 2026
 # dragnadh, 2026
 # Marja van Waes, 2026
 # Yuri Chornoivan <yurchor@ukr.net>, 2026
 # Marc Laan, 2026
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 19:06+0100\n"
+"POT-Creation-Date: 2026-11-19 14:20+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
 "Last-Translator: Marc Laan, 2026\n"
 "Language-Team: Dutch (https://app.transifex.com/MageiaLinux/teams/9361/nl/)\n"
+"Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: manaradix/module.py:298
+#: manaradix/module.py:302
 #, python-format
 msgid "Path to config file (default: %(default)s)"
 msgstr "Pad naar configuratie-bestand (standaard: %(default)s)"
 
-#: manaradix/module.py:631
+#: manaradix/module.py:640
 #, python-format
 msgid "Created snapshot: %s"
 msgstr "Snapshot gemaakt: %s"
 
-#: manaradix/module.py:632
+#: manaradix/module.py:641
 #, python-format
 msgid "  Subvolume:   %s"
 msgstr "  Subvolume:   %s"
 
-#: manaradix/module.py:633
+#: manaradix/module.py:642
 #, python-format
 msgid "  Path:        %s"
 msgstr "  Pad:        %s"
 
-#: manaradix/module.py:634
+#: manaradix/module.py:643
 #, python-format
 msgid "  Type:        %s"
 msgstr "  Type:        %s"
 
-#: manaradix/module.py:636
+#: manaradix/module.py:645
 #, python-format
 msgid "  Schedule:    %s"
 msgstr "  Schema:    %s"
 
-#: manaradix/module.py:638
+#: manaradix/module.py:647
 #, python-format
 msgid "  Description: %s"
 msgstr "  Beschrijving: %s"
 
-#: manaradix/module.py:695
+#: manaradix/module.py:704
 msgid "No snapshots found."
 msgstr "Geen snapshot gevonden."
 
-#: manaradix/module.py:727
+#: manaradix/module.py:731
+#, python-format
+msgid "Warning: %s"
+msgstr ""
+
+#: manaradix/module.py:741
+#, python-format
+msgid "Not deleting snapshot %s; use --force to try anyway."
+msgstr ""
+
+#: manaradix/module.py:757
 #, python-format
 msgid "Deleted snapshot: %s"
 msgstr "Snapshot verwijderd: %s"
 
-#: manaradix/module.py:767
+#: manaradix/module.py:797
 #, python-format
 msgid "[DRY RUN] Would delete %d snapshot(s):"
 msgstr "[PROEFDRAAIEN] Zou %d snapshot(s) verwijderen:"
 
-#: manaradix/module.py:771
+#: manaradix/module.py:801
 #, python-format
 msgid "[DRY RUN] Nothing to prune (%d kept, 0 excess)."
 msgstr "[PROEFDRAAIEN] Niets te snoeien (%d behouden, 0 overtollig."
 
-#: manaradix/module.py:773
+#: manaradix/module.py:803
 #, python-format
 msgid "Pruned %d snapshot(s):"
 msgstr "Gesnoeide %d snapshot(s):"
 
-#: manaradix/module.py:777
+#: manaradix/module.py:807
 #, python-format
 msgid "Nothing to prune (%d kept, no excess)."
 msgstr "Niets te snoeien (%d behouden, geen overtolligheden)."
 
-#: manaradix/module.py:792
+#: manaradix/module.py:822
 msgid "Setup not needed: snapshots or policies already exist."
 msgstr "Instelling niet nodig: snapshots of beleidsregels bestaan ​​al."
 
-#: manaradix/module.py:797
+#: manaradix/module.py:827
 msgid "Setup needed, but no btrfs filesystem was found on this system."
 msgstr ""
 "Installatie vereist, maar er is geen btrfs-bestandssysteem op dit systeem "
 "gevonden."
 
-#: manaradix/module.py:802
+#: manaradix/module.py:832
 msgid "Setup needed: no snapshots and no snapshot policies are configured."
 msgstr ""
 "Configuratie vereist: er zijn geen snapshots en geen snapshot-beleidsregels "
 "ingesteld."
 
-#: manaradix/module.py:803
+#: manaradix/module.py:833
 #, python-format
 msgid "Detected role: %s"
 msgstr "Aangetroffen rol: %s"
 
-#: manaradix/module.py:805 manaradix/module.py:853
+#: manaradix/module.py:835 manaradix/module.py:883
 #: manaradix/core/setup_wizard.py:263 manaradix/ui/pages/setup.py:90
 msgid "No setup profiles are available on this system."
 msgstr "Er zijn geen configuratieprofielen beschikbaar op dit systeem."
 
-#: manaradix/module.py:807
+#: manaradix/module.py:837
 #, python-format
 msgid "Default profile: %s"
 msgstr "Standaard profiel: %s"
 
-#: manaradix/module.py:808
+#: manaradix/module.py:838
 msgid "Run 'manaradix setup apply' to apply it."
 msgstr "Voer 'manaradix setup apply' uit om het toe te passen."
 
-#: manaradix/module.py:823
+#: manaradix/module.py:853
 #, python-format
 msgid "[DRY RUN] Would apply the setup profile %s:"
 msgstr "[PROEFDRAAIEN] Zou het instellingenprofiel toepassen%s:"
 
-#: manaradix/module.py:825
+#: manaradix/module.py:855
 #, python-format
 msgid "Applied the setup profile %s:"
 msgstr "Toegepast instellingenprofiel %s:"
 
-#: manaradix/module.py:830
+#: manaradix/module.py:860
 #, python-format
 msgid "  %s: %s (retention: %s)"
 msgstr "  %s: %s (behoud: %s)"
 
-#: manaradix/module.py:837
+#: manaradix/module.py:867
 msgid "would be installed"
 msgstr "zou worden geïnstalleerd"
 
-#: manaradix/module.py:839
+#: manaradix/module.py:869
 msgid "not available"
 msgstr "niet beschikbaar"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "installed"
 msgstr "geïnstalleerd"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "not installed"
 msgstr "niet geïnstalleerd"
 
-#: manaradix/module.py:843
+#: manaradix/module.py:873
 #, python-format
 msgid "  GRUB recovery menu: %s"
 msgstr "  GRUB herstel-menu: %s"
 
-#: manaradix/module.py:856
+#: manaradix/module.py:886
 msgid "Available setup profiles:"
 msgstr "Beschibare instellings-profielen:"
 
-#: manaradix/module.py:879
+#: manaradix/module.py:909
 msgid "No activities are configured."
 msgstr "Geen activiteiten ingesteld."
 
-#: manaradix/module.py:882
+#: manaradix/module.py:912
 msgid "Activity status:"
 msgstr "Activiteiten-status:"
 
-#: manaradix/module.py:886 manaradix/ui/pages/dashboard.py:513
+#: manaradix/module.py:916 manaradix/ui/pages/dashboard.py:542
 #: manaradix/ui/pages/triggers.py:313
 msgid "never"
 msgstr "nooit"
 
-#: manaradix/module.py:888 manaradix/ui/pages/dashboard.py:515
+#: manaradix/module.py:918 manaradix/ui/pages/dashboard.py:544
 #: manaradix/ui/pages/triggers.py:316
 #, python-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: manaradix/module.py:946
+#: manaradix/module.py:976
 msgid "The manaradix D-Bus service is running."
 msgstr "De manaradix D-Bus service draait."
 
-#: manaradix/module.py:950
+#: manaradix/module.py:980
 msgid ""
-"The manaradix D-Bus service is not running; it starts automatically on first"
-" use."
+"The manaradix D-Bus service is not running; it starts automatically on first "
+"use."
 msgstr ""
 "De manaradix D-Bus service draait niet; hij start automatisch bij eerste "
 "gebruik."
 
-#: manaradix/module.py:969
+#: manaradix/module.py:999
 msgid "The manaradix tray applet is running."
 msgstr "Het manaradix systeemvak-applet draait."
 
-#: manaradix/module.py:973
+#: manaradix/module.py:1003
 msgid ""
 "The manaradix tray applet is not running; it starts automatically at login."
 msgstr ""
 "Het manaradix systeemvak-applet draait niet; hij start automatisch tijdens "
 "login."
 
-#: manaradix/module.py:1021
+#: manaradix/module.py:1051
 #, python-format
 msgid "Status: %s"
 msgstr "Status: %s"
 
-#: manaradix/module.py:1023
+#: manaradix/module.py:1053
 #, python-format
 msgid "Last started: %s"
 msgstr "Laatste keer gestart: %s"
 
-#: manaradix/module.py:1025
+#: manaradix/module.py:1055
 #, python-format
 msgid "Last finished: %s"
 msgstr "Laatste keer geëindigd: %s"
 
-#: manaradix/module.py:1027
+#: manaradix/module.py:1057
 #, python-format
 msgid "Last error: %s"
 msgstr "Laatst opgetreden fout: %s"
 
-#: manaradix/module.py:1038
+#: manaradix/module.py:1068
 msgid "No usage data available. Run 'manaradix usage collect' first."
 msgstr ""
 "Geen gebruiksgegevens beschikbaar. Voer eerst 'manaradix usage collect' uit."
 
-#: manaradix/module.py:1041
+#: manaradix/module.py:1071
 msgid "Snapshot disk usage (last collected):"
 msgstr "Schijfgebruik van snapshot (laatst verzameld):"
 
-#: manaradix/module.py:1076
+#: manaradix/module.py:1106
 #, python-format
 msgid "ID:          %s"
 msgstr "ID:          %s"
 
-#: manaradix/module.py:1077
+#: manaradix/module.py:1107
 #, python-format
 msgid "Subvolume:   %s"
 msgstr "Subvolume:   %s"
 
-#: manaradix/module.py:1078
+#: manaradix/module.py:1108
 #, python-format
 msgid "Path:        %s"
 msgstr "Pad:        %s"
 
-#: manaradix/module.py:1079
+#: manaradix/module.py:1109
 #, python-format
 msgid "Date:        %s"
 msgstr "Datum:        %s"
 
-#: manaradix/module.py:1080
+#: manaradix/module.py:1110
 #, python-format
 msgid "Type:        %s"
 msgstr "Type:        %s"
 
-#: manaradix/module.py:1081
+#: manaradix/module.py:1111
 #, python-format
 msgid "Read-only:   %s"
 msgstr "Alleen-lezen:   %s"
 
-#: manaradix/module.py:1082
+#: manaradix/module.py:1112
 #, python-format
 msgid "Schedule:    %s"
 msgstr "Schema:    %s"
 
-#: manaradix/module.py:1083
+#: manaradix/module.py:1113
 #, python-format
 msgid "Description: %s"
 msgstr "Beschrijving: %s"
@@ -344,8 +354,8 @@ msgstr "IO fouten op %s"
 msgid ""
 "%(write)d write, %(read)d read, %(flush)d flush errors recorded by btrfs."
 msgstr ""
-"%(write)d schrijf, %(read)d lees, %(flush)d door btrfs geregistreerde fouten"
-" wissen."
+"%(write)d schrijf, %(read)d lees, %(flush)d door btrfs geregistreerde fouten "
+"wissen."
 
 #: manaradix/core/health.py:247
 msgid "Inspect the device, cabling, and enclosure."
@@ -459,8 +469,7 @@ msgstr "Teveel snapshots o %s (kiosk)"
 #, python-format
 msgid "Kiosk profiles keep at most %(max)d snapshots; %(count)d exist."
 msgstr ""
-"Kiosk-profielen bewaren maximaal %(max)d snapshots; %(count)d bestaan er "
-"nu.."
+"Kiosk-profielen bewaren maximaal %(max)d snapshots; %(count)d bestaan er nu.."
 
 #: manaradix/core/health.py:465
 msgid "Delete the oldest snapshots and keep the last good state."
@@ -492,6 +501,35 @@ msgstr "%(count)d snapshots, oudste van %(date)s."
 #: manaradix/core/health.py:513
 msgid "Delete the old ones, or extend the retention policy."
 msgstr "Verwijder de oudste, of verruim het bewaarbeleid."
+
+#: manaradix/core/removal_safety.py:178
+#, python-format
+msgid "Snapshot removal may fail on %s"
+msgstr ""
+
+#: manaradix/core/removal_safety.py:180
+#, python-format
+msgid "Space for snapshot removal is running out on %s"
+msgstr ""
+
+#: manaradix/core/removal_safety.py:189
+#, python-format
+msgid ""
+"Removing a snapshot needs free metadata space to merge it back into the "
+"filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
+"%(unallocated)s unallocated)."
+msgstr ""
+
+#: manaradix/core/removal_safety.py:203
+msgid ""
+"Free space first: delete large files that no snapshot references, or run a "
+"filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
+"space."
+msgstr ""
+
+#: manaradix/core/removal_safety.py:209
+msgid "Remove old snapshots now, while it is still possible."
+msgstr ""
 
 #: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
 msgid "Boot snapshots are not available: the root filesystem is not btrfs."
@@ -527,8 +565,8 @@ msgstr "Ombekend instellingen-profiel: %s"
 #: manaradix/core/setup_wizard.py:270
 #, python-format
 msgid ""
-"The %s profile does not apply to this system: no btrfs subvolume matches its"
-" policies."
+"The %s profile does not apply to this system: no btrfs subvolume matches its "
+"policies."
 msgstr ""
 "Het %s profiel is niet van toepassing op dit systeem: geen enkel btrfs-"
 "subvolume voldoet aan de bijbehorende beleidsregels."
@@ -556,8 +594,8 @@ msgid ""
 "subvolumes, a boot-time recovery point and the GRUB recovery menu."
 msgstr ""
 "Regelmatige snapshots per uur met een lange bewaartermijn, extra dekking "
-"voor gegevens-subvolumes, een herstelpunt voor het opstartmoment en het "
-"GRUB-herstelmenu."
+"voor gegevens-subvolumes, een herstelpunt voor het opstartmoment en het GRUB-"
+"herstelmenu."
 
 #: manaradix/core/template_strings.py:28
 msgid "Kiosk"
@@ -565,37 +603,37 @@ msgstr "Kiosk"
 
 #: manaradix/core/template_strings.py:30
 msgid ""
-"Minimal setup for a single-purpose device: a snapshot at every boot with the"
-" GRUB recovery menu, no periodic snapshots."
+"Minimal setup for a single-purpose device: a snapshot at every boot with the "
+"GRUB recovery menu, no periodic snapshots."
 msgstr ""
-"Minimale instellingen voor een apparaat met één specifiek doel: een snapshot"
-" bij elke opstart met het GRUB-herstelmenu, geen periodieke snapshots."
+"Minimale instellingen voor een apparaat met één specifiek doel: een snapshot "
+"bij elke opstart met het GRUB-herstelmenu, geen periodieke snapshots."
 
-#: manaradix/dbus/service.py:94
+#: manaradix/dbus/service.py:95
 #, python-format
 msgid "Unknown method: %s"
 msgstr "Onbekende methode: %s"
 
-#: manaradix/dbus/service.py:100
+#: manaradix/dbus/service.py:101
 #, python-format
 msgid "Unhandled method: %s"
 msgstr "Niet-afgehandelde methode: %s"
 
-#: manaradix/dbus/service.py:124
+#: manaradix/dbus/service.py:125
 #, python-format
 msgid "Snapshot not found: %s"
 msgstr "Snapshot niet gevonden: %s"
 
-#: manaradix/dbus/service.py:134
+#: manaradix/dbus/service.py:135
 #, python-format
 msgid "Invalid snapshot type: %s"
 msgstr "Ongeldig snapshot type: %s"
 
-#: manaradix/dbus/wire.py:1038
+#: manaradix/dbus/wire.py:1048
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr "fout: 'manaradix dbus serve' moet draaien als root (system service)."
 
-#: manaradix/dbus/wire.py:1054
+#: manaradix/dbus/wire.py:1064
 msgid "error: the manaradix D-Bus service is already running."
 msgstr "fout: de manaradix D-Bus service draait reeds."
 
@@ -618,10 +656,8 @@ msgid "Open manaradix"
 msgstr "Open manaradix"
 
 #: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
-msgid ""
-"Btrfs snapshot, subvolume, and filesystem management utility for Linux"
-msgstr ""
-"Btrfs-snapshot, -subvolume, en bestandssysteem-gereedschap voor Linux"
+msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
+msgstr "Btrfs-snapshot, -subvolume, en bestandssysteem-gereedschap voor Linux"
 
 #: manaradix/tray/dbus_menu.py:70
 msgid "Check now"
@@ -636,7 +672,7 @@ msgstr "Info"
 msgid "Quit"
 msgstr "Afsluiten"
 
-#: manaradix/ui/renderer.py:343
+#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
 msgid "(no data)"
 msgstr "(geen gegevens)"
 
@@ -647,10 +683,10 @@ msgid ""
 "Software Foundation, either version 2 of the License, or (at your option) "
 "any later version."
 msgstr ""
-"Manaradix is ​​vrije software: u mag het verspreiden en/of aanpassen onder "
-"de voorwaarden van de GNU General Public License, zoals gepubliceerd door de"
-" Free Software Foundation; ofwel versie 2 van de licentie, of (naar uw "
-"keuze) een latere versie."
+"Manaradix is ​​vrije software: u mag het verspreiden en/of aanpassen onder de "
+"voorwaarden van de GNU General Public License, zoals gepubliceerd door de "
+"Free Software Foundation; ofwel versie 2 van de licentie, of (naar uw keuze) "
+"een latere versie."
 
 #: manaradix/ui/pages/about.py:75
 #, python-format
@@ -712,98 +748,106 @@ msgstr "Btrfs Bestandssystemen"
 msgid "No btrfs filesystems found."
 msgstr "Geen btrfs bestandssystemen gevonden."
 
-#: manaradix/ui/pages/dashboard.py:229 manaradix/ui/pages/dashboard.py:309
+#: manaradix/ui/pages/dashboard.py:229 manaradix/ui/pages/dashboard.py:298
 msgid "Filesystem"
 msgstr "Bestandssysteem"
 
-#: manaradix/ui/pages/dashboard.py:281
-msgid "Data"
-msgstr "Data"
-
-#: manaradix/ui/pages/dashboard.py:282
-msgid "Metadata"
-msgstr "Metadata"
-
-#: manaradix/ui/pages/dashboard.py:283
-msgid "System"
-msgstr "Systeem"
-
-#: manaradix/ui/pages/dashboard.py:303 manaradix/ui/pages/dashboard.py:323
+#: manaradix/ui/pages/dashboard.py:306
 msgid "Internal Filesystem Usage"
 msgstr "Intern bestandssysteem-gebruik"
 
-#: manaradix/ui/pages/dashboard.py:348
+#: manaradix/ui/pages/dashboard.py:321
+msgid "Data"
+msgstr "Data"
+
+#: manaradix/ui/pages/dashboard.py:322
+msgid "Metadata"
+msgstr "Metadata"
+
+#: manaradix/ui/pages/dashboard.py:323
+msgid "System"
+msgstr "Systeem"
+
+#: manaradix/ui/pages/dashboard.py:337
+msgid "Allocated, unused"
+msgstr ""
+
+#: manaradix/ui/pages/dashboard.py:345
+msgid "Unallocated"
+msgstr ""
+
+#: manaradix/ui/pages/dashboard.py:377
 msgid "Collecting usage data..."
 msgstr "Gebruiksgegevens verzamelen..."
 
-#: manaradix/ui/pages/dashboard.py:350
+#: manaradix/ui/pages/dashboard.py:379
 #, python-format
 msgid "Last updated: %s"
 msgstr "Laatste opwaardering: %s"
 
-#: manaradix/ui/pages/dashboard.py:354
+#: manaradix/ui/pages/dashboard.py:383
 #, python-format
 msgid "Last collection failed: %s"
 msgstr "Laatste mislukte ophaalmoment: %s"
 
-#: manaradix/ui/pages/dashboard.py:356
+#: manaradix/ui/pages/dashboard.py:385
 msgid "No usage data collected yet"
 msgstr "Nog geen gebruiksgegevens opgehaald"
 
-#: manaradix/ui/pages/dashboard.py:379
+#: manaradix/ui/pages/dashboard.py:408
 msgid "Snapshot Usage"
 msgstr "Snapshot-gebruik"
 
-#: manaradix/ui/pages/dashboard.py:391
+#: manaradix/ui/pages/dashboard.py:420
 msgid "Force Usage Data Update"
 msgstr "Dwing tot vernieuwing van gebruiksgegevens"
 
-#: manaradix/ui/pages/dashboard.py:401 manaradix/ui/pages/dashboard.py:409
+#: manaradix/ui/pages/dashboard.py:430 manaradix/ui/pages/dashboard.py:438
 msgid "Recent Snapshots"
 msgstr "Recente Snapshots"
 
-#: manaradix/ui/pages/dashboard.py:404
+#: manaradix/ui/pages/dashboard.py:433
 msgid "No snapshots yet."
 msgstr "Nog geen snapshots tot nog toe."
 
-#: manaradix/ui/pages/dashboard.py:440 manaradix/ui/pages/dashboard.py:447
+#: manaradix/ui/pages/dashboard.py:469 manaradix/ui/pages/dashboard.py:476
 msgid "Active Policies"
 msgstr "Actief Beleid"
 
-#: manaradix/ui/pages/dashboard.py:443
+#: manaradix/ui/pages/dashboard.py:472
 msgid "No active policies."
 msgstr "Geen actief beleid."
 
-#: manaradix/ui/pages/dashboard.py:488
+#: manaradix/ui/pages/dashboard.py:517
 msgid "Activity Status"
 msgstr "Status van activiteiten"
 
-#: manaradix/ui/pages/dashboard.py:521
+#: manaradix/ui/pages/dashboard.py:550
 msgid "Quick Actions"
 msgstr "Snelle acties"
 
-#: manaradix/ui/pages/dashboard.py:528
+#: manaradix/ui/pages/dashboard.py:557
 msgid "Create Snapshot"
 msgstr "Maak een snapshot"
 
-#: manaradix/ui/pages/dashboard.py:533 manaradix/ui/pages/settings.py:164
+#: manaradix/ui/pages/dashboard.py:562 manaradix/ui/pages/settings.py:164
 msgid "Start Scrub"
 msgstr "Start Scrub"
 
-#: manaradix/ui/pages/dashboard.py:538 manaradix/ui/pages/triggers.py:238
+#: manaradix/ui/pages/dashboard.py:567 manaradix/ui/pages/triggers.py:238
 msgid "Refresh"
 msgstr "Ververs"
 
-#: manaradix/ui/pages/dashboard.py:647
+#: manaradix/ui/pages/dashboard.py:676
 #, python-format
 msgid "%s (property)"
 msgstr "%s (eigenschap)"
 
-#: manaradix/ui/pages/dashboard.py:648
+#: manaradix/ui/pages/dashboard.py:677
 msgid "off"
 msgstr "uit"
 
-#: manaradix/ui/pages/dashboard.py:667
+#: manaradix/ui/pages/dashboard.py:696
 #, python-format
 msgid "%d (+%d snapshots)"
 msgstr "%d (+%d snapshots)"
@@ -1044,8 +1088,8 @@ msgstr ""
 
 #: manaradix/ui/pages/setup.py:121
 msgid ""
-"No snapshots or snapshot policies are configured yet. Choose a setup profile"
-" for this system and apply it:"
+"No snapshots or snapshot policies are configured yet. Choose a setup profile "
+"for this system and apply it:"
 msgstr ""
 "Er zijn nog geen snapshots of snapshot-beleidsregels ingesteld. Kies een "
 "instellings-profiel voor dit systeem en pas dat toe:"
@@ -1066,7 +1110,7 @@ msgstr "Pas Instellingen toe"
 msgid "Skip"
 msgstr "Sla over"
 
-#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:64
+#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:95
 #: manaradix/ui/pages/triggers.py:224
 msgid "Actions"
 msgstr "Acties"
@@ -1107,84 +1151,109 @@ msgstr "GRUB herstel-menu: %s"
 msgid "Setup Applied"
 msgstr "Instellingen toegepast"
 
-#: manaradix/ui/pages/snapshots.py:31 manaradix/ui/pages/snapshots.py:103
+#: manaradix/ui/pages/snapshots.py:36 manaradix/ui/pages/snapshots.py:134
 msgid "Snapshots"
 msgstr "Snapshots"
 
-#: manaradix/ui/pages/snapshots.py:54
+#: manaradix/ui/pages/snapshots.py:62
 msgid "Error"
 msgstr "Fout"
 
-#: manaradix/ui/pages/snapshots.py:58
+#: manaradix/ui/pages/snapshots.py:66
 #, python-format
 msgid "Error: %s"
 msgstr "Fout: %s"
 
-#: manaradix/ui/pages/snapshots.py:70
+#: manaradix/ui/pages/snapshots.py:86
+#, python-format
+msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:92
+msgid "Warning"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:101
 msgid "Target"
 msgstr "Doel"
 
-#: manaradix/ui/pages/snapshots.py:77
+#: manaradix/ui/pages/snapshots.py:108
 msgid "Create Snapshot…"
 msgstr "Maak een snapshot..."
 
-#: manaradix/ui/pages/snapshots.py:82
+#: manaradix/ui/pages/snapshots.py:113
 msgid "Delete Selected"
 msgstr "Geselecteerde verwijderen"
 
-#: manaradix/ui/pages/snapshots.py:87
+#: manaradix/ui/pages/snapshots.py:118
 msgid "Restore Selected"
 msgstr "Selecteer Herstellen"
 
-#: manaradix/ui/pages/snapshots.py:92
+#: manaradix/ui/pages/snapshots.py:123
 msgid "Browse Selected"
 msgstr "Geselecteerde onderwerpen bekijken"
 
-#: manaradix/ui/pages/snapshots.py:97
+#: manaradix/ui/pages/snapshots.py:128
 msgid "Export Selected"
 msgstr "Het geselecteerde exporteren"
 
-#: manaradix/ui/pages/snapshots.py:128
+#: manaradix/ui/pages/snapshots.py:159
+msgid "Delete"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:163
+msgid "Restore"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:168
+msgid "Browse"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:172
+msgid "Export"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:180
 msgid "Filters"
 msgstr "Filters"
 
-#: manaradix/ui/pages/snapshots.py:132
+#: manaradix/ui/pages/snapshots.py:184
 msgid "Subvolume"
 msgstr "Subvolume"
 
-#: manaradix/ui/pages/snapshots.py:139
+#: manaradix/ui/pages/snapshots.py:191
 msgid "Type"
 msgstr "Type"
 
-#: manaradix/ui/pages/snapshots.py:152
+#: manaradix/ui/pages/snapshots.py:204
 #, python-format
 msgid "Snapshot Detail: %s"
 msgstr "Snapshot Detail: %s"
 
-#: manaradix/ui/pages/snapshots.py:154
+#: manaradix/ui/pages/snapshots.py:206
 #, python-format
 msgid "Path: %s"
 msgstr "Pad: %s"
 
-#: manaradix/ui/pages/snapshots.py:155
+#: manaradix/ui/pages/snapshots.py:207
 #, python-format
 msgid "Date: %s"
 msgstr "Datum: %s"
 
-#: manaradix/ui/pages/snapshots.py:156
+#: manaradix/ui/pages/snapshots.py:208
 #, python-format
 msgid "Read-only: %s"
 msgstr "Alleen-lezen: %s"
 
-#: manaradix/ui/pages/snapshots.py:159
+#: manaradix/ui/pages/snapshots.py:211
 msgid "Update Description"
 msgstr "Bijwerkings-beschrijving"
 
-#: manaradix/ui/pages/snapshots.py:164
+#: manaradix/ui/pages/snapshots.py:216
 msgid "New description"
 msgstr "Nieuwe beschrijving"
 
-#: manaradix/ui/pages/snapshots.py:209
+#: manaradix/ui/pages/snapshots.py:276
 #, python-format
 msgid "Snapshot not found on disk: %s"
 msgstr "Snapshot niet gevonden op disk: %s"

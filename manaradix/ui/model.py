@@ -98,6 +98,7 @@ class Widget:
         selectable: bool = False,
         on_select: Callable[[dict[str, Any]], None] | None = None,
         selected_row: dict[str, Any] | None = None,
+        context_menu: list[dict[str, Any] | None] | None = None,
     ) -> dict[str, Any]:
         """Multi-column table of rows; renders as a YUI ``YTable`` with a
         ``YTableHeader``.
@@ -117,6 +118,13 @@ class Widget:
                 highlight would otherwise be wiped with the old widget).
                 Pass the row's natural key (e.g. ``{"ID": id}``), not the
                 full row, so the match stays stable across state changes.
+            context_menu: Row context menu (right-click, F2 in text
+                mode): a list of :meth:`menu_item` descriptors, ``None``
+                for a separator.  The clicked row is selected (and
+                ``on_select`` called) before the menu opens, so the
+                item callbacks act on the page's current selection.
+                Ignored on python-manatools releases without context
+                menus — keep every action reachable from a button too.
 
         Returns:
             The widget descriptor dict (``widget`` kind ``"tree"``).
@@ -128,7 +136,27 @@ class Widget:
             "selectable": selectable,
             "on_select": on_select,
             "selected_row": selected_row,
+            "context_menu": list(context_menu or []),
         }
+
+    @staticmethod
+    def menu_item(
+        *,
+        label: str,
+        callback: Callable[[], None] | None = None,
+        enabled: bool = True,
+    ) -> dict[str, Any]:
+        """One entry of a :meth:`tree` context menu.
+
+        Args:
+            label: The entry text (``&`` marks the shortcut letter).
+            callback: Invoked with no arguments when the entry is picked.
+            enabled: False greys the entry out.
+
+        Returns:
+            The menu item descriptor dict.
+        """
+        return {"label": label, "callback": callback, "enabled": enabled}
 
     @staticmethod
     def pie(

@@ -180,9 +180,36 @@ class TestSnapshotDelegation:
             ":1.5",
         )
         assert result is True
+        # No force -> the removal-safety check is on.
         ctx.snapshot_manager.delete.assert_called_once_with(
-            ctx.snapshot_manager.get.return_value, dry_run=True
+            ctx.snapshot_manager.get.return_value, dry_run=True,
+            check_space=True,
         )
+
+    def test_delete_force_skips_the_space_check(self) -> None:
+        handler, ctx, _ = make_handler()
+        ctx.snapshot_manager.get.return_value = _snapshot()
+        handler.dispatch(
+            "DeleteSnapshot",
+            {"id": "2025-01-15_14-00-00", "force": True}, ":1.5",
+        )
+        ctx.snapshot_manager.delete.assert_called_once_with(
+            ctx.snapshot_manager.get.return_value, dry_run=False,
+            check_space=False,
+        )
+
+    def test_delete_refused_for_space_maps_to_failed(self) -> None:
+        from manaradix.core.btrfs_ops import InsufficientSpaceError
+
+        handler, ctx, _ = make_handler()
+        ctx.snapshot_manager.get.return_value = _snapshot()
+        ctx.snapshot_manager.delete.side_effect = InsufficientSpaceError(
+            "Snapshot removal may fail on /"
+        )
+        with pytest.raises(OperationError, match="removal may fail"):
+            handler.dispatch(
+                "DeleteSnapshot", {"id": "2025-01-15_14-00-00"}, ":1.5"
+            )
 
     def test_prune_forwards(self) -> None:
         handler, ctx, _ = make_handler()

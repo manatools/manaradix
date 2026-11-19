@@ -74,3 +74,12 @@ def snapshots_via_client(client) -> list[dict]:
 def scrub_status_via_client(client) -> dict:
     """Scrub status of the root mount as a plain dict."""
     return _plain(dict(client.scrub_status("/")))
+
+
+def filesystem_usage_via_client(client, mount: str) -> dict:
+    """``btrfs filesystem usage`` of *mount* as a plain dict.
+
+    Feeds :func:`manaradix.core.removal_safety.assess_removal` (the
+    metadata headroom needed to remove snapshots).
+    """
+    return _plain(dict(client.filesystem_usage(mount)))

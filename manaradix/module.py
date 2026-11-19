@@ -14,7 +14,11 @@ import os
 import subprocess
 import sys
 
-from manaradix.core.btrfs_ops import BtrfsOps, SnapshotNotFoundError
+from manaradix.core.btrfs_ops import (
+    BtrfsOps,
+    InsufficientSpaceError,
+    SnapshotNotFoundError,
+)
 from manaradix.core.config_store import ConfigError, ConfigStore
 from manaradix.core.grub_integration import GrubIntegration
 from manaradix.core.policy_engine import PolicyEngine
@@ -399,6 +403,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--dry-run", action="store_true",
         help="Preview the operation without executing",
     )
+    snap_delete.add_argument(
+        "--force", action="store_true",
+        help="Delete even when free space is estimated too low for the "
+             "removal to succeed",
+    )
 
     # snapshot prune
     snap_prune = snap_subs.add_parser(
@@ -711,8 +720,29 @@ def _cmd_snapshot_delete(ctx: AppContext, args: argparse.Namespace) -> int:
         logger.error("Snapshot not found: %s", args.snapshot_id)
         return 1
 
+    from manaradix.core.removal_safety import removal_message
+
+    force = getattr(args, "force", False)
+    # Warn before the filesystem gets too full to remove anything: a
+    # "warning" level proceeds, a "critical" one needs --force.
+    safety = ctx.snapshot_manager.removal_safety(snap.path)
+    if not safety.is_safe:
+        print(
+            _("Warning: %s") % removal_message(safety, args.mount),
+            file=sys.stderr,
+        )
+
     try:
-        ctx.snapshot_manager.delete(snap, dry_run=args.dry_run)
+        ctx.snapshot_manager.delete(
+            snap, dry_run=args.dry_run, check_space=not force,
+        )
+    except InsufficientSpaceError:
+        print(
+            _("Not deleting snapshot %s; use --force to try anyway.")
+            % snap.id,
+            file=sys.stderr,
+        )
+        return 1
     except SnapshotNotFoundError:
         logger.error("Snapshot path not found on disk: %s", snap.path)
         return 1

@@ -49,6 +49,9 @@ The Qt frontend. The same pages render in GTK and ncurses.
   autostarts at login) that notifies about low disk space, btrfs error
   counters and SMART health, and snapshots due for pruning. See
   [Tray applet](tray-applet.md).
+- **Safe snapshot removal** — warns, in the GUI, the CLI and the tray,
+  before free metadata space gets too low to delete snapshots at all.
+  See [Safe snapshot removal](removal-safety.md).
 - **Three frontends** — Qt, GTK, and ncurses from a single declarative UI
   layer (`manatools.aui`).
 

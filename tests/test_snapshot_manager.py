@@ -9,6 +9,7 @@ import pytest
 from manaradix.core.btrfs_ops import (
     BtrfsError,
     BtrfsOps,
+    InsufficientSpaceError,
     SnapshotNotFoundError,
 )
 from manaradix.core.snapshot_manager import SnapshotManager
@@ -122,6 +123,94 @@ class TestSnapshotManagerDelete:
         with patch("os.path.isdir", return_value=False):
             with pytest.raises(SnapshotNotFoundError):
                 mgr.delete(snap)
+
+
+_GIB = 1024 ** 3
+
+
+def _tight_usage(used: int = _GIB) -> dict:
+    """A filesystem with full metadata chunks and nothing unallocated."""
+    return {"device": {}, "overall": {
+        "device_size": 100 * _GIB, "unallocated": 0, "metadata_ratio": 2.0,
+        "global_reserve": 512 * 1024 ** 2,
+        "metadata": {"size": _GIB, "used": used},
+    }}
+
+
+class TestSnapshotManagerRemovalSafety:
+    def test_assesses_the_filesystem_usage(self) -> None:
+        ops = MagicMock()
+        ops.filesystem_usage.return_value = _tight_usage()
+        safety = SnapshotManager(ops).removal_safety("/home")
+        ops.filesystem_usage.assert_called_once_with("/home")
+        assert safety.is_critical
+
+    def test_probe_failure_is_unknown(self) -> None:
+        ops = MagicMock()
+        ops.filesystem_usage.side_effect = RuntimeError("boom")
+        assert SnapshotManager(ops).removal_safety("/").level == "unknown"
+
+    @patch("os.path.isdir", return_value=True)
+    def test_check_space_refuses_before_touching_anything(
+        self, _isdir: MagicMock
+    ) -> None:
+        ops = MagicMock()
+        ops.filesystem_usage.return_value = _tight_usage()
+        mgr = SnapshotManager(ops)
+        snap = _make_snapshot()
+        with pytest.raises(InsufficientSpaceError) as excinfo:
+            mgr.delete(snap, check_space=True)
+        assert excinfo.value.safety.is_critical
+        assert "balance" in str(excinfo.value)
+        ops.delete_snapshot.assert_not_called()
+        assert mgr.get_journal() == []
+
+    @patch("os.listdir", return_value=["root"])
+    @patch("os.path.isfile", return_value=False)
+    @patch("os.path.isdir", return_value=True)
+    def test_check_space_lets_warning_level_through(
+        self, _isdir, _isfile, _listdir
+    ) -> None:
+        ops = MagicMock()
+        ops.filesystem_usage.return_value = _tight_usage(used=0)
+        mgr = SnapshotManager(ops)
+        assert mgr.removal_safety("/").level == "warning"
+        mgr.delete(_make_snapshot(), check_space=True)
+        ops.delete_snapshot.assert_called_once()
+
+    @patch("os.listdir", return_value=["root"])
+    @patch("os.path.isfile", return_value=False)
+    @patch("os.path.isdir", return_value=True)
+    def test_default_delete_never_checks_space(
+        self, _isdir, _isfile, _listdir
+    ) -> None:
+        """Automated pruning must always try: it is what frees space."""
+        ops = MagicMock()
+        ops.filesystem_usage.return_value = _tight_usage()
+        SnapshotManager(ops).delete(_make_snapshot())
+        ops.delete_snapshot.assert_called_once()
+        ops.filesystem_usage.assert_not_called()
+
+    @patch("os.listdir", return_value=["root"])
+    @patch("os.path.isfile", return_value=False)
+    @patch("os.path.isdir", return_value=True)
+    def test_prune_warns_but_proceeds(
+        self, _isdir, _isfile, _listdir, caplog
+    ) -> None:
+        ops = MagicMock()
+        ops.filesystem_usage.return_value = _tight_usage()
+        ops.list_snapshots.return_value = [
+            _make_snapshot(id=f"s{i}", path=f"/.snapshots/s{i}/root")
+            for i in range(3)
+        ]
+        for snap in ops.list_snapshots.return_value:
+            snap.schedule = "daily"
+        mgr = SnapshotManager(ops)
+        with caplog.at_level("WARNING"):
+            deleted = mgr.prune("/", "daily", keep_count=1)
+        assert len(deleted) == 2
+        assert ops.delete_snapshot.call_count == 2
+        assert any("removal" in r.getMessage() for r in caplog.records)
 
 
 class TestSnapshotManagerRename:

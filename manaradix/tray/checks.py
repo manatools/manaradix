@@ -23,8 +23,10 @@ from manaradix.core.health import (
     scrub_findings,
     space_findings,
 )
+from manaradix.core.removal_safety import assess_removal, removal_findings
 from manaradix.core.health_sources import (
     device_stats_via_client,
+    filesystem_usage_via_client,
     scrub_status_via_client,
     snapshots_via_client,
     statvfs_usages,
@@ -50,6 +52,10 @@ class TraySources:
     def snapshots(self) -> list[dict]:
         """All snapshots as daemon-shaped dicts."""
         return snapshots_via_client(self._client)
+
+    def usage(self, mount: str) -> dict:
+        """``btrfs filesystem usage`` of *mount* (metadata headroom)."""
+        return filesystem_usage_via_client(self._client, mount)
 
     def scrub(self) -> dict:
         """Scrub status of the root mount."""
@@ -113,10 +119,21 @@ def build_check_registry(store: ConfigStore) -> list[CheckSpec]:
         except Exception as exc:
             logger.warning("space check failed: %s", exc)
             return []
-        return space_findings(
+        findings = space_findings(
             usages, warn=tray.space_warn_pct,
             critical=tray.space_critical_pct,
         )
+        # Removal safety: warn while old snapshots can still be removed
+        # (btrfs needs free metadata space to delete).  Probed apart
+        # from statvfs so a daemon hiccup keeps the plain space findings.
+        try:
+            findings.extend(removal_findings({
+                mount: assess_removal(sources.usage(mount))
+                for mount in _mount_targets(sources)
+            }))
+        except Exception as exc:
+            logger.warning("removal-safety check failed: %s", exc)
+        return findings
 
     def run_devices(sources: TraySources) -> list:
         try:

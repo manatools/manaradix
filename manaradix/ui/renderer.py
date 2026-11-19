@@ -70,6 +70,11 @@ class AuiRenderer:
         self._active_factory = None
         self._handlers: dict[str, tuple[str, Callable]] = {}
         self._table_headers: dict[Any, Any] = {}
+        # Row context menus: widget id -> menu item descriptors, and the
+        # callbacks of the menu currently open, keyed by YMenuItem
+        # identity (the pick arrives later as a separate MenuEvent).
+        self._context_menus: dict[str, list] = {}
+        self._menu_actions: list[tuple[Any, Callable]] = []
         self._tabs = None
         self._replace_point = None
         self._dialog = None
@@ -138,6 +143,9 @@ class AuiRenderer:
                 event_type = event.eventType().name
                 if event_type == "CancelEvent":
                     break
+                if event_type == "MenuEvent":
+                    self._dispatch_menu(factory, event)
+                    continue
                 if event_type != "WidgetEvent":
                     continue
                 widget = event.widget()
@@ -162,6 +170,8 @@ class AuiRenderer:
         replace_point.deleteChildren()
         self._handlers.clear()
         self._table_headers.clear()
+        self._context_menus.clear()
+        self._menu_actions.clear()
         self._pinned.clear()
 
         # Lazy: keep manatools optional for CLI-only imports.
@@ -388,6 +398,17 @@ class AuiRenderer:
             self._handlers[widget.id()] = ("tree", field["on_select"])
             widget.setNotify(True)
         self._table_headers[widget] = header
+
+        # Row context menu — python-manatools grew setNotifyContextMenu
+        # after 0.99.x; older releases simply keep the buttons.
+        menu = field.get("context_menu")
+        enable = getattr(widget, "setNotifyContextMenu", None)
+        if menu and callable(enable) and widget.id():
+            enable(True)
+            self._context_menus[widget.id()] = menu
+            self._handlers.setdefault(
+                widget.id(), ("tree", field.get("on_select"))
+            )
 
     def _render_pie(self, factory, parent, field: dict[str, Any]) -> None:
         """Pie descriptors map onto a ``YChartPie`` (display only).
@@ -764,7 +785,18 @@ class AuiRenderer:
         reason = event.reason().name
 
         if kind == "tree":
-            if reason in _SELECT_REASONS:
+            if reason == "ContextMenuActivated":
+                # The backend already selected the row under the
+                # pointer.  Tell the page, then open the menu — without
+                # re-rendering: that would destroy the table the menu
+                # is anchored to.  The pick comes back as a MenuEvent.
+                if callback is not None:
+                    callback(self._selected_row(widget))
+                self._open_context_menu(widget)
+                return
+            if reason == "ContextMenuCancelled":
+                pass  # re-render: the selection may have moved
+            elif reason in _SELECT_REASONS and callback is not None:
                 callback(self._selected_row(widget))
             else:
                 return
@@ -793,6 +825,54 @@ class AuiRenderer:
 
         # Callbacks may mutate state (create/delete snapshots, apply
         # policies); re-render the current page so the UI reflects it.
+        self._show_page(factory, self._current_index)
+
+    def _open_context_menu(self, widget) -> bool:
+        """Build and open the context menu declared for *widget*.
+
+        Returns:
+            True when the backend showed a menu.
+        """
+        entries = self._context_menus.get(widget.id())
+        if not entries:
+            return False
+        from manatools.aui.yui_common import YMenuItem  # pure Python
+
+        root = YMenuItem("context", is_menu=True)
+        self._menu_actions = []
+        for entry in entries:
+            if entry is None:
+                root.addSeparator()
+                continue
+            item = root.addItem(entry["label"])
+            item.setEnabled(bool(entry.get("enabled", True)))
+            if entry.get("callback") is not None:
+                self._menu_actions.append((item, entry["callback"]))
+        try:
+            return bool(self._application().openContextMenu(root))
+        except Exception as exc:  # a missing menu must not kill the loop
+            logger.debug("Could not open context menu: %s", exc)
+            return False
+
+    @staticmethod
+    def _application():
+        """The YUI application object (seam for tests)."""
+        from manatools.aui.yui import YUI
+
+        return YUI.app()
+
+    def _dispatch_menu(self, factory, event) -> None:
+        """Run the callback of a picked context-menu entry."""
+        get_widget = getattr(event, "widget", None)
+        if get_widget is None or get_widget() is None:
+            return  # menu bar / rich-text link, not a context menu
+        picked = event.item()
+        for item, callback in self._menu_actions:
+            if item is picked:
+                callback()
+                break
+        else:
+            return
         self._show_page(factory, self._current_index)
 
     def _selected_row(self, table) -> dict[str, Any]:

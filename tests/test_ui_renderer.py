@@ -88,6 +88,9 @@ class FakeWidget:
     def setAutoWrap(self, on=True):
         self._auto_wrap = bool(on)
 
+    def setNotifyContextMenu(self, on=True):
+        self.context_menu_enabled = bool(on)
+
     # -- Qt size-policy plumbing (pinned-widget support) -------------------
 
     def get_backend_widget(self):
@@ -1191,3 +1194,187 @@ class TestPie:
         chart.setSlices([("Data", 30), ("Free", 10)])
         assert [row[2] for row in chart._legend_rows()] == ["30 B", "10 B"]
         assert chart._slice_tooltip(0) == "Data: 30 B (75.0%)"
+
+
+# ---------------------------------------------------------------------------
+# Context menus (python-manatools main; absent from 0.99.x releases)
+# ---------------------------------------------------------------------------
+
+
+class _Reason:
+    """Stand-in for YEventReason members older manatools lacks."""
+
+    def __init__(self, name):
+        self.name = name
+
+
+class _Type:
+    def __init__(self, name):
+        self.name = name
+
+
+class FakeWidgetEvent:
+    def __init__(self, widget, reason):
+        self._widget = widget
+        self._reason = _Reason(reason)
+
+    def eventType(self):
+        return _Type("WidgetEvent")
+
+    def widget(self):
+        return self._widget
+
+    def reason(self):
+        return self._reason
+
+
+class FakeMenuEvent:
+    def __init__(self, item, widget):
+        self._item = item
+        self._widget = widget
+
+    def eventType(self):
+        return _Type("MenuEvent")
+
+    def item(self):
+        return self._item
+
+    def widget(self):
+        return self._widget
+
+
+class FakeApp:
+    def __init__(self):
+        self.opened = []
+
+    def openContextMenu(self, root):
+        self.opened.append(root)
+        return True
+
+
+class MenuPage:
+    title = "Menu"
+
+    def __init__(self):
+        self.selected = None
+        self.deleted = []
+        self.build_count = 0
+
+    def build_model(self):
+        self.build_count += 1
+        return PageModel(sections=[{
+            "title": "Rows",
+            "fields": [
+                Widget.tree(
+                    id="tbl",
+                    rows=[{"ID": "s1"}, {"ID": "s2"}],
+                    selectable=True,
+                    on_select=self.on_select,
+                    context_menu=[
+                        Widget.menu_item(label="Delete", callback=self.on_delete),
+                        None,
+                        Widget.menu_item(
+                            label="Export", callback=self.on_delete,
+                            enabled=False,
+                        ),
+                    ],
+                ),
+            ],
+        }])
+
+    def on_select(self, row):
+        self.selected = row
+
+    def on_delete(self):
+        self.deleted.append(self.selected["ID"])
+
+
+def _context_requested(factory):
+    table = widgets_of(factory, "table")[-1]
+    table.select(table._items[1])
+    return FakeWidgetEvent(table, "ContextMenuActivated")
+
+
+class TestContextMenu:
+    def _renderer(self, script):
+        page = MenuPage()
+        renderer, factory = make_renderer([page], script)
+        app = FakeApp()
+        renderer._application = lambda: app
+        return page, renderer, factory, app
+
+    def test_table_asks_for_context_menu_events(self) -> None:
+        _page, renderer, factory, _app = self._renderer([YCancelEvent()])
+        renderer.run()
+        assert widgets_of(factory, "table")[-1].context_menu_enabled is True
+
+    def test_tables_without_menu_are_left_alone(self) -> None:
+        renderer, factory = make_renderer([PageA()], [YCancelEvent()])
+        renderer.run()
+        table = widgets_of(factory, "table")[-1]
+        assert not hasattr(table, "context_menu_enabled")
+
+    def test_request_selects_row_and_opens_menu_without_rebuild(self) -> None:
+        page, renderer, _factory, app = self._renderer(
+            [_context_requested, YCancelEvent()]
+        )
+        renderer.run()
+        assert page.selected == {"ID": "s2"}
+        # Rebuilding would destroy the table the menu is anchored to.
+        assert page.build_count == 1  # the initial render only
+        (root,) = app.opened
+        children = root._children
+        assert [c.label() for c in children if not c.isSeparator()] == [
+            "Delete", "Export",
+        ]
+        assert children[1].isSeparator()
+        assert children[0].enabled() is True
+        assert children[2].enabled() is False
+
+    def test_pick_runs_callback_and_rebuilds(self) -> None:
+        page = MenuPage()
+        app = FakeApp()
+
+        def picked(factory):
+            table = widgets_of(factory, "table")[-1]
+            return FakeMenuEvent(app.opened[0]._children[0], table)
+
+        renderer, _factory = make_renderer(
+            [page], [_context_requested, picked, YCancelEvent()]
+        )
+        renderer._application = lambda: app
+        renderer.run()
+        assert page.deleted == ["s2"]
+        assert page.build_count == 2
+
+    def test_dismissal_rebuilds_to_show_the_new_selection(self) -> None:
+        def cancelled(factory):
+            return FakeWidgetEvent(
+                widgets_of(factory, "table")[-1], "ContextMenuCancelled"
+            )
+
+        page, renderer, _factory, _app = self._renderer(
+            [_context_requested, cancelled, YCancelEvent()]
+        )
+        renderer.run()
+        assert page.deleted == []
+        assert page.build_count == 2
+
+    def test_menu_bar_events_are_ignored(self) -> None:
+        page, renderer, _factory, _app = self._renderer(
+            [FakeMenuEvent(object(), None), YCancelEvent()]
+        )
+        renderer.run()
+        assert page.build_count == 1
+
+    def test_backend_without_context_menus_does_not_break(self) -> None:
+        page, renderer, _factory, _app = self._renderer(
+            [_context_requested, YCancelEvent()]
+        )
+
+        def boom():
+            raise AttributeError("openContextMenu")
+
+        renderer._application = boom
+        renderer.run()  # must not raise
+        assert page.selected == {"ID": "s2"}

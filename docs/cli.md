@@ -78,8 +78,20 @@ manaradix snapshot info --id ID [--mount PATH]
 ## snapshot delete
 
 ```bash
-manaradix snapshot delete --id ID [--mount PATH] [--dry-run]
+manaradix snapshot delete --id ID [--mount PATH] [--dry-run] [--force]
 ```
+
+| Option | Description |
+|---|---|
+| `--id ID` | Snapshot to delete |
+| `--mount PATH` | Mount point (default `/`) |
+| `--dry-run` | Preview without deleting |
+| `--force` | Delete even when free space is estimated too low for the removal to succeed |
+
+Removing a snapshot needs free metadata space. When the filesystem is
+running out of it a warning is printed on stderr; when the estimate is
+critical the command exits 1 without deleting unless `--force` is given.
+See [Safe snapshot removal](removal-safety.md).
 
 ## snapshot prune
 
@@ -90,7 +102,8 @@ manaradix snapshot prune --subvolume PATH --schedule S [--mount PATH] [--dry-run
 Keeps the N most recent snapshots for the schedule (N from the retention
 policy in the configuration) and deletes the rest. Invoked automatically by
 the generated systemd timer units. If no policy is configured for the
-subvolume it warns and exits 0.
+subvolume it warns and exits 0. Pruning is never blocked by low free
+space — it only logs the [removal-safety](removal-safety.md) warning.
 
 ## setup status / list-profiles / apply
 

@@ -160,7 +160,17 @@ class ManaradixService(dbus.service.Object):
 
         Requires the read polkit action.
         """
-        return self._dispatch("FilesystemUsage", {"mount": mount}, sender)
+        flat = self._dispatch("FilesystemUsage", {"mount": mount}, sender)
+        # Byte counts overflow the int32 dbus-python guesses for a
+        # Python int, so type every value explicitly.
+        return dbus.Dictionary(
+            {
+                key: dbus.Double(value) if isinstance(value, float)
+                else dbus.Int64(value)
+                for key, value in flat.items()
+            },
+            signature="sv",
+        )
 
     @dbus.service.method(DBUS_INTERFACE, out_signature="aa{sv}",
                          sender_keyword="sender")
@@ -388,29 +398,32 @@ class ManaradixService(dbus.service.Object):
             sender,
         )
 
-    @dbus.service.method(DBUS_INTERFACE, in_signature="ssb", out_signature="b",
+    @dbus.service.method(DBUS_INTERFACE, in_signature="ssbb", out_signature="b",
                          sender_keyword="sender")
     def DeleteSnapshot(self, snapshot_id: str, mount: str, dry_run: bool,
-                       sender=None) -> bool:
+                       force: bool, sender=None) -> bool:
         """Delete a snapshot and its metadata.
 
         Args:
             snapshot_id: The snapshot ID to delete.
             mount: Mount point of the btrfs filesystem.
             dry_run: Preview only.
+            force: Delete even when free space is estimated too low for
+                the removal to succeed.
 
         Returns:
             True on success.
 
         Raises:
             org.mageia.manaradix.Error.NotFound: No snapshot with that ID.
-            org.mageia.manaradix.Error.Failed: The btrfs operation failed.
+            org.mageia.manaradix.Error.Failed: The btrfs operation failed,
+                or free space is critically low and *force* is false.
 
         Requires the manage-snapshots polkit action.
         """
         return self._dispatch(
             "DeleteSnapshot", {"id": snapshot_id, "mount": mount,
-                               "dry_run": dry_run}, sender
+                               "dry_run": dry_run, "force": force}, sender
         )
 
     @dbus.service.method(DBUS_INTERFACE, in_signature="ssisb",

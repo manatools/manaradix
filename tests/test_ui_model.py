@@ -39,6 +39,23 @@ class TestWidgetDescriptors:
             "widget": "button", "id": "b1", "label": "Go", "callback": cb,
         }
 
+    def test_tree_context_menu(self) -> None:
+        cb = lambda: None
+        desc = Widget.tree(
+            id="t1", rows=[{"A": 1}],
+            context_menu=[
+                Widget.menu_item(label="Delete", callback=cb),
+                None,
+                Widget.menu_item(label="Export", enabled=False),
+            ],
+        )
+        assert desc["context_menu"] == [
+            {"label": "Delete", "callback": cb, "enabled": True},
+            None,
+            {"label": "Export", "callback": None, "enabled": False},
+        ]
+        assert Widget.tree(id="t2")["context_menu"] == []
+
     def test_tree(self) -> None:
         rows = [{"ID": "s1"}]
         on_select = lambda row: None  # noqa: E731

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 21:43+0100\n"
+"POT-Creation-Date: 2026-11-19 14:20+0100\n"
 "PO-Revision-Date: 2026-08-01 19:00+0200\n"
 "Last-Translator: Mageia Community <mageia-community@mageia.org>\n"
 "Language-Team: Italian <https://www.mageia.org>\n"
@@ -17,75 +17,85 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: manaradix/module.py:298
+#: manaradix/module.py:302
 #, python-format
 msgid "Path to config file (default: %(default)s)"
 msgstr "Percorso del file di configurazione (predefinito: %(default)s)"
 
-#: manaradix/module.py:631
+#: manaradix/module.py:640
 #, python-format
 msgid "Created snapshot: %s"
 msgstr "Snapshot creato: %s"
 
-#: manaradix/module.py:632
+#: manaradix/module.py:641
 #, python-format
 msgid "  Subvolume:   %s"
 msgstr "  Subvolume:   %s"
 
-#: manaradix/module.py:633
+#: manaradix/module.py:642
 #, python-format
 msgid "  Path:        %s"
 msgstr "  Percorso:    %s"
 
-#: manaradix/module.py:634
+#: manaradix/module.py:643
 #, python-format
 msgid "  Type:        %s"
 msgstr "  Tipo:        %s"
 
-#: manaradix/module.py:636
+#: manaradix/module.py:645
 #, python-format
 msgid "  Schedule:    %s"
 msgstr "  Pianificazione: %s"
 
-#: manaradix/module.py:638
+#: manaradix/module.py:647
 #, python-format
 msgid "  Description: %s"
 msgstr "  Descrizione: %s"
 
-#: manaradix/module.py:695
+#: manaradix/module.py:704
 msgid "No snapshots found."
 msgstr "Nessuno snapshot trovato."
 
-#: manaradix/module.py:727
+#: manaradix/module.py:731
+#, python-format
+msgid "Warning: %s"
+msgstr "Avviso: %s"
+
+#: manaradix/module.py:741
+#, python-format
+msgid "Not deleting snapshot %s; use --force to try anyway."
+msgstr "Lo snapshot %s non viene eliminato; usa --force per provare comunque."
+
+#: manaradix/module.py:757
 #, python-format
 msgid "Deleted snapshot: %s"
 msgstr "Snapshot eliminato: %s"
 
-#: manaradix/module.py:767
+#: manaradix/module.py:797
 #, python-format
 msgid "[DRY RUN] Would delete %d snapshot(s):"
 msgstr "[SOLA SIMULAZIONE] Verrebbero eliminati %d snapshot:"
 
-#: manaradix/module.py:771
+#: manaradix/module.py:801
 #, python-format
 msgid "[DRY RUN] Nothing to prune (%d kept, 0 excess)."
 msgstr "[SOLA SIMULAZIONE] Nulla da ripulire (%d conservati, 0 in eccesso)."
 
-#: manaradix/module.py:773
+#: manaradix/module.py:803
 #, python-format
 msgid "Pruned %d snapshot(s):"
 msgstr "Ripuliti %d snapshot:"
 
-#: manaradix/module.py:777
+#: manaradix/module.py:807
 #, python-format
 msgid "Nothing to prune (%d kept, no excess)."
 msgstr "Nulla da ripulire (%d conservati, nessun eccesso)."
 
-#: manaradix/module.py:792
+#: manaradix/module.py:822
 msgid "Setup not needed: snapshots or policies already exist."
 msgstr "Configurazione non necessaria: esistono già snapshot o politiche."
 
-#: manaradix/module.py:797
+#: manaradix/module.py:827
 msgid "Setup needed, but no btrfs filesystem was found on this system."
 msgstr ""
 "Configurazione necessaria, ma nessun filesystem btrfs è stato trovato su "
@@ -93,7 +103,7 @@ msgstr ""
 "su questo sistema.Configurazione necessaria, ma su questo sistema non è "
 "stato trovato alcun filesystem btrfs."
 
-#: manaradix/module.py:802
+#: manaradix/module.py:832
 msgid "Setup needed: no snapshots and no snapshot policies are configured."
 msgstr ""
 "Configurazione necessaria: nessuno snapshot e nessuna policy di snapshot è "
@@ -101,92 +111,92 @@ msgstr ""
 "snapshot configurati.Configurazione necessaria: non sono configurati "
 "snapshot né criteri di snapshot."
 
-#: manaradix/module.py:803
+#: manaradix/module.py:833
 #, python-format
 msgid "Detected role: %s"
 msgstr "Ruolo rilevato: %s"
 
-#: manaradix/module.py:805 manaradix/module.py:853
+#: manaradix/module.py:835 manaradix/module.py:883
 #: manaradix/core/setup_wizard.py:263 manaradix/ui/pages/setup.py:90
 msgid "No setup profiles are available on this system."
 msgstr "Nessun profilo di configurazione disponibile su questo sistema."
 
-#: manaradix/module.py:807
+#: manaradix/module.py:837
 #, python-format
 msgid "Default profile: %s"
 msgstr "Profilo predefinito: %s"
 
-#: manaradix/module.py:808
+#: manaradix/module.py:838
 msgid "Run 'manaradix setup apply' to apply it."
 msgstr "Esegui 'manaradix setup apply' per applicarlo."
 
-#: manaradix/module.py:823
+#: manaradix/module.py:853
 #, python-format
 msgid "[DRY RUN] Would apply the setup profile %s:"
 msgstr "[SOLA SIMULAZIONE] Verrebbe applicato il profilo di configurazione %s:"
 
-#: manaradix/module.py:825
+#: manaradix/module.py:855
 #, python-format
 msgid "Applied the setup profile %s:"
 msgstr "Profilo di configurazione applicato: %s"
 
-#: manaradix/module.py:830
+#: manaradix/module.py:860
 #, python-format
 msgid "  %s: %s (retention: %s)"
 msgstr "  %s: %s (conservazione: %s)"
 
-#: manaradix/module.py:837
+#: manaradix/module.py:867
 msgid "would be installed"
 msgstr "verrebbe installato"
 
-#: manaradix/module.py:839
+#: manaradix/module.py:869
 msgid "not available"
 msgstr "non disponibile"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "installed"
 msgstr "installato"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "not installed"
 msgstr "non installato"
 
-#: manaradix/module.py:843
+#: manaradix/module.py:873
 #, python-format
 msgid "  GRUB recovery menu: %s"
 msgstr "  Menu di ripristino GRUB: %s"
 
-#: manaradix/module.py:856
+#: manaradix/module.py:886
 msgid "Available setup profiles:"
 msgstr "Profili di configurazione disponibili:"
 
-#: manaradix/module.py:879
+#: manaradix/module.py:909
 #, fuzzy
 msgid "No activities are configured."
 msgstr "Nessuna politica configurata."
 
-#: manaradix/module.py:882
+#: manaradix/module.py:912
 msgid "Activity status:"
 msgstr "Stato attività:"
 
-#: manaradix/module.py:886 manaradix/ui/pages/dashboard.py:542
+#: manaradix/module.py:916 manaradix/ui/pages/dashboard.py:542
 #: manaradix/ui/pages/triggers.py:313
 msgid "never"
 msgstr "mai"
 
-#: manaradix/module.py:888 manaradix/ui/pages/dashboard.py:544
+#: manaradix/module.py:918 manaradix/ui/pages/dashboard.py:544
 #: manaradix/ui/pages/triggers.py:316
 #, python-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: manaradix/module.py:946
+#: manaradix/module.py:976
 msgid "The manaradix D-Bus service is running."
 msgstr "Il servizio D-Bus di manaradix è in esecuzione."
 
-#: manaradix/module.py:950
+#: manaradix/module.py:980
 msgid ""
 "The manaradix D-Bus service is not running; it starts automatically on first "
 "use."
@@ -194,11 +204,11 @@ msgstr ""
 "Il servizio D-Bus di manaradix non è in esecuzione; si avvia automaticamente "
 "al primo utilizzo."
 
-#: manaradix/module.py:969
+#: manaradix/module.py:999
 msgid "The manaradix tray applet is running."
 msgstr "L'applet della barra di sistema di manaradix è in esecuzione."
 
-#: manaradix/module.py:973
+#: manaradix/module.py:1003
 #, fuzzy
 msgid ""
 "The manaradix tray applet is not running; it starts automatically at login."
@@ -206,71 +216,71 @@ msgstr ""
 "Il servizio D-Bus di manaradix non è in esecuzione; si avvia automaticamente "
 "al primo utilizzo."
 
-#: manaradix/module.py:1021
+#: manaradix/module.py:1051
 #, python-format
 msgid "Status: %s"
 msgstr "Stato: %s"
 
-#: manaradix/module.py:1023
+#: manaradix/module.py:1053
 #, python-format
 msgid "Last started: %s"
 msgstr "Ultimo avvio: %s"
 
-#: manaradix/module.py:1025
+#: manaradix/module.py:1055
 #, python-format
 msgid "Last finished: %s"
 msgstr "Ultimo completamento: %s"
 
-#: manaradix/module.py:1027
+#: manaradix/module.py:1057
 #, python-format
 msgid "Last error: %s"
 msgstr "Ultimo errore: %s"
 
-#: manaradix/module.py:1038
+#: manaradix/module.py:1068
 msgid "No usage data available. Run 'manaradix usage collect' first."
 msgstr ""
 "Nessun dato di utilizzo disponibile. Esegui prima 'manaradix usage collect'."
 
-#: manaradix/module.py:1041
+#: manaradix/module.py:1071
 msgid "Snapshot disk usage (last collected):"
 msgstr "Utilizzo del disco degli snapshot (ultima raccolta):"
 
-#: manaradix/module.py:1076
+#: manaradix/module.py:1106
 #, python-format
 msgid "ID:          %s"
 msgstr "ID:          %s"
 
-#: manaradix/module.py:1077
+#: manaradix/module.py:1107
 #, python-format
 msgid "Subvolume:   %s"
 msgstr "Subvolume:   %s"
 
-#: manaradix/module.py:1078
+#: manaradix/module.py:1108
 #, python-format
 msgid "Path:        %s"
 msgstr "Percorso:    %s"
 
-#: manaradix/module.py:1079
+#: manaradix/module.py:1109
 #, python-format
 msgid "Date:        %s"
 msgstr "Data:        %s"
 
-#: manaradix/module.py:1080
+#: manaradix/module.py:1110
 #, python-format
 msgid "Type:        %s"
 msgstr "Tipo:        %s"
 
-#: manaradix/module.py:1081
+#: manaradix/module.py:1111
 #, python-format
 msgid "Read-only:   %s"
 msgstr "Sola lettura: %s"
 
-#: manaradix/module.py:1082
+#: manaradix/module.py:1112
 #, python-format
 msgid "Schedule:    %s"
 msgstr "Pianificazione: %s"
 
-#: manaradix/module.py:1083
+#: manaradix/module.py:1113
 #, python-format
 msgid "Description: %s"
 msgstr "Descrizione: %s"
@@ -490,6 +500,41 @@ msgstr "%(count)d snapshot, il più vecchio di %(date)s."
 msgid "Delete the old ones, or extend the retention policy."
 msgstr "Elimina i più vecchi o estendi la policy di conservazione."
 
+#: manaradix/core/removal_safety.py:178
+#, python-format
+msgid "Snapshot removal may fail on %s"
+msgstr "La rimozione degli snapshot potrebbe fallire su %s"
+
+#: manaradix/core/removal_safety.py:180
+#, python-format
+msgid "Space for snapshot removal is running out on %s"
+msgstr "Lo spazio per rimuovere gli snapshot si sta esaurendo su %s"
+
+#: manaradix/core/removal_safety.py:189
+#, python-format
+msgid ""
+"Removing a snapshot needs free metadata space to merge it back into the "
+"filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
+"%(unallocated)s unallocated)."
+msgstr ""
+"La rimozione di uno snapshot richiede spazio libero per i metadati, "
+"necessario a fonderlo nel filesystem: ne restano circa %(headroom)s "
+"(%(metadata_free)s di metadati liberi, %(unallocated)s non allocati)."
+
+#: manaradix/core/removal_safety.py:203
+msgid ""
+"Free space first: delete large files that no snapshot references, or run a "
+"filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
+"space."
+msgstr ""
+"Libera prima dello spazio: elimina file di grandi dimensioni non "
+"referenziati da alcuno snapshot, oppure esegui un bilanciamento filtrato "
+"(btrfs balance start -dusage=5) per recuperare spazio non allocato."
+
+#: manaradix/core/removal_safety.py:209
+msgid "Remove old snapshots now, while it is still possible."
+msgstr "Rimuovi ora i vecchi snapshot, finché è ancora possibile."
+
 #: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
 msgid "Boot snapshots are not available: the root filesystem is not btrfs."
 msgstr ""
@@ -569,27 +614,27 @@ msgstr ""
 "Configurazione minima per un dispositivo monouso: uno snapshot a ogni avvio "
 "con il menu di ripristino GRUB, nessuno snapshot periodico."
 
-#: manaradix/dbus/service.py:94
+#: manaradix/dbus/service.py:95
 #, python-format
 msgid "Unknown method: %s"
 msgstr "Metodo sconosciuto: %s"
 
-#: manaradix/dbus/service.py:100
+#: manaradix/dbus/service.py:101
 #, python-format
 msgid "Unhandled method: %s"
 msgstr "Metodo non gestito: %s"
 
-#: manaradix/dbus/service.py:124
+#: manaradix/dbus/service.py:125
 #, python-format
 msgid "Snapshot not found: %s"
 msgstr "Snapshot non trovato: %s"
 
-#: manaradix/dbus/service.py:134
+#: manaradix/dbus/service.py:135
 #, python-format
 msgid "Invalid snapshot type: %s"
 msgstr "Tipo di snapshot non valido: %s"
 
-#: manaradix/dbus/wire.py:1038
+#: manaradix/dbus/wire.py:1048
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr ""
 "errore: 'manaradix dbus serve' deve essere eseguito come root (servizio di "
@@ -597,7 +642,7 @@ msgstr ""
 "sistema).errore: 'manaradix dbus serve' deve essere eseguito come root "
 "(servizio di sistema)."
 
-#: manaradix/dbus/wire.py:1054
+#: manaradix/dbus/wire.py:1064
 msgid "error: the manaradix D-Bus service is already running."
 msgstr "errore: il servizio D-Bus di manaradix è già in esecuzione."
 
@@ -621,7 +666,8 @@ msgstr "Apri manaradix"
 
 #: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
 msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
-msgstr "Utilità di gestione di snapshot, subvolume e filesystem Btrfs per Linux"
+msgstr ""
+"Utilità di gestione di snapshot, subvolume e filesystem Btrfs per Linux"
 
 #: manaradix/tray/dbus_menu.py:70
 msgid "Check now"
@@ -636,7 +682,7 @@ msgstr "Informazioni"
 msgid "Quit"
 msgstr "Esci"
 
-#: manaradix/ui/renderer.py:346 manaradix/ui/renderer.py:397
+#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
 msgid "(no data)"
 msgstr "(nessun dato)"
 
@@ -1078,7 +1124,7 @@ msgstr "Applica Configurazione"
 msgid "Skip"
 msgstr "Salta"
 
-#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:64
+#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:95
 #: manaradix/ui/pages/triggers.py:224
 msgid "Actions"
 msgstr "Azioni"
@@ -1119,84 +1165,111 @@ msgstr "Menu di ripristino GRUB: %s"
 msgid "Setup Applied"
 msgstr "Configurazione Applicata"
 
-#: manaradix/ui/pages/snapshots.py:31 manaradix/ui/pages/snapshots.py:103
+#: manaradix/ui/pages/snapshots.py:36 manaradix/ui/pages/snapshots.py:134
 msgid "Snapshots"
 msgstr "Snapshot"
 
-#: manaradix/ui/pages/snapshots.py:54
+#: manaradix/ui/pages/snapshots.py:62
 msgid "Error"
 msgstr "Errore"
 
-#: manaradix/ui/pages/snapshots.py:58
+#: manaradix/ui/pages/snapshots.py:66
 #, python-format
 msgid "Error: %s"
 msgstr "Errore: %s"
 
-#: manaradix/ui/pages/snapshots.py:70
+#: manaradix/ui/pages/snapshots.py:86
+#, python-format
+msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
+msgstr ""
+"Lo snapshot %s non è stato eliminato. Scegli di nuovo Elimina per provare "
+"comunque."
+
+#: manaradix/ui/pages/snapshots.py:92
+msgid "Warning"
+msgstr "Avviso"
+
+#: manaradix/ui/pages/snapshots.py:101
 msgid "Target"
 msgstr "Destinazione"
 
-#: manaradix/ui/pages/snapshots.py:77
+#: manaradix/ui/pages/snapshots.py:108
 msgid "Create Snapshot…"
 msgstr "Crea Snapshot…"
 
-#: manaradix/ui/pages/snapshots.py:82
+#: manaradix/ui/pages/snapshots.py:113
 msgid "Delete Selected"
 msgstr "Elimina Selezionato"
 
-#: manaradix/ui/pages/snapshots.py:87
+#: manaradix/ui/pages/snapshots.py:118
 msgid "Restore Selected"
 msgstr "Ripristina Selezionato"
 
-#: manaradix/ui/pages/snapshots.py:92
+#: manaradix/ui/pages/snapshots.py:123
 msgid "Browse Selected"
 msgstr "Sfoglia Selezionato"
 
-#: manaradix/ui/pages/snapshots.py:97
+#: manaradix/ui/pages/snapshots.py:128
 msgid "Export Selected"
 msgstr "Esporta Selezionato"
 
-#: manaradix/ui/pages/snapshots.py:128
+#: manaradix/ui/pages/snapshots.py:159
+msgid "Delete"
+msgstr "Elimina"
+
+#: manaradix/ui/pages/snapshots.py:163
+msgid "Restore"
+msgstr "Ripristina"
+
+#: manaradix/ui/pages/snapshots.py:168
+msgid "Browse"
+msgstr "Sfoglia"
+
+#: manaradix/ui/pages/snapshots.py:172
+msgid "Export"
+msgstr "Esporta"
+
+#: manaradix/ui/pages/snapshots.py:180
 msgid "Filters"
 msgstr "Filtri"
 
-#: manaradix/ui/pages/snapshots.py:132
+#: manaradix/ui/pages/snapshots.py:184
 msgid "Subvolume"
 msgstr "Subvolume"
 
-#: manaradix/ui/pages/snapshots.py:139
+#: manaradix/ui/pages/snapshots.py:191
 msgid "Type"
 msgstr "Tipo"
 
-#: manaradix/ui/pages/snapshots.py:152
+#: manaradix/ui/pages/snapshots.py:204
 #, python-format
 msgid "Snapshot Detail: %s"
 msgstr "Dettaglio Snapshot: %s"
 
-#: manaradix/ui/pages/snapshots.py:154
+#: manaradix/ui/pages/snapshots.py:206
 #, python-format
 msgid "Path: %s"
 msgstr "Percorso: %s"
 
-#: manaradix/ui/pages/snapshots.py:155
+#: manaradix/ui/pages/snapshots.py:207
 #, python-format
 msgid "Date: %s"
 msgstr "Data: %s"
 
-#: manaradix/ui/pages/snapshots.py:156
+#: manaradix/ui/pages/snapshots.py:208
 #, python-format
 msgid "Read-only: %s"
 msgstr "Sola lettura: %s"
 
-#: manaradix/ui/pages/snapshots.py:159
+#: manaradix/ui/pages/snapshots.py:211
 msgid "Update Description"
 msgstr "Aggiorna Descrizione"
 
-#: manaradix/ui/pages/snapshots.py:164
+#: manaradix/ui/pages/snapshots.py:216
 msgid "New description"
 msgstr "Nuova descrizione"
 
-#: manaradix/ui/pages/snapshots.py:209
+#: manaradix/ui/pages/snapshots.py:276
 #, python-format
 msgid "Snapshot not found on disk: %s"
 msgstr "Snapshot non trovato su disco: %s"
@@ -1268,7 +1341,6 @@ msgstr "Disattiva Selezionato"
 #, fuzzy
 msgid "next boot"
 msgstr "al prossimo avvio"
-
 
 #~ msgid "Measure Usage"
 #~ msgstr "Misura Utilizzo"

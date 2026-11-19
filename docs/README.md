@@ -17,6 +17,7 @@ repository root).
 | [Boot from snapshot](boot-from-snapshot.md) | GRUB recovery menu |
 | [Setup profiles](profiles.md) | Desktop/server/kiosk profiles, template schema |
 | [Pre-upgrade snapshots](pre-upgrade-snapshots.md) | The package-manager trigger mechanism |
+| [Safe snapshot removal](removal-safety.md) | The free-space estimate and warnings before removal becomes impossible |
 
 ## Interfaces
 

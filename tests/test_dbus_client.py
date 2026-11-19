@@ -87,6 +87,21 @@ class TestArgForwarding:
             dbus_interface=DBUS_INTERFACE, timeout=30.0,
         )
 
+    def test_delete_snapshot_args(self) -> None:
+        client, proxy = make_client()
+        proxy.DeleteSnapshot.return_value = True
+        assert client.delete_snapshot("s1") is True
+        proxy.DeleteSnapshot.assert_called_once_with(
+            "s1", "/", False, False,
+            dbus_interface=DBUS_INTERFACE, timeout=30.0,
+        )
+        proxy.DeleteSnapshot.reset_mock()
+        client.delete_snapshot("s1", "/home", dry_run=True, force=True)
+        proxy.DeleteSnapshot.assert_called_once_with(
+            "s1", "/home", True, True,
+            dbus_interface=DBUS_INTERFACE, timeout=30.0,
+        )
+
     def test_apply_policy_full_args(self) -> None:
         client, proxy = make_client()
         proxy.ApplyPolicy.return_value = ["unit"]

@@ -44,6 +44,7 @@ from manaradix.dbus.convert import (
     setup_status_to_dbus,
     snapshot_to_dbus,
     subvolume_to_dbus,
+    usage_to_dbus,
 )
 from manaradix.dbus.errors import (
     AuthorizationError,
@@ -205,13 +206,14 @@ class ManaradixHandler:
             kwargs: Method arguments (``mount``).
 
         Returns:
-            The filesystem usage dict.
+            The flat filesystem usage dict (see
+            :func:`~manaradix.dbus.convert.usage_to_dbus`).
 
         Raises:
             org.mageia.manaradix.Error.Failed: The btrfs query failed.
         """
-        return self._ctx.btrfs_ops.filesystem_usage(
-            _s(kwargs.get("mount", "/"))
+        return usage_to_dbus(
+            self._ctx.btrfs_ops.filesystem_usage(_s(kwargs.get("mount", "/")))
         )
 
     def handle_FilesystemShow(self, kwargs: dict) -> list[dict]:
@@ -513,18 +515,23 @@ class ManaradixHandler:
         """Delete a snapshot and its metadata.
 
         Args:
-            kwargs: Method arguments (``id``, ``mount``, ``dry_run``).
+            kwargs: Method arguments (``id``, ``mount``, ``dry_run``,
+                ``force``).
 
         Returns:
             True on success.
 
         Raises:
             org.mageia.manaradix.Error.NotFound: No snapshot with that ID.
-            org.mageia.manaradix.Error.Failed: The btrfs operation failed.
+            org.mageia.manaradix.Error.Failed: The btrfs operation
+                failed, or free space is estimated too low for the
+                removal to succeed and ``force`` is false (the message
+                carries the estimate; retry with ``force``).
         """
         self._ctx.snapshot_manager.delete(
             self._get_snapshot(kwargs),
             dry_run=_b(kwargs.get("dry_run", False)),
+            check_space=not _b(kwargs.get("force", False)),
         )
         return True
 

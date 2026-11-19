@@ -96,8 +96,12 @@ Show details of one snapshot.  \fIID\fR is the snapshot timestamp, e.g.
 .TP
 .B manaradix snapshot delete
 \fB\-\-id\fR \fIID\fR [\fB\-\-mount\fR \fIPATH\fR] [\fB\-\-dry\-run\fR]
+[\fB\-\-force\fR]
 
-Delete a snapshot and its metadata.
+Delete a snapshot and its metadata.  Removing a snapshot needs free
+metadata space: a warning is printed when the filesystem is running out
+of it, and when the estimate is critical the snapshot is not deleted
+(exit status 1) unless \fB\-\-force\fR is given.
 .TP
 .B manaradix snapshot prune
 \fB\-\-subvolume\fR \fIPATH\fR \fB\-\-schedule\fR \fIS\fR

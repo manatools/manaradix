@@ -99,6 +99,39 @@ class TestBuildCheckRegistry:
         # must not crash and must return a list.
         assert isinstance(findings, list)
 
+    def test_space_check_reports_removal_safety(self):
+        """Full metadata + nothing unallocated -> warn while snapshots
+        can still be removed (read through the daemon)."""
+        gib = 1024 ** 3
+
+        class _UsageClient(_FakeClient):
+            def filesystem_usage(self, mount):
+                return {"device": {}, "overall": {
+                    "device_size": 100 * gib, "unallocated": 0,
+                    "metadata_ratio": 2.0, "global_reserve": gib // 2,
+                    "metadata": {"size": gib, "used": gib},
+                }}
+
+        store, _tray = _store(space_warn_pct=100, space_critical_pct=100)
+        specs = {spec.name: spec for spec in build_check_registry(store)}
+        findings = specs["space"].run(
+            TraySources(_UsageClient(mounts=[{"target": "/"}]))
+        )
+        removal = [f for f in findings if f.finding_id == "removal:/"]
+        assert len(removal) == 1
+        assert removal[0].severity == "critical"
+        assert removal[0].check == "space"
+
+    def test_space_check_survives_missing_usage(self):
+        """A daemon without usable FilesystemUsage keeps the plain
+        space findings (the fake client has no filesystem_usage)."""
+        store, _tray = _store(space_warn_pct=0, space_critical_pct=100)
+        specs = {spec.name: spec for spec in build_check_registry(store)}
+        findings = specs["space"].run(
+            TraySources(_FakeClient(mounts=[{"target": "/"}]))
+        )
+        assert [f.finding_id for f in findings] == ["space:/"]
+
     def test_devices_check_findings(self):
         store, _tray = _store()
         specs = {spec.name: spec for spec in build_check_registry(store)}

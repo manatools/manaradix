@@ -9,6 +9,11 @@ import logging
 from typing import TYPE_CHECKING
 
 from manaradix.core.btrfs_ops import SnapshotNotFoundError
+from manaradix.core.removal_safety import (
+    UNKNOWN,
+    RemovalSafety,
+    removal_message,
+)
 from manaradix.core.snapshot_manager import BROWSE_MOUNT_POINT
 from manaradix.i18n import _
 from manaradix.model.snapshot import SnapshotType
@@ -41,6 +46,9 @@ class SnapshotsPage:
         # create action both follow it.  Defaults to "/".
         self._target: str | None = None
         self._targets: list[str] | None = None
+        # Snapshot whose deletion awaits a second confirmation because
+        # free space is estimated too low for the removal to succeed.
+        self._confirm_delete_id: str | None = None
 
     # -- build_model --------------------------------------------------------
 
@@ -59,6 +67,29 @@ class SnapshotsPage:
                     ),
                 ],
             })
+        # Removal safety: shown as soon as the estimate degrades, i.e.
+        # before the user finds out by a failed deletion.
+        safety = self._removal_safety()
+        if not safety.is_safe:
+            fields = [
+                Widget.label(
+                    id="removal_warning_label",
+                    text=removal_message(safety, self._target or "/"),
+                    wrap=True,
+                ),
+            ]
+            if self._confirm_delete_id:
+                fields.append(
+                    Widget.label(
+                        id="removal_confirm_label",
+                        text=_(
+                            "Snapshot %s was not deleted. Choose Delete "
+                            "again to try anyway."
+                        ) % self._confirm_delete_id,
+                        wrap=True,
+                    )
+                )
+            sections.append({"title": _("Warning"), "fields": fields})
         sections += [
             {
                 "title": _("Actions"),
@@ -121,6 +152,27 @@ class SnapshotsPage:
                             {"ID": self._selected_snapshot_id}
                             if self._selected_snapshot_id else None
                         ),
+                        # Right-click a row (F2 in text mode): the same
+                        # actions as the buttons, on the clicked row.
+                        context_menu=[
+                            Widget.menu_item(
+                                label=_("Delete"),
+                                callback=self.on_delete_snapshot,
+                            ),
+                            Widget.menu_item(
+                                label=_("Restore"),
+                                callback=self.on_restore_snapshot,
+                            ),
+                            None,
+                            Widget.menu_item(
+                                label=_("Browse"),
+                                callback=self.on_browse_snapshot,
+                            ),
+                            Widget.menu_item(
+                                label=_("Export"),
+                                callback=self.on_export_snapshot,
+                            ),
+                        ],
                     ),
                 ],
             },
@@ -193,13 +245,28 @@ class SnapshotsPage:
             self._last_error = str(exc)
 
     def on_delete_snapshot(self) -> None:
-        """Delete the selected snapshot after confirmation."""
+        """Delete the selected snapshot.
+
+        When free space is estimated too low for the removal to succeed
+        (critical removal safety) the first request only arms a
+        confirmation — the Warning banner explains — and a second one
+        on the same snapshot goes ahead.
+        """
         if not self._selected_snapshot_id:
             return
-        snap = self.app.snapshot_manager.get(self._selected_snapshot_id)
+        snap = self.app.snapshot_manager.get(
+            self._selected_snapshot_id, mount=self._target or "/",
+        )
         if snap is None:
             return
         self._last_error = None
+        if (
+            self._removal_safety().is_critical
+            and self._confirm_delete_id != snap.id
+        ):
+            self._confirm_delete_id = snap.id
+            return
+        self._confirm_delete_id = None
         try:
             self.app.snapshot_manager.delete(snap)
             self._selected_snapshot_id = None
@@ -292,6 +359,8 @@ class SnapshotsPage:
     def on_select_snapshot(self, row: dict) -> None:
         """Called when a row in the snapshot tree is selected."""
         self._selected_snapshot_id = row.get("ID")
+        if self._confirm_delete_id != self._selected_snapshot_id:
+            self._confirm_delete_id = None
 
     def on_filter_change(self, value=None) -> None:
         """Called when a filter dropdown changes.  Triggers UI refresh."""
@@ -314,6 +383,21 @@ class SnapshotsPage:
         except Exception as exc:
             logger.warning("Could not list snapshots: %s", exc)
             return []
+
+    def _removal_safety(self) -> RemovalSafety:
+        """Removal-safety estimate of the selected target's filesystem.
+
+        Cheap: it rides on the cached ``filesystem_usage``.  Any failure
+        degrades to ``unknown`` (no warning, no extra confirmation).
+        """
+        try:
+            safety = self.app.snapshot_manager.removal_safety(
+                self._target or "/"
+            )
+        except Exception as exc:
+            logger.debug("Could not assess removal safety: %s", exc)
+            return UNKNOWN
+        return safety if isinstance(safety, RemovalSafety) else UNKNOWN
 
     def _create_targets(self) -> list[str]:
         """Btrfs mount points that can host snapshots.

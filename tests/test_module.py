@@ -443,6 +443,73 @@ class TestCmdSnapshotDelete:
         exit_code = _cmd_snapshot_delete(ctx, args)
         assert exit_code == 1
 
+    @staticmethod
+    def _space_ctx(level: str):
+        """A ctx whose filesystem sits at the given removal-safety level."""
+        from manaradix.core.removal_safety import RemovalSafety
+        from manaradix.core.snapshot_manager import SnapshotManager
+
+        ctx = MagicMock()
+        manager = SnapshotManager(MagicMock())
+        snap = MagicMock(id="s1", path="/.snapshots/s1/root")
+        manager.get = MagicMock(return_value=snap)
+        manager.removal_safety = MagicMock(
+            return_value=RemovalSafety(level=level, reserve=1)
+        )
+        ctx.snapshot_manager = manager
+        return ctx, manager
+
+    @patch("os.path.isdir", return_value=True)
+    def test_critical_space_refuses_without_force(
+        self, _isdir: MagicMock, capsys
+    ) -> None:
+        ctx, manager = self._space_ctx("critical")
+        args = MagicMock(snapshot_id="s1", mount="/", dry_run=False,
+                         force=False)
+        assert _cmd_snapshot_delete(ctx, args) == 1
+        manager.ops.delete_snapshot.assert_not_called()
+        err = capsys.readouterr().err
+        assert "Warning:" in err
+        assert "--force" in err
+
+    @patch("os.remove")
+    @patch("os.listdir", return_value=["root"])
+    @patch("os.path.isfile", return_value=False)
+    @patch("os.path.isdir", return_value=True)
+    def test_critical_space_deletes_with_force(
+        self, _isdir, _isfile, _listdir, _remove, capsys
+    ) -> None:
+        ctx, manager = self._space_ctx("critical")
+        args = MagicMock(snapshot_id="s1", mount="/", dry_run=False,
+                         force=True)
+        assert _cmd_snapshot_delete(ctx, args) == 0
+        manager.ops.delete_snapshot.assert_called_once()
+        assert "Warning:" in capsys.readouterr().err
+
+    @patch("os.remove")
+    @patch("os.listdir", return_value=["root"])
+    @patch("os.path.isfile", return_value=False)
+    @patch("os.path.isdir", return_value=True)
+    def test_warning_space_warns_and_deletes(
+        self, _isdir, _isfile, _listdir, _remove, capsys
+    ) -> None:
+        ctx, manager = self._space_ctx("warning")
+        args = MagicMock(snapshot_id="s1", mount="/", dry_run=False,
+                         force=False)
+        assert _cmd_snapshot_delete(ctx, args) == 0
+        manager.ops.delete_snapshot.assert_called_once()
+        assert "Warning:" in capsys.readouterr().err
+
+    def test_force_flag_parses(self) -> None:
+        from manaradix.module import _build_parser
+
+        args = _build_parser().parse_args(
+            ["snapshot", "delete", "--id", "s1", "--force"]
+        )
+        assert args.force is True
+        args = _build_parser().parse_args(["snapshot", "delete", "--id", "s1"])
+        assert args.force is False
+
 
 class TestCmdSnapshotPrune:
     def _make_ctx(self):

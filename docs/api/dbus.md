@@ -42,7 +42,7 @@ documented in the Python API reference
 | `ListSnapshots` | List snapshots for a mount point |
 | `GetSnapshot` | Details of one snapshot |
 | `ListSubvolumes` | List btrfs subvolumes |
-| `FilesystemUsage` | `btrfs filesystem usage` per mount |
+| `FilesystemUsage` | `btrfs filesystem usage` per mount, flat `a{sv}`: `device_size`, `unallocated`, `free_estimated`, `global_reserve`, `global_reserve_used`, `<data\|metadata\|system>_size`/`_used` (all `x`), `metadata_ratio` (`d`) |
 | `FilesystemShow` | All btrfs filesystems with devices and sizes |
 | `BtrfsMounts` | btrfs mount points |
 | `BalanceStatus` | Balance progress |
@@ -62,7 +62,7 @@ documented in the Python API reference
 | Method | Purpose |
 |---|---|
 | `CreateSnapshot` | Create a snapshot |
-| `DeleteSnapshot` | Delete a snapshot |
+| `DeleteSnapshot` | Delete a snapshot (`ssbb`: id, mount, dry_run, force). Fails with `Error.Failed` when free space is estimated too low for the removal to succeed, unless `force` is true — see [Safe snapshot removal](../removal-safety.md) |
 | `PruneSnapshots` | Prune a retention tier |
 | `RenameSnapshot` | Rename / update a snapshot description |
 | `RestoreSnapshot` | Restore (swap method) |

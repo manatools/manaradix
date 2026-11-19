@@ -245,6 +245,16 @@ Measuring snapshot usage can take minutes, so it runs in the background
 its last-update time. The **Force Usage Data Update** button starts a run
 without blocking the window. See `docs/usage-tracker.md`.
 
+### Safe snapshot removal
+
+On btrfs, deleting a snapshot needs free metadata space — a full
+filesystem can refuse the very deletion that would free it. manaradix
+estimates the remaining headroom and warns **before** it runs out: a
+banner on the Snapshots page, a tray notification, and a warning from
+`manaradix snapshot delete` (which asks for `--force` when the estimate
+is critical). Scheduled pruning is never blocked. See
+`docs/removal-safety.md`.
+
 ### First-run setup wizard
 
 When the system has no snapshots and no snapshot policies (a fresh

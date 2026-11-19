@@ -123,6 +123,99 @@ class TestSnapshotsPageLayout:
         assert model.sections[1]["horizontal"] is True
 
 
+def _safety_app(level: str) -> MagicMock:
+    """An app with one snapshot whose filesystem is at *level*."""
+    from manaradix.core.removal_safety import RemovalSafety
+
+    app = _app()
+    snap = MagicMock(id="s1", path="/.snapshots/s1/root")
+    app.snapshot_manager.list_all.return_value = []
+    app.snapshot_manager.get.return_value = snap
+    app.snapshot_manager.removal_safety.return_value = RemovalSafety(
+        level=level, headroom=0, reserve=1, metadata_free=0, unallocated=0,
+    )
+    return app
+
+
+class TestSnapshotsPageRemovalSafety:
+    """Warn before free space gets too low to remove snapshots."""
+
+    def test_no_banner_when_safe_or_unknown(self) -> None:
+        for level in ("ok", "unknown"):
+            model = SnapshotsPage(app_context=_safety_app(level)).build_model()
+            assert model.sections[0]["title"] == "Actions"
+
+    def test_unassessable_filesystem_shows_no_banner(self) -> None:
+        app = _app()
+        app.snapshot_manager.removal_safety.side_effect = RuntimeError("x")
+        model = SnapshotsPage(app_context=app).build_model()
+        assert model.sections[0]["title"] == "Actions"
+
+    def test_warning_banner_precedes_actions(self) -> None:
+        app = _safety_app("warning")
+        page = SnapshotsPage(app_context=app)
+        model = page.build_model()
+        assert model.sections[0]["title"] == "Warning"
+        assert model.sections[1]["title"] == "Actions"
+        label = model.sections[0]["fields"][0]
+        assert label["id"] == "removal_warning_label"
+        assert "/" in label["text"]
+        app.snapshot_manager.removal_safety.assert_called_with("/")
+
+    def test_banner_follows_the_target(self) -> None:
+        app = _safety_app("critical")
+        page = SnapshotsPage(app_context=app)
+        page.on_create_target_change("/home")
+        model = page.build_model()
+        app.snapshot_manager.removal_safety.assert_called_with("/home")
+        assert "/home" in model.sections[0]["fields"][0]["text"]
+
+    def test_warning_level_deletes_at_once(self) -> None:
+        app = _safety_app("warning")
+        page = SnapshotsPage(app_context=app)
+        page.on_select_snapshot({"ID": "s1"})
+        page.on_delete_snapshot()
+        app.snapshot_manager.delete.assert_called_once()
+
+    def test_critical_level_needs_a_second_request(self) -> None:
+        app = _safety_app("critical")
+        page = SnapshotsPage(app_context=app)
+        page.on_select_snapshot({"ID": "s1"})
+
+        page.on_delete_snapshot()
+        app.snapshot_manager.delete.assert_not_called()
+        ids = [f["id"] for f in page.build_model().sections[0]["fields"]]
+        assert ids == ["removal_warning_label", "removal_confirm_label"]
+
+        page.on_delete_snapshot()
+        app.snapshot_manager.delete.assert_called_once()
+        ids = [f["id"] for f in page.build_model().sections[0]["fields"]]
+        assert ids == ["removal_warning_label"]
+
+    def test_selecting_another_row_disarms_the_confirmation(self) -> None:
+        app = _safety_app("critical")
+        page = SnapshotsPage(app_context=app)
+        page.on_select_snapshot({"ID": "s1"})
+        page.on_delete_snapshot()
+        page.on_select_snapshot({"ID": "s2"})
+        app.snapshot_manager.get.return_value = MagicMock(id="s2")
+        page.on_delete_snapshot()
+        app.snapshot_manager.delete.assert_not_called()
+
+    def test_snapshot_table_has_a_context_menu(self) -> None:
+        page = SnapshotsPage(app_context=_app())
+        model = page.build_model()
+        tree = next(
+            f for s in model.sections for f in s["fields"]
+            if f.get("id") == "snapshot_tree"
+        )
+        menu = tree["context_menu"]
+        assert [m and m["label"] for m in menu] == [
+            "Delete", "Restore", None, "Browse", "Export",
+        ]
+        assert menu[0]["callback"] == page.on_delete_snapshot
+
+
 class TestSnapshotsPageTarget:
     """The page works on a chosen btrfs mount (default /)."""
 

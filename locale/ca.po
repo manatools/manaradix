@@ -2,275 +2,286 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the manaradix package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # Yuri Chornoivan <yurchor@ukr.net>, 2026
 # Robert Antoni Buj i Gelonch <rbuj@fedoraproject.org>, 2026
 # Davidmp <medipas@gmail.com>, 2026
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 19:06+0100\n"
+"POT-Creation-Date: 2026-11-19 14:20+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
 "Last-Translator: Davidmp <medipas@gmail.com>, 2026\n"
-"Language-Team: Catalan (https://app.transifex.com/MageiaLinux/teams/9361/ca/)\n"
+"Language-Team: Catalan (https://app.transifex.com/MageiaLinux/teams/9361/"
+"ca/)\n"
+"Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ca\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: manaradix/module.py:298
+#: manaradix/module.py:302
 #, python-format
 msgid "Path to config file (default: %(default)s)"
 msgstr "Camí al fitxer de configuració (per defecte: %(default)s)"
 
-#: manaradix/module.py:631
+#: manaradix/module.py:640
 #, python-format
 msgid "Created snapshot: %s"
 msgstr "Instantània creada: %s"
 
-#: manaradix/module.py:632
+#: manaradix/module.py:641
 #, python-format
 msgid "  Subvolume:   %s"
 msgstr "  Subvolum:   %s"
 
-#: manaradix/module.py:633
+#: manaradix/module.py:642
 #, python-format
 msgid "  Path:        %s"
 msgstr "  Camí:        %s"
 
-#: manaradix/module.py:634
+#: manaradix/module.py:643
 #, python-format
 msgid "  Type:        %s"
 msgstr "  Tipus:        %s"
 
-#: manaradix/module.py:636
+#: manaradix/module.py:645
 #, python-format
 msgid "  Schedule:    %s"
 msgstr "  Programació:    %s"
 
-#: manaradix/module.py:638
+#: manaradix/module.py:647
 #, python-format
 msgid "  Description: %s"
 msgstr "  Descripció: %s"
 
-#: manaradix/module.py:695
+#: manaradix/module.py:704
 msgid "No snapshots found."
 msgstr "No s'ha trobat cap instantània."
 
-#: manaradix/module.py:727
+#: manaradix/module.py:731
+#, python-format
+msgid "Warning: %s"
+msgstr ""
+
+#: manaradix/module.py:741
+#, python-format
+msgid "Not deleting snapshot %s; use --force to try anyway."
+msgstr ""
+
+#: manaradix/module.py:757
 #, python-format
 msgid "Deleted snapshot: %s"
 msgstr "Instantània suprimida: %s"
 
-#: manaradix/module.py:767
+#: manaradix/module.py:797
 #, python-format
 msgid "[DRY RUN] Would delete %d snapshot(s):"
 msgstr "[SIMULACIÓ] Se suprimiria/en %d instantània/es:"
 
-#: manaradix/module.py:771
+#: manaradix/module.py:801
 #, python-format
 msgid "[DRY RUN] Nothing to prune (%d kept, 0 excess)."
 msgstr "[SIMULACIÓ] Res per suprimir (%d de mantingudes, 0 de sobrants)."
 
-#: manaradix/module.py:773
+#: manaradix/module.py:803
 #, python-format
 msgid "Pruned %d snapshot(s):"
 msgstr "%d instantània/es esporgada/es:"
 
-#: manaradix/module.py:777
+#: manaradix/module.py:807
 #, python-format
 msgid "Nothing to prune (%d kept, no excess)."
 msgstr "Res per esporgar (%d de conservades, sense excés)."
 
-#: manaradix/module.py:792
+#: manaradix/module.py:822
 msgid "Setup not needed: snapshots or policies already exist."
 msgstr "No cal configuració: ja existeixen instantànies o polítiques."
 
-#: manaradix/module.py:797
+#: manaradix/module.py:827
 msgid "Setup needed, but no btrfs filesystem was found on this system."
 msgstr ""
 "Cal fer una configuració, però no s'ha trobat cap sistema de fitxers btrfs "
 "en aquest sistema."
 
-#: manaradix/module.py:802
+#: manaradix/module.py:832
 msgid "Setup needed: no snapshots and no snapshot policies are configured."
 msgstr ""
 "Configuració necessària: no hi ha instantànies ni polítiques d'instantànies "
 "configurades."
 
-#: manaradix/module.py:803
+#: manaradix/module.py:833
 #, python-format
 msgid "Detected role: %s"
 msgstr "Rol detectat: %s"
 
-#: manaradix/module.py:805 manaradix/module.py:853
+#: manaradix/module.py:835 manaradix/module.py:883
 #: manaradix/core/setup_wizard.py:263 manaradix/ui/pages/setup.py:90
 msgid "No setup profiles are available on this system."
 msgstr "En aquest sistema no hi ha perfils de configuració disponibles."
 
-#: manaradix/module.py:807
+#: manaradix/module.py:837
 #, python-format
 msgid "Default profile: %s"
 msgstr "Perfil predeterminat: %s"
 
-#: manaradix/module.py:808
+#: manaradix/module.py:838
 msgid "Run 'manaradix setup apply' to apply it."
 msgstr "Executeu «manaradix setup apply» per aplicar-ho."
 
-#: manaradix/module.py:823
+#: manaradix/module.py:853
 #, python-format
 msgid "[DRY RUN] Would apply the setup profile %s:"
 msgstr "[SIMULACIÓ] S'aplicaria el perfil de configuració %s:"
 
-#: manaradix/module.py:825
+#: manaradix/module.py:855
 #, python-format
 msgid "Applied the setup profile %s:"
 msgstr "S'ha aplicat el perfil de configuració %s:"
 
-#: manaradix/module.py:830
+#: manaradix/module.py:860
 #, python-format
 msgid "  %s: %s (retention: %s)"
 msgstr "  %s: %s (retenció: %s)"
 
-#: manaradix/module.py:837
+#: manaradix/module.py:867
 msgid "would be installed"
 msgstr "s'instal·laria"
 
-#: manaradix/module.py:839
+#: manaradix/module.py:869
 msgid "not available"
 msgstr "no disponible"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "installed"
 msgstr "instal·lat"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "not installed"
 msgstr "no instal·lat"
 
-#: manaradix/module.py:843
+#: manaradix/module.py:873
 #, python-format
 msgid "  GRUB recovery menu: %s"
 msgstr " Menú de recuperació del GRUB: %s"
 
-#: manaradix/module.py:856
+#: manaradix/module.py:886
 msgid "Available setup profiles:"
 msgstr "Perfils de configuració disponibles:"
 
-#: manaradix/module.py:879
+#: manaradix/module.py:909
 msgid "No activities are configured."
 msgstr "No hi ha cap activitat configurada."
 
-#: manaradix/module.py:882
+#: manaradix/module.py:912
 msgid "Activity status:"
 msgstr "Estat de l'activitat:"
 
-#: manaradix/module.py:886 manaradix/ui/pages/dashboard.py:513
+#: manaradix/module.py:916 manaradix/ui/pages/dashboard.py:542
 #: manaradix/ui/pages/triggers.py:313
 msgid "never"
 msgstr "mai"
 
-#: manaradix/module.py:888 manaradix/ui/pages/dashboard.py:515
+#: manaradix/module.py:918 manaradix/ui/pages/dashboard.py:544
 #: manaradix/ui/pages/triggers.py:316
 #, python-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: manaradix/module.py:946
+#: manaradix/module.py:976
 msgid "The manaradix D-Bus service is running."
 msgstr "El servei D-Bus de manaradix s'executa."
 
-#: manaradix/module.py:950
+#: manaradix/module.py:980
 msgid ""
-"The manaradix D-Bus service is not running; it starts automatically on first"
-" use."
+"The manaradix D-Bus service is not running; it starts automatically on first "
+"use."
 msgstr ""
-"El servei D-Bus de manaradix no s'executa. S'inicia automàticament durant el"
-" primer ús."
+"El servei D-Bus de manaradix no s'executa. S'inicia automàticament durant el "
+"primer ús."
 
-#: manaradix/module.py:969
+#: manaradix/module.py:999
 msgid "The manaradix tray applet is running."
 msgstr "La miniaplicació de la safata del Manaradix s'executa."
 
-#: manaradix/module.py:973
+#: manaradix/module.py:1003
 msgid ""
 "The manaradix tray applet is not running; it starts automatically at login."
 msgstr ""
 "La miniaplicació de la safata del sistema de Manaradix no s'executa. "
 "S'inicia automàticament en iniciar la sessió."
 
-#: manaradix/module.py:1021
+#: manaradix/module.py:1051
 #, python-format
 msgid "Status: %s"
 msgstr "Estat: %s"
 
-#: manaradix/module.py:1023
+#: manaradix/module.py:1053
 #, python-format
 msgid "Last started: %s"
 msgstr "Darrer inici: %s"
 
-#: manaradix/module.py:1025
+#: manaradix/module.py:1055
 #, python-format
 msgid "Last finished: %s"
 msgstr "Darrer acabament: %s"
 
-#: manaradix/module.py:1027
+#: manaradix/module.py:1057
 #, python-format
 msgid "Last error: %s"
 msgstr "Darrer error: %s"
 
-#: manaradix/module.py:1038
+#: manaradix/module.py:1068
 msgid "No usage data available. Run 'manaradix usage collect' first."
 msgstr ""
 "No hi ha dades d'ús disponibles. Executeu primer «manaradix usage collect»."
 
-#: manaradix/module.py:1041
+#: manaradix/module.py:1071
 msgid "Snapshot disk usage (last collected):"
 msgstr "Ús del disc a la instantània (darrera recollida):"
 
-#: manaradix/module.py:1076
+#: manaradix/module.py:1106
 #, python-format
 msgid "ID:          %s"
 msgstr "ID:          %s"
 
-#: manaradix/module.py:1077
+#: manaradix/module.py:1107
 #, python-format
 msgid "Subvolume:   %s"
 msgstr "Subvolum:   %s"
 
-#: manaradix/module.py:1078
+#: manaradix/module.py:1108
 #, python-format
 msgid "Path:        %s"
 msgstr "Camí:        %s"
 
-#: manaradix/module.py:1079
+#: manaradix/module.py:1109
 #, python-format
 msgid "Date:        %s"
 msgstr "Data:        %s"
 
-#: manaradix/module.py:1080
+#: manaradix/module.py:1110
 #, python-format
 msgid "Type:        %s"
 msgstr "Tipus:        %s"
 
-#: manaradix/module.py:1081
+#: manaradix/module.py:1111
 #, python-format
 msgid "Read-only:   %s"
 msgstr "De només lectura:   %s"
 
-#: manaradix/module.py:1082
+#: manaradix/module.py:1112
 #, python-format
 msgid "Schedule:    %s"
 msgstr "Programació:    %s"
 
-#: manaradix/module.py:1083
+#: manaradix/module.py:1113
 #, python-format
 msgid "Description: %s"
 msgstr "Descripció: %s"
@@ -331,8 +342,8 @@ msgstr ""
 #: manaradix/core/health.py:230
 msgid "Check the device and restore from the newest good snapshot."
 msgstr ""
-"Comproveu el dispositiu i restaureu-lo a partir de la instantània vàlida més"
-" recent."
+"Comproveu el dispositiu i restaureu-lo a partir de la instantània vàlida més "
+"recent."
 
 #: manaradix/core/health.py:240
 #, python-format
@@ -448,8 +459,7 @@ msgstr "%(count)d instantànies conservades, límits de retenció a %(cap)d."
 #: manaradix/core/health.py:446
 msgid "Delete the oldest ones, or adjust the retention on the Policies page."
 msgstr ""
-"Suprimiu les més antigues o ajusteu-ne la retenció a la pàgina de "
-"polítiques."
+"Suprimiu les més antigues o ajusteu-ne la retenció a la pàgina de polítiques."
 
 #: manaradix/core/health.py:460
 #, python-format
@@ -499,6 +509,35 @@ msgstr "%(count)dinstantànies, la més antiga és del %(date)s."
 msgid "Delete the old ones, or extend the retention policy."
 msgstr "Suprimiu les antigues o amplieu la política de retenció."
 
+#: manaradix/core/removal_safety.py:178
+#, python-format
+msgid "Snapshot removal may fail on %s"
+msgstr ""
+
+#: manaradix/core/removal_safety.py:180
+#, python-format
+msgid "Space for snapshot removal is running out on %s"
+msgstr ""
+
+#: manaradix/core/removal_safety.py:189
+#, python-format
+msgid ""
+"Removing a snapshot needs free metadata space to merge it back into the "
+"filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
+"%(unallocated)s unallocated)."
+msgstr ""
+
+#: manaradix/core/removal_safety.py:203
+msgid ""
+"Free space first: delete large files that no snapshot references, or run a "
+"filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
+"space."
+msgstr ""
+
+#: manaradix/core/removal_safety.py:209
+msgid "Remove old snapshots now, while it is still possible."
+msgstr ""
+
 #: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
 msgid "Boot snapshots are not available: the root filesystem is not btrfs."
 msgstr ""
@@ -533,8 +572,8 @@ msgstr "Perfil de configuració desconegut: %s"
 #: manaradix/core/setup_wizard.py:270
 #, python-format
 msgid ""
-"The %s profile does not apply to this system: no btrfs subvolume matches its"
-" policies."
+"The %s profile does not apply to this system: no btrfs subvolume matches its "
+"policies."
 msgstr ""
 "El perfil %s no s'aplica en aquest sistema: cap subvolum de btrfs no "
 "coincideix amb les seves polítiques."
@@ -548,8 +587,8 @@ msgid ""
 "Daily and weekly snapshots with a boot-time recovery point, plus the GRUB "
 "recovery menu — suited for a graphical workstation."
 msgstr ""
-"Instantànies diàries i setmanals amb un punt de recuperació a l'arrencada, a"
-" més del menú de recuperació del GRUB; adequat per a una estació de treball "
+"Instantànies diàries i setmanals amb un punt de recuperació a l'arrencada, a "
+"més del menú de recuperació del GRUB; adequat per a una estació de treball "
 "gràfica."
 
 #: manaradix/core/template_strings.py:23
@@ -562,8 +601,8 @@ msgid ""
 "subvolumes, a boot-time recovery point and the GRUB recovery menu."
 msgstr ""
 "Captures horàries freqüents amb un període de retenció llarg, cobertura "
-"addicional per a subvolums de dades, un punt de recuperació per al moment de"
-" l'arrencada i el menú de recuperació del GRUB."
+"addicional per a subvolums de dades, un punt de recuperació per al moment de "
+"l'arrencada i el menú de recuperació del GRUB."
 
 #: manaradix/core/template_strings.py:28
 msgid "Kiosk"
@@ -571,40 +610,40 @@ msgstr "Quiosc"
 
 #: manaradix/core/template_strings.py:30
 msgid ""
-"Minimal setup for a single-purpose device: a snapshot at every boot with the"
-" GRUB recovery menu, no periodic snapshots."
+"Minimal setup for a single-purpose device: a snapshot at every boot with the "
+"GRUB recovery menu, no periodic snapshots."
 msgstr ""
 "Configuració mínima per a un dispositiu d'ús específic: una instantània a "
 "cada arrencada mitjançant el menú de recuperació del GRUB; sense "
 "instantànies periòdiques."
 
-#: manaradix/dbus/service.py:94
+#: manaradix/dbus/service.py:95
 #, python-format
 msgid "Unknown method: %s"
 msgstr "Mètode desconegut: %s"
 
-#: manaradix/dbus/service.py:100
+#: manaradix/dbus/service.py:101
 #, python-format
 msgid "Unhandled method: %s"
 msgstr "Mètode no gestionat: %s"
 
-#: manaradix/dbus/service.py:124
+#: manaradix/dbus/service.py:125
 #, python-format
 msgid "Snapshot not found: %s"
 msgstr "Instantània no trobada: %s"
 
-#: manaradix/dbus/service.py:134
+#: manaradix/dbus/service.py:135
 #, python-format
 msgid "Invalid snapshot type: %s"
 msgstr "Tipus d'instantània no vàlid: %s"
 
-#: manaradix/dbus/wire.py:1038
+#: manaradix/dbus/wire.py:1048
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr ""
 "error: «manaradix dbus serve» s'ha d'executar com a arrel (servei del "
 "sistema)."
 
-#: manaradix/dbus/wire.py:1054
+#: manaradix/dbus/wire.py:1064
 msgid "error: the manaradix D-Bus service is already running."
 msgstr "error: el servei D-Bus de manaradix ja s'executa."
 
@@ -627,11 +666,10 @@ msgid "Open manaradix"
 msgstr "Obre el Manaradix"
 
 #: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
-msgid ""
-"Btrfs snapshot, subvolume, and filesystem management utility for Linux"
+msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 msgstr ""
-"Utilitat de gestió d'instantànies, subvolums i sistemes de fitxers Btrfs per"
-" a Linux"
+"Utilitat de gestió d'instantànies, subvolums i sistemes de fitxers Btrfs per "
+"a Linux"
 
 #: manaradix/tray/dbus_menu.py:70
 msgid "Check now"
@@ -646,7 +684,7 @@ msgstr "Quant a"
 msgid "Quit"
 msgstr "Surt"
 
-#: manaradix/ui/renderer.py:343
+#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
 msgid "(no data)"
 msgstr "(sense dades)"
 
@@ -658,8 +696,8 @@ msgid ""
 "any later version."
 msgstr ""
 "El Manaradix és programari lliure: podeu redistribuir-lo i/o modificar-lo "
-"segons els termes de la Llicència Pública General GNU tal com ha publicat la"
-" Free Software Foundation, ja sigui la versió 2 de la Llicència o (a la "
+"segons els termes de la Llicència Pública General GNU tal com ha publicat la "
+"Free Software Foundation, ja sigui la versió 2 de la Llicència o (a la "
 "vostra elecció) qualsevol versió posterior."
 
 #: manaradix/ui/pages/about.py:75
@@ -722,98 +760,106 @@ msgstr "Sistemes de fitxers Btrfs"
 msgid "No btrfs filesystems found."
 msgstr "No s'ha trobat cap sistema de fitxers btrfs."
 
-#: manaradix/ui/pages/dashboard.py:229 manaradix/ui/pages/dashboard.py:309
+#: manaradix/ui/pages/dashboard.py:229 manaradix/ui/pages/dashboard.py:298
 msgid "Filesystem"
 msgstr "Sistema de fitxers"
 
-#: manaradix/ui/pages/dashboard.py:281
-msgid "Data"
-msgstr "Dades"
-
-#: manaradix/ui/pages/dashboard.py:282
-msgid "Metadata"
-msgstr "Metadades"
-
-#: manaradix/ui/pages/dashboard.py:283
-msgid "System"
-msgstr "Sistema"
-
-#: manaradix/ui/pages/dashboard.py:303 manaradix/ui/pages/dashboard.py:323
+#: manaradix/ui/pages/dashboard.py:306
 msgid "Internal Filesystem Usage"
 msgstr "Ús intern del sistema de fitxers"
 
-#: manaradix/ui/pages/dashboard.py:348
+#: manaradix/ui/pages/dashboard.py:321
+msgid "Data"
+msgstr "Dades"
+
+#: manaradix/ui/pages/dashboard.py:322
+msgid "Metadata"
+msgstr "Metadades"
+
+#: manaradix/ui/pages/dashboard.py:323
+msgid "System"
+msgstr "Sistema"
+
+#: manaradix/ui/pages/dashboard.py:337
+msgid "Allocated, unused"
+msgstr ""
+
+#: manaradix/ui/pages/dashboard.py:345
+msgid "Unallocated"
+msgstr ""
+
+#: manaradix/ui/pages/dashboard.py:377
 msgid "Collecting usage data..."
 msgstr "Es recullen dades d'ús..."
 
-#: manaradix/ui/pages/dashboard.py:350
+#: manaradix/ui/pages/dashboard.py:379
 #, python-format
 msgid "Last updated: %s"
 msgstr "Darrera actualització: %s"
 
-#: manaradix/ui/pages/dashboard.py:354
+#: manaradix/ui/pages/dashboard.py:383
 #, python-format
 msgid "Last collection failed: %s"
 msgstr "La darrera recollida de dades ha fallat: %s"
 
-#: manaradix/ui/pages/dashboard.py:356
+#: manaradix/ui/pages/dashboard.py:385
 msgid "No usage data collected yet"
 msgstr "Encara no s'han recollit dades d'ús."
 
-#: manaradix/ui/pages/dashboard.py:379
+#: manaradix/ui/pages/dashboard.py:408
 msgid "Snapshot Usage"
 msgstr "Ús d'instantànies"
 
-#: manaradix/ui/pages/dashboard.py:391
+#: manaradix/ui/pages/dashboard.py:420
 msgid "Force Usage Data Update"
 msgstr "Força l'actualització de les dades d'ús"
 
-#: manaradix/ui/pages/dashboard.py:401 manaradix/ui/pages/dashboard.py:409
+#: manaradix/ui/pages/dashboard.py:430 manaradix/ui/pages/dashboard.py:438
 msgid "Recent Snapshots"
 msgstr "Instantànies recents"
 
-#: manaradix/ui/pages/dashboard.py:404
+#: manaradix/ui/pages/dashboard.py:433
 msgid "No snapshots yet."
 msgstr "Encara no hi ha instantànies."
 
-#: manaradix/ui/pages/dashboard.py:440 manaradix/ui/pages/dashboard.py:447
+#: manaradix/ui/pages/dashboard.py:469 manaradix/ui/pages/dashboard.py:476
 msgid "Active Policies"
 msgstr "Polítiques actives"
 
-#: manaradix/ui/pages/dashboard.py:443
+#: manaradix/ui/pages/dashboard.py:472
 msgid "No active policies."
 msgstr "No hi ha polítiques actives."
 
-#: manaradix/ui/pages/dashboard.py:488
+#: manaradix/ui/pages/dashboard.py:517
 msgid "Activity Status"
 msgstr "Estat de l'activitat"
 
-#: manaradix/ui/pages/dashboard.py:521
+#: manaradix/ui/pages/dashboard.py:550
 msgid "Quick Actions"
 msgstr "Accions ràpides"
 
-#: manaradix/ui/pages/dashboard.py:528
+#: manaradix/ui/pages/dashboard.py:557
 msgid "Create Snapshot"
 msgstr "Crea una instantània"
 
-#: manaradix/ui/pages/dashboard.py:533 manaradix/ui/pages/settings.py:164
+#: manaradix/ui/pages/dashboard.py:562 manaradix/ui/pages/settings.py:164
 msgid "Start Scrub"
 msgstr "Comença la fregada"
 
-#: manaradix/ui/pages/dashboard.py:538 manaradix/ui/pages/triggers.py:238
+#: manaradix/ui/pages/dashboard.py:567 manaradix/ui/pages/triggers.py:238
 msgid "Refresh"
 msgstr "Actualitza"
 
-#: manaradix/ui/pages/dashboard.py:647
+#: manaradix/ui/pages/dashboard.py:676
 #, python-format
 msgid "%s (property)"
 msgstr "%s (propietat)"
 
-#: manaradix/ui/pages/dashboard.py:648
+#: manaradix/ui/pages/dashboard.py:677
 msgid "off"
 msgstr "no actiu"
 
-#: manaradix/ui/pages/dashboard.py:667
+#: manaradix/ui/pages/dashboard.py:696
 #, python-format
 msgid "%d (+%d snapshots)"
 msgstr "%d (+%d instantànies)"
@@ -1055,8 +1101,8 @@ msgstr ""
 
 #: manaradix/ui/pages/setup.py:121
 msgid ""
-"No snapshots or snapshot policies are configured yet. Choose a setup profile"
-" for this system and apply it:"
+"No snapshots or snapshot policies are configured yet. Choose a setup profile "
+"for this system and apply it:"
 msgstr ""
 "Encara no hi ha instantànies ni polítiques d'instantànies configurades. "
 "Trieu un perfil de configuració per a aquest sistema i apliqueu-lo:"
@@ -1077,7 +1123,7 @@ msgstr "Aplica la configuració"
 msgid "Skip"
 msgstr "Omet"
 
-#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:64
+#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:95
 #: manaradix/ui/pages/triggers.py:224
 msgid "Actions"
 msgstr "Accions"
@@ -1118,84 +1164,109 @@ msgstr "Menú de recuperació del GRUB: %s"
 msgid "Setup Applied"
 msgstr "Configuració aplicada"
 
-#: manaradix/ui/pages/snapshots.py:31 manaradix/ui/pages/snapshots.py:103
+#: manaradix/ui/pages/snapshots.py:36 manaradix/ui/pages/snapshots.py:134
 msgid "Snapshots"
 msgstr "Instantànies "
 
-#: manaradix/ui/pages/snapshots.py:54
+#: manaradix/ui/pages/snapshots.py:62
 msgid "Error"
 msgstr "Error"
 
-#: manaradix/ui/pages/snapshots.py:58
+#: manaradix/ui/pages/snapshots.py:66
 #, python-format
 msgid "Error: %s"
 msgstr "Error: %s"
 
-#: manaradix/ui/pages/snapshots.py:70
+#: manaradix/ui/pages/snapshots.py:86
+#, python-format
+msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:92
+msgid "Warning"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:101
 msgid "Target"
 msgstr "Destinació"
 
-#: manaradix/ui/pages/snapshots.py:77
+#: manaradix/ui/pages/snapshots.py:108
 msgid "Create Snapshot…"
 msgstr "Crea una instantània..."
 
-#: manaradix/ui/pages/snapshots.py:82
+#: manaradix/ui/pages/snapshots.py:113
 msgid "Delete Selected"
 msgstr "Suprimeix la selecció"
 
-#: manaradix/ui/pages/snapshots.py:87
+#: manaradix/ui/pages/snapshots.py:118
 msgid "Restore Selected"
 msgstr "Restaura la selecció"
 
-#: manaradix/ui/pages/snapshots.py:92
+#: manaradix/ui/pages/snapshots.py:123
 msgid "Browse Selected"
 msgstr "Navega per la selecció"
 
-#: manaradix/ui/pages/snapshots.py:97
+#: manaradix/ui/pages/snapshots.py:128
 msgid "Export Selected"
 msgstr "Exporta la selecció"
 
-#: manaradix/ui/pages/snapshots.py:128
+#: manaradix/ui/pages/snapshots.py:159
+msgid "Delete"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:163
+msgid "Restore"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:168
+msgid "Browse"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:172
+msgid "Export"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:180
 msgid "Filters"
 msgstr "Filtres"
 
-#: manaradix/ui/pages/snapshots.py:132
+#: manaradix/ui/pages/snapshots.py:184
 msgid "Subvolume"
 msgstr "Subvolum"
 
-#: manaradix/ui/pages/snapshots.py:139
+#: manaradix/ui/pages/snapshots.py:191
 msgid "Type"
 msgstr "Tipus"
 
-#: manaradix/ui/pages/snapshots.py:152
+#: manaradix/ui/pages/snapshots.py:204
 #, python-format
 msgid "Snapshot Detail: %s"
 msgstr "Detall de la instantània: %s"
 
-#: manaradix/ui/pages/snapshots.py:154
+#: manaradix/ui/pages/snapshots.py:206
 #, python-format
 msgid "Path: %s"
 msgstr "Camí: %s"
 
-#: manaradix/ui/pages/snapshots.py:155
+#: manaradix/ui/pages/snapshots.py:207
 #, python-format
 msgid "Date: %s"
 msgstr "Data: %s"
 
-#: manaradix/ui/pages/snapshots.py:156
+#: manaradix/ui/pages/snapshots.py:208
 #, python-format
 msgid "Read-only: %s"
 msgstr "De només lectura: %s"
 
-#: manaradix/ui/pages/snapshots.py:159
+#: manaradix/ui/pages/snapshots.py:211
 msgid "Update Description"
 msgstr "Descripció de l'actualització"
 
-#: manaradix/ui/pages/snapshots.py:164
+#: manaradix/ui/pages/snapshots.py:216
 msgid "New description"
 msgstr "Descripció nova"
 
-#: manaradix/ui/pages/snapshots.py:209
+#: manaradix/ui/pages/snapshots.py:276
 #, python-format
 msgid "Snapshot not found on disk: %s"
 msgstr "No s'ha trobat la instantània al disc: %s"

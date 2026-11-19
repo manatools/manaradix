@@ -153,7 +153,8 @@ class ManaradixClient:
             mount: Mount point of the btrfs filesystem (default "/").
 
         Returns:
-            The filesystem usage dict.
+            The filesystem usage dict, shaped like
+            ``BtrfsOps.filesystem_usage()`` (``{}`` when unavailable).
 
         Raises:
             AuthorizationError: The caller lacks the read polkit action.
@@ -162,7 +163,9 @@ class ManaradixClient:
 
         Requires the read polkit action.
         """
-        return self._call("FilesystemUsage", mount)
+        from manaradix.dbus.convert import usage_from_dbus
+
+        return usage_from_dbus(self._call("FilesystemUsage", mount))
 
     def filesystem_show(self) -> list[dict]:
         """List all btrfs filesystems with their devices and sizes.
@@ -429,7 +432,8 @@ class ManaradixClient:
         )
 
     def delete_snapshot(
-        self, snapshot_id: str, mount: str = "/", *, dry_run: bool = False
+        self, snapshot_id: str, mount: str = "/", *, dry_run: bool = False,
+        force: bool = False,
     ) -> bool:
         """Delete a snapshot and its metadata.
 
@@ -437,6 +441,8 @@ class ManaradixClient:
             snapshot_id: The snapshot ID to delete.
             mount: Mount point of the btrfs filesystem (default "/").
             dry_run: Preview only (default False).
+            force: Delete even when free space is estimated too low for
+                the removal to succeed (default False).
 
         Returns:
             True on success.
@@ -445,12 +451,15 @@ class ManaradixClient:
             AuthorizationError: The caller lacks the manage-snapshots polkit
                 action.
             NotFoundError: No snapshot with that ID.
-            OperationError: The btrfs operation failed.
+            OperationError: The btrfs operation failed, or free space is
+                critically low and *force* is false.
             DaemonUnavailableError: The service is not running.
 
         Requires the manage-snapshots polkit action.
         """
-        return self._call("DeleteSnapshot", snapshot_id, mount, dry_run)
+        return self._call(
+            "DeleteSnapshot", snapshot_id, mount, dry_run, force
+        )
 
     def prune_snapshots(
         self, subvolume: str, schedule: str, keep_count: int,

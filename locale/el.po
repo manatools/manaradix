@@ -2,279 +2,289 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the manaradix package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # Yuri Chornoivan <yurchor@ukr.net>, 2026
 # Dimitrios Glentadakis <dglent@free.fr>, 2026
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 19:06+0100\n"
+"POT-Creation-Date: 2026-11-19 14:20+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
 "Last-Translator: Dimitrios Glentadakis <dglent@free.fr>, 2026\n"
 "Language-Team: Greek (https://app.transifex.com/MageiaLinux/teams/9361/el/)\n"
+"Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: el\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: manaradix/module.py:298
+#: manaradix/module.py:302
 #, python-format
 msgid "Path to config file (default: %(default)s)"
 msgstr "Διαδρομή του αρχείου διαμόρφωσης (εξ ορισμού: %(default)s)"
 
-#: manaradix/module.py:631
+#: manaradix/module.py:640
 #, python-format
 msgid "Created snapshot: %s"
 msgstr "Δημιουργήθηκε το στιγμιότυπο: %s"
 
-#: manaradix/module.py:632
+#: manaradix/module.py:641
 #, python-format
 msgid "  Subvolume:   %s"
 msgstr "  Υποτόμος:        %s"
 
-#: manaradix/module.py:633
+#: manaradix/module.py:642
 #, python-format
 msgid "  Path:        %s"
 msgstr "  Διαδρομή:        %s"
 
-#: manaradix/module.py:634
+#: manaradix/module.py:643
 #, python-format
 msgid "  Type:        %s"
 msgstr "  Τύπος:           %s"
 
-#: manaradix/module.py:636
+#: manaradix/module.py:645
 #, python-format
 msgid "  Schedule:    %s"
 msgstr "  Προγραμματισμός: %s"
 
-#: manaradix/module.py:638
+#: manaradix/module.py:647
 #, python-format
 msgid "  Description: %s"
 msgstr "  Περιγραφή:       %s"
 
-#: manaradix/module.py:695
+#: manaradix/module.py:704
 msgid "No snapshots found."
 msgstr "Δεν βρέθηκαν στιγμιότυπα."
 
-#: manaradix/module.py:727
+#: manaradix/module.py:731
+#, python-format
+msgid "Warning: %s"
+msgstr ""
+
+#: manaradix/module.py:741
+#, python-format
+msgid "Not deleting snapshot %s; use --force to try anyway."
+msgstr ""
+
+#: manaradix/module.py:757
 #, python-format
 msgid "Deleted snapshot: %s"
 msgstr "Διαγράφηκε το στιγμιότυπο: %s"
 
-#: manaradix/module.py:767
+#: manaradix/module.py:797
 #, python-format
 msgid "[DRY RUN] Would delete %d snapshot(s):"
 msgstr "[ΔΟΚΙΜΑΣΤΙΚΗ ΕΚΤΕΛΕΣΗ] Θα διαγράφονταν %d στιγμιότυπα:"
 
-#: manaradix/module.py:771
+#: manaradix/module.py:801
 #, python-format
 msgid "[DRY RUN] Nothing to prune (%d kept, 0 excess)."
 msgstr ""
 "[ΔΟΚΙΜΑΣΤΙΚΗ ΕΚΤΕΛΕΣΗ] Δεν υπάρχουν στιγμιότυπα προς εκκαθάριση "
 "(διατηρούνται %d, δεν υπάρχει πλεόνασμα)."
 
-#: manaradix/module.py:773
+#: manaradix/module.py:803
 #, python-format
 msgid "Pruned %d snapshot(s):"
 msgstr "Εκκαθαρίστηκαν %d στιγμιότυπα:"
 
-#: manaradix/module.py:777
+#: manaradix/module.py:807
 #, python-format
 msgid "Nothing to prune (%d kept, no excess)."
 msgstr ""
 "Δεν υπάρχουν στιγμιότυπα προς εκκαθάριση (διατηρούνται %d, δεν υπάρχει "
 "πλεόνασμα)."
 
-#: manaradix/module.py:792
+#: manaradix/module.py:822
 msgid "Setup not needed: snapshots or policies already exist."
 msgstr "Δεν απαιτείται αρχική ρύθμιση: υπάρχουν ήδη στιγμιότυπα ή πολιτικές."
 
-#: manaradix/module.py:797
+#: manaradix/module.py:827
 msgid "Setup needed, but no btrfs filesystem was found on this system."
 msgstr ""
-"Απαιτείται αρχική ρύθμιση, αλλά δεν βρέθηκε σύστημα αρχείων btrfs σε αυτό το"
-" σύστημα."
+"Απαιτείται αρχική ρύθμιση, αλλά δεν βρέθηκε σύστημα αρχείων btrfs σε αυτό το "
+"σύστημα."
 
-#: manaradix/module.py:802
+#: manaradix/module.py:832
 msgid "Setup needed: no snapshots and no snapshot policies are configured."
 msgstr ""
 "Απαιτείται αρχική ρύθμιση: δεν έχουν διαμορφωθεί στιγμιότυπα ή πολιτικές "
 "στιγμιοτύπων."
 
-#: manaradix/module.py:803
+#: manaradix/module.py:833
 #, python-format
 msgid "Detected role: %s"
 msgstr "Εντοπίστηκε ο ρόλος: %s"
 
-#: manaradix/module.py:805 manaradix/module.py:853
+#: manaradix/module.py:835 manaradix/module.py:883
 #: manaradix/core/setup_wizard.py:263 manaradix/ui/pages/setup.py:90
 msgid "No setup profiles are available on this system."
 msgstr "Δεν υπάρχουν διαθέσιμα προφίλ αρχικής ρύθμισης σε αυτό το σύστημα."
 
-#: manaradix/module.py:807
+#: manaradix/module.py:837
 #, python-format
 msgid "Default profile: %s"
 msgstr "Εξ ορισμού προφίλ: %s"
 
-#: manaradix/module.py:808
+#: manaradix/module.py:838
 msgid "Run 'manaradix setup apply' to apply it."
 msgstr "Εκτελέστε την εντολή 'manaradix setup apply' για να το εφαρμόσετε."
 
-#: manaradix/module.py:823
+#: manaradix/module.py:853
 #, python-format
 msgid "[DRY RUN] Would apply the setup profile %s:"
 msgstr "[ΔΟΚΙΜΑΣΤΙΚΗ ΕΚΤΕΛΕΣΗ] Θα εφαρμοζόταν το προφίλ αρχικής ρύθμισης %s:"
 
-#: manaradix/module.py:825
+#: manaradix/module.py:855
 #, python-format
 msgid "Applied the setup profile %s:"
 msgstr "Εφαρμόστηκε το προφίλ αρχικής ρύθμισης %s:"
 
-#: manaradix/module.py:830
+#: manaradix/module.py:860
 #, python-format
 msgid "  %s: %s (retention: %s)"
 msgstr "  %s: %s (διατήρηση: %s)"
 
-#: manaradix/module.py:837
+#: manaradix/module.py:867
 msgid "would be installed"
 msgstr "θα γινόταν εγκατάσταση"
 
-#: manaradix/module.py:839
+#: manaradix/module.py:869
 msgid "not available"
 msgstr "δεν είναι διαθέσιμο"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "installed"
 msgstr "εγκατεστημένο"
 
-#: manaradix/module.py:842 manaradix/ui/pages/settings.py:190
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
 #: manaradix/ui/pages/setup.py:271
 msgid "not installed"
 msgstr "δεν είναι εγκατεστημένο"
 
-#: manaradix/module.py:843
+#: manaradix/module.py:873
 #, python-format
 msgid "  GRUB recovery menu: %s"
 msgstr "  Μενού ανάκτησης GRUB: %s"
 
-#: manaradix/module.py:856
+#: manaradix/module.py:886
 msgid "Available setup profiles:"
 msgstr "Διαθέσιμα προφίλ αρχικής ρύθμισης:"
 
-#: manaradix/module.py:879
+#: manaradix/module.py:909
 msgid "No activities are configured."
 msgstr "Δεν έχουν διαμορφωθεί δραστηριότητες."
 
-#: manaradix/module.py:882
+#: manaradix/module.py:912
 msgid "Activity status:"
 msgstr "Κατάσταση δραστηριοτήτων:"
 
-#: manaradix/module.py:886 manaradix/ui/pages/dashboard.py:513
+#: manaradix/module.py:916 manaradix/ui/pages/dashboard.py:542
 #: manaradix/ui/pages/triggers.py:313
 msgid "never"
 msgstr "ποτέ"
 
-#: manaradix/module.py:888 manaradix/ui/pages/dashboard.py:515
+#: manaradix/module.py:918 manaradix/ui/pages/dashboard.py:544
 #: manaradix/ui/pages/triggers.py:316
 #, python-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: manaradix/module.py:946
+#: manaradix/module.py:976
 msgid "The manaradix D-Bus service is running."
 msgstr "Η υπηρεσία D-Bus του manaradix εκτελείται."
 
-#: manaradix/module.py:950
+#: manaradix/module.py:980
 msgid ""
-"The manaradix D-Bus service is not running; it starts automatically on first"
-" use."
+"The manaradix D-Bus service is not running; it starts automatically on first "
+"use."
 msgstr ""
 "Η υπηρεσία D-Bus του manaradix δεν εκτελείται. Ξεκινά αυτόματα κατά την "
 "πρώτη χρήση."
 
-#: manaradix/module.py:969
+#: manaradix/module.py:999
 msgid "The manaradix tray applet is running."
 msgstr "Η μικροεφαρμογή του manaradix στο πλαίσιο συστήματος εκτελείται."
 
-#: manaradix/module.py:973
+#: manaradix/module.py:1003
 msgid ""
 "The manaradix tray applet is not running; it starts automatically at login."
 msgstr ""
 "Η μικροεφαρμογή του manaradix στο πλαίσιο συστήματος δεν εκτελείται. Ξεκινά "
 "αυτόματα κατά τη σύνδεση."
 
-#: manaradix/module.py:1021
+#: manaradix/module.py:1051
 #, python-format
 msgid "Status: %s"
 msgstr "Κατάσταση: %s"
 
-#: manaradix/module.py:1023
+#: manaradix/module.py:1053
 #, python-format
 msgid "Last started: %s"
 msgstr "Τελευταία έναρξη: %s"
 
-#: manaradix/module.py:1025
+#: manaradix/module.py:1055
 #, python-format
 msgid "Last finished: %s"
 msgstr "Τελευταία ολοκλήρωση: %s"
 
-#: manaradix/module.py:1027
+#: manaradix/module.py:1057
 #, python-format
 msgid "Last error: %s"
 msgstr "Τελευταίο σφάλμα: %s"
 
-#: manaradix/module.py:1038
+#: manaradix/module.py:1068
 msgid "No usage data available. Run 'manaradix usage collect' first."
 msgstr ""
 "Δεν υπάρχουν διαθέσιμα δεδομένα χρήσης. Εκτελέστε πρώτα την εντολή "
 "'manaradix usage collect'."
 
-#: manaradix/module.py:1041
+#: manaradix/module.py:1071
 msgid "Snapshot disk usage (last collected):"
 msgstr "Χρήση δίσκου από στιγμιότυπα (τελευταία συλλογή δεδομένων):"
 
-#: manaradix/module.py:1076
+#: manaradix/module.py:1106
 #, python-format
 msgid "ID:          %s"
 msgstr "Αναγνωριστικό:     %s"
 
-#: manaradix/module.py:1077
+#: manaradix/module.py:1107
 #, python-format
 msgid "Subvolume:   %s"
 msgstr "Υποτόμος:          %s"
 
-#: manaradix/module.py:1078
+#: manaradix/module.py:1108
 #, python-format
 msgid "Path:        %s"
 msgstr "Διαδρομή:          %s"
 
-#: manaradix/module.py:1079
+#: manaradix/module.py:1109
 #, python-format
 msgid "Date:        %s"
 msgstr "Ημερομηνία:        %s"
 
-#: manaradix/module.py:1080
+#: manaradix/module.py:1110
 #, python-format
 msgid "Type:        %s"
 msgstr "Τύπος:             %s"
 
-#: manaradix/module.py:1081
+#: manaradix/module.py:1111
 #, python-format
 msgid "Read-only:   %s"
 msgstr "Μόνο για ανάγνωση: %s"
 
-#: manaradix/module.py:1082
+#: manaradix/module.py:1112
 #, python-format
 msgid "Schedule:    %s"
 msgstr "Προγραμματισμός:   %s"
 
-#: manaradix/module.py:1083
+#: manaradix/module.py:1113
 #, python-format
 msgid "Description: %s"
 msgstr "Περιγραφή:         %s"
@@ -502,8 +512,7 @@ msgstr ""
 #, python-format
 msgid "%(tier)s snapshots older than %(days)d days on %(subvol)s"
 msgstr ""
-"Στιγμιότυπα κατηγορίας %(tier)s παλαιότερα των %(days)d ημερών στο "
-"%(subvol)s"
+"Στιγμιότυπα κατηγορίας %(tier)s παλαιότερα των %(days)d ημερών στο %(subvol)s"
 
 #: manaradix/core/health.py:511
 #, python-format
@@ -512,14 +521,42 @@ msgstr "%(count)d στιγμιότυπα, το παλαιότερο με ημε�
 
 #: manaradix/core/health.py:513
 msgid "Delete the old ones, or extend the retention policy."
+msgstr "Διαγράψτε τα παλιά ή παρατείνετε την περίοδο διατήρησης στην πολιτική."
+
+#: manaradix/core/removal_safety.py:178
+#, python-format
+msgid "Snapshot removal may fail on %s"
 msgstr ""
-"Διαγράψτε τα παλιά ή παρατείνετε την περίοδο διατήρησης στην πολιτική."
+
+#: manaradix/core/removal_safety.py:180
+#, python-format
+msgid "Space for snapshot removal is running out on %s"
+msgstr ""
+
+#: manaradix/core/removal_safety.py:189
+#, python-format
+msgid ""
+"Removing a snapshot needs free metadata space to merge it back into the "
+"filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
+"%(unallocated)s unallocated)."
+msgstr ""
+
+#: manaradix/core/removal_safety.py:203
+msgid ""
+"Free space first: delete large files that no snapshot references, or run a "
+"filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
+"space."
+msgstr ""
+
+#: manaradix/core/removal_safety.py:209
+msgid "Remove old snapshots now, while it is still possible."
+msgstr ""
 
 #: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
 msgid "Boot snapshots are not available: the root filesystem is not btrfs."
 msgstr ""
-"Δεν διατίθενται στιγμιότυπα κατά την εκκίνηση: το ριζικό σύστημα αρχείων δεν"
-" είναι btrfs."
+"Δεν διατίθενται στιγμιότυπα κατά την εκκίνηση: το ριζικό σύστημα αρχείων δεν "
+"είναι btrfs."
 
 #: manaradix/core/setup_wizard.py:185 manaradix/ui/pages/setup.py:208
 #: manaradix/ui/pages/setup.py:232
@@ -549,8 +586,8 @@ msgstr "Άγνωστο προφίλ αρχικής ρύθμισης: %s"
 #: manaradix/core/setup_wizard.py:270
 #, python-format
 msgid ""
-"The %s profile does not apply to this system: no btrfs subvolume matches its"
-" policies."
+"The %s profile does not apply to this system: no btrfs subvolume matches its "
+"policies."
 msgstr ""
 "Το προφίλ %s δεν μπορεί να εφαρμοστεί σε αυτό το σύστημα: κανένας υποτόμος "
 "btrfs δεν αντιστοιχεί στις πολιτικές του."
@@ -587,39 +624,39 @@ msgstr "Τερματικό ειδικής χρήσης"
 
 #: manaradix/core/template_strings.py:30
 msgid ""
-"Minimal setup for a single-purpose device: a snapshot at every boot with the"
-" GRUB recovery menu, no periodic snapshots."
+"Minimal setup for a single-purpose device: a snapshot at every boot with the "
+"GRUB recovery menu, no periodic snapshots."
 msgstr ""
 "Ελάχιστη διαμόρφωση για συσκευή ειδικής χρήσης: ένα στιγμιότυπο σε κάθε "
 "εκκίνηση με μενού ανάκτησης GRUB, χωρίς περιοδικά στιγμιότυπα."
 
-#: manaradix/dbus/service.py:94
+#: manaradix/dbus/service.py:95
 #, python-format
 msgid "Unknown method: %s"
 msgstr "Άγνωστη μέθοδος: %s"
 
-#: manaradix/dbus/service.py:100
+#: manaradix/dbus/service.py:101
 #, python-format
 msgid "Unhandled method: %s"
 msgstr "Μέθοδος χωρίς χειρισμό: %s"
 
-#: manaradix/dbus/service.py:124
+#: manaradix/dbus/service.py:125
 #, python-format
 msgid "Snapshot not found: %s"
 msgstr "Δεν βρέθηκε το στιγμιότυπο: %s"
 
-#: manaradix/dbus/service.py:134
+#: manaradix/dbus/service.py:135
 #, python-format
 msgid "Invalid snapshot type: %s"
 msgstr "Μη έγκυρος τύπος στιγμιοτύπου: %s"
 
-#: manaradix/dbus/wire.py:1038
+#: manaradix/dbus/wire.py:1048
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr ""
 "σφάλμα: η εντολή 'manaradix dbus serve' πρέπει να εκτελείται ως root "
 "(υπηρεσία συστήματος)."
 
-#: manaradix/dbus/wire.py:1054
+#: manaradix/dbus/wire.py:1064
 msgid "error: the manaradix D-Bus service is already running."
 msgstr "σφάλμα: η υπηρεσία D-Bus του manaradix εκτελείται ήδη."
 
@@ -642,11 +679,10 @@ msgid "Open manaradix"
 msgstr "Άνοιγμα του manaradix"
 
 #: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
-msgid ""
-"Btrfs snapshot, subvolume, and filesystem management utility for Linux"
+msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 msgstr ""
-"Εργαλείο διαχείρισης στιγμιοτύπων, υποτόμων και συστημάτων αρχείων Btrfs για"
-" το Linux"
+"Εργαλείο διαχείρισης στιγμιοτύπων, υποτόμων και συστημάτων αρχείων Btrfs για "
+"το Linux"
 
 #: manaradix/tray/dbus_menu.py:70
 msgid "Check now"
@@ -661,7 +697,7 @@ msgstr "Περί"
 msgid "Quit"
 msgstr "Έξοδος"
 
-#: manaradix/ui/renderer.py:343
+#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
 msgid "(no data)"
 msgstr "(χωρίς δεδομένα)"
 
@@ -672,10 +708,10 @@ msgid ""
 "Software Foundation, either version 2 of the License, or (at your option) "
 "any later version."
 msgstr ""
-"Το Manaradix είναι ελεύθερο λογισμικό: μπορείτε να το αναδιανείμετε ή/και να"
-" το τροποποιήσετε υπό τους όρους της Γενικής Άδειας Δημόσιας Χρήσης GNU, "
-"όπως δημοσιεύεται από το Ίδρυμα Ελεύθερου Λογισμικού, είτε της έκδοσης 2 της"
-" Άδειας είτε (κατ' επιλογήν σας) οποιασδήποτε μεταγενέστερης έκδοσης."
+"Το Manaradix είναι ελεύθερο λογισμικό: μπορείτε να το αναδιανείμετε ή/και να "
+"το τροποποιήσετε υπό τους όρους της Γενικής Άδειας Δημόσιας Χρήσης GNU, όπως "
+"δημοσιεύεται από το Ίδρυμα Ελεύθερου Λογισμικού, είτε της έκδοσης 2 της "
+"Άδειας είτε (κατ' επιλογήν σας) οποιασδήποτε μεταγενέστερης έκδοσης."
 
 #: manaradix/ui/pages/about.py:75
 #, python-format
@@ -737,98 +773,106 @@ msgstr "Συστήματα αρχείων Btrfs"
 msgid "No btrfs filesystems found."
 msgstr "Δεν βρέθηκαν συστήματα αρχείων btrfs."
 
-#: manaradix/ui/pages/dashboard.py:229 manaradix/ui/pages/dashboard.py:309
+#: manaradix/ui/pages/dashboard.py:229 manaradix/ui/pages/dashboard.py:298
 msgid "Filesystem"
 msgstr "Σύστημα αρχείων"
 
-#: manaradix/ui/pages/dashboard.py:281
-msgid "Data"
-msgstr "Δεδομένα"
-
-#: manaradix/ui/pages/dashboard.py:282
-msgid "Metadata"
-msgstr "Μεταδεδομένα"
-
-#: manaradix/ui/pages/dashboard.py:283
-msgid "System"
-msgstr "Σύστημα"
-
-#: manaradix/ui/pages/dashboard.py:303 manaradix/ui/pages/dashboard.py:323
+#: manaradix/ui/pages/dashboard.py:306
 msgid "Internal Filesystem Usage"
 msgstr "Εσωτερική χρήση χώρου του συστήματος αρχείων"
 
-#: manaradix/ui/pages/dashboard.py:348
+#: manaradix/ui/pages/dashboard.py:321
+msgid "Data"
+msgstr "Δεδομένα"
+
+#: manaradix/ui/pages/dashboard.py:322
+msgid "Metadata"
+msgstr "Μεταδεδομένα"
+
+#: manaradix/ui/pages/dashboard.py:323
+msgid "System"
+msgstr "Σύστημα"
+
+#: manaradix/ui/pages/dashboard.py:337
+msgid "Allocated, unused"
+msgstr ""
+
+#: manaradix/ui/pages/dashboard.py:345
+msgid "Unallocated"
+msgstr ""
+
+#: manaradix/ui/pages/dashboard.py:377
 msgid "Collecting usage data..."
 msgstr "Συλλογή δεδομένων χρήσης..."
 
-#: manaradix/ui/pages/dashboard.py:350
+#: manaradix/ui/pages/dashboard.py:379
 #, python-format
 msgid "Last updated: %s"
 msgstr "Τελευταία ενημέρωση: %s"
 
-#: manaradix/ui/pages/dashboard.py:354
+#: manaradix/ui/pages/dashboard.py:383
 #, python-format
 msgid "Last collection failed: %s"
 msgstr "Αποτυχία της τελευταίας συλλογής δεδομένων: %s"
 
-#: manaradix/ui/pages/dashboard.py:356
+#: manaradix/ui/pages/dashboard.py:385
 msgid "No usage data collected yet"
 msgstr "Δεν έχουν συλλεχθεί ακόμη δεδομένα χρήσης"
 
-#: manaradix/ui/pages/dashboard.py:379
+#: manaradix/ui/pages/dashboard.py:408
 msgid "Snapshot Usage"
 msgstr "Χρήση χώρου από στιγμιότυπα"
 
-#: manaradix/ui/pages/dashboard.py:391
+#: manaradix/ui/pages/dashboard.py:420
 msgid "Force Usage Data Update"
 msgstr "Εξαναγκασμός ενημέρωσης δεδομένων χρήσης"
 
-#: manaradix/ui/pages/dashboard.py:401 manaradix/ui/pages/dashboard.py:409
+#: manaradix/ui/pages/dashboard.py:430 manaradix/ui/pages/dashboard.py:438
 msgid "Recent Snapshots"
 msgstr "Πρόσφατα στιγμιότυπα"
 
-#: manaradix/ui/pages/dashboard.py:404
+#: manaradix/ui/pages/dashboard.py:433
 msgid "No snapshots yet."
 msgstr "Δεν υπάρχουν ακόμη στιγμιότυπα."
 
-#: manaradix/ui/pages/dashboard.py:440 manaradix/ui/pages/dashboard.py:447
+#: manaradix/ui/pages/dashboard.py:469 manaradix/ui/pages/dashboard.py:476
 msgid "Active Policies"
 msgstr "Ενεργές πολιτικές"
 
-#: manaradix/ui/pages/dashboard.py:443
+#: manaradix/ui/pages/dashboard.py:472
 msgid "No active policies."
 msgstr "Δεν υπάρχουν ενεργές πολιτικές."
 
-#: manaradix/ui/pages/dashboard.py:488
+#: manaradix/ui/pages/dashboard.py:517
 msgid "Activity Status"
 msgstr "Κατάσταση δραστηριοτήτων"
 
-#: manaradix/ui/pages/dashboard.py:521
+#: manaradix/ui/pages/dashboard.py:550
 msgid "Quick Actions"
 msgstr "Γρήγορες ενέργειες"
 
-#: manaradix/ui/pages/dashboard.py:528
+#: manaradix/ui/pages/dashboard.py:557
 msgid "Create Snapshot"
 msgstr "Δημιουργία στιγμιοτύπου"
 
-#: manaradix/ui/pages/dashboard.py:533 manaradix/ui/pages/settings.py:164
+#: manaradix/ui/pages/dashboard.py:562 manaradix/ui/pages/settings.py:164
 msgid "Start Scrub"
 msgstr "Έναρξη ελέγχου ακεραιότητας"
 
-#: manaradix/ui/pages/dashboard.py:538 manaradix/ui/pages/triggers.py:238
+#: manaradix/ui/pages/dashboard.py:567 manaradix/ui/pages/triggers.py:238
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-#: manaradix/ui/pages/dashboard.py:647
+#: manaradix/ui/pages/dashboard.py:676
 #, python-format
 msgid "%s (property)"
 msgstr "%s (ιδιότητα)"
 
-#: manaradix/ui/pages/dashboard.py:648
+#: manaradix/ui/pages/dashboard.py:677
 msgid "off"
 msgstr "ανενεργό"
 
-#: manaradix/ui/pages/dashboard.py:667
+#: manaradix/ui/pages/dashboard.py:696
 #, python-format
 msgid "%d (+%d snapshots)"
 msgstr "%d (+%d στιγμιότυπα)"
@@ -1070,8 +1114,8 @@ msgstr ""
 
 #: manaradix/ui/pages/setup.py:121
 msgid ""
-"No snapshots or snapshot policies are configured yet. Choose a setup profile"
-" for this system and apply it:"
+"No snapshots or snapshot policies are configured yet. Choose a setup profile "
+"for this system and apply it:"
 msgstr ""
 "Δεν έχουν διαμορφωθεί ακόμη στιγμιότυπα ή πολιτικές στιγμιοτύπων. Επιλέξτε "
 "ένα προφίλ αρχικής ρύθμισης για αυτό το σύστημα και εφαρμόστε το:"
@@ -1092,7 +1136,7 @@ msgstr "Εφαρμογή αρχικής ρύθμισης"
 msgid "Skip"
 msgstr "Παράλειψη"
 
-#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:64
+#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:95
 #: manaradix/ui/pages/triggers.py:224
 msgid "Actions"
 msgstr "Ενέργειες"
@@ -1133,84 +1177,109 @@ msgstr "Μενού ανάκτησης GRUB: %s"
 msgid "Setup Applied"
 msgstr "Η αρχική ρύθμιση εφαρμόστηκε"
 
-#: manaradix/ui/pages/snapshots.py:31 manaradix/ui/pages/snapshots.py:103
+#: manaradix/ui/pages/snapshots.py:36 manaradix/ui/pages/snapshots.py:134
 msgid "Snapshots"
 msgstr "Στιγμιότυπα"
 
-#: manaradix/ui/pages/snapshots.py:54
+#: manaradix/ui/pages/snapshots.py:62
 msgid "Error"
 msgstr "Σφάλμα"
 
-#: manaradix/ui/pages/snapshots.py:58
+#: manaradix/ui/pages/snapshots.py:66
 #, python-format
 msgid "Error: %s"
 msgstr "Σφάλμα: %s"
 
-#: manaradix/ui/pages/snapshots.py:70
+#: manaradix/ui/pages/snapshots.py:86
+#, python-format
+msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:92
+msgid "Warning"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:101
 msgid "Target"
 msgstr "Στόχος"
 
-#: manaradix/ui/pages/snapshots.py:77
+#: manaradix/ui/pages/snapshots.py:108
 msgid "Create Snapshot…"
 msgstr "Δημιουργία στιγμιοτύπου…"
 
-#: manaradix/ui/pages/snapshots.py:82
+#: manaradix/ui/pages/snapshots.py:113
 msgid "Delete Selected"
 msgstr "Διαγραφή επιλεγμένων"
 
-#: manaradix/ui/pages/snapshots.py:87
+#: manaradix/ui/pages/snapshots.py:118
 msgid "Restore Selected"
 msgstr "Επαναφορά επιλεγμένων"
 
-#: manaradix/ui/pages/snapshots.py:92
+#: manaradix/ui/pages/snapshots.py:123
 msgid "Browse Selected"
 msgstr "Περιήγηση στα επιλεγμένα"
 
-#: manaradix/ui/pages/snapshots.py:97
+#: manaradix/ui/pages/snapshots.py:128
 msgid "Export Selected"
 msgstr "Εξαγωγή επιλεγμένων"
 
-#: manaradix/ui/pages/snapshots.py:128
+#: manaradix/ui/pages/snapshots.py:159
+msgid "Delete"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:163
+msgid "Restore"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:168
+msgid "Browse"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:172
+msgid "Export"
+msgstr ""
+
+#: manaradix/ui/pages/snapshots.py:180
 msgid "Filters"
 msgstr "Φίλτρα"
 
-#: manaradix/ui/pages/snapshots.py:132
+#: manaradix/ui/pages/snapshots.py:184
 msgid "Subvolume"
 msgstr "Υποτόμος"
 
-#: manaradix/ui/pages/snapshots.py:139
+#: manaradix/ui/pages/snapshots.py:191
 msgid "Type"
 msgstr "Τύπος"
 
-#: manaradix/ui/pages/snapshots.py:152
+#: manaradix/ui/pages/snapshots.py:204
 #, python-format
 msgid "Snapshot Detail: %s"
 msgstr "Λεπτομέρειες στιγμιοτύπου: %s"
 
-#: manaradix/ui/pages/snapshots.py:154
+#: manaradix/ui/pages/snapshots.py:206
 #, python-format
 msgid "Path: %s"
 msgstr "Διαδρομή: %s"
 
-#: manaradix/ui/pages/snapshots.py:155
+#: manaradix/ui/pages/snapshots.py:207
 #, python-format
 msgid "Date: %s"
 msgstr "Ημερομηνία: %s"
 
-#: manaradix/ui/pages/snapshots.py:156
+#: manaradix/ui/pages/snapshots.py:208
 #, python-format
 msgid "Read-only: %s"
 msgstr "Μόνο για ανάγνωση: %s"
 
-#: manaradix/ui/pages/snapshots.py:159
+#: manaradix/ui/pages/snapshots.py:211
 msgid "Update Description"
 msgstr "Ενημέρωση περιγραφής"
 
-#: manaradix/ui/pages/snapshots.py:164
+#: manaradix/ui/pages/snapshots.py:216
 msgid "New description"
 msgstr "Νέα περιγραφή"
 
-#: manaradix/ui/pages/snapshots.py:209
+#: manaradix/ui/pages/snapshots.py:276
 #, python-format
 msgid "Snapshot not found on disk: %s"
 msgstr "Δεν βρέθηκε το στιγμιότυπο στον δίσκο: %s"

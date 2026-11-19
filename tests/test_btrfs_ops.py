@@ -570,6 +570,10 @@ class TestFilesystemUsage:
         assert overall["data"] == {"size": 20409483264, "used": 18928889856}
         assert overall["metadata"] == {"size": 1073741824, "used": 382238720}
         assert overall["system"] == {"size": 8388608, "used": 16384}
+        # Inputs of the removal-safety estimate.
+        assert overall["metadata_ratio"] == 2.0
+        assert overall["global_reserve"] == 536870912
+        assert overall["global_reserve_used"] == 0
 
     @patch("subprocess.run")
     def test_internal_sections_absent_when_missing(self, mock_run: MagicMock) -> None:
@@ -583,6 +587,8 @@ class TestFilesystemUsage:
         assert "data" not in overall
         assert "metadata" not in overall
         assert "system" not in overall
+        assert "metadata_ratio" not in overall
+        assert "global_reserve" not in overall
 
     @patch("subprocess.run")
     def test_error_returns_empty(self, mock_run: MagicMock) -> None:

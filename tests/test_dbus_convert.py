@@ -163,3 +163,66 @@ class TestProfileAndSetupStatus:
         assert data["default_profile"] == {"id": "desktop"}
         assert data["root_is_btrfs"] is True
         assert data["grub_present"] is True
+
+
+class TestUsage:
+    """FilesystemUsage crosses the bus flat: dbus-python cannot marshal
+    the nested core dict (empty ``device`` dict, mixed value types)."""
+
+    CORE = {
+        "device": {},
+        "overall": {
+            "device_size": 211618365440,
+            "unallocated": 189073981440,
+            "free_estimated": 190525214720,
+            "metadata_ratio": 2.0,
+            "global_reserve": 536870912,
+            "global_reserve_used": 0,
+            "data": {"size": 20409483264, "used": 18928889856},
+            "metadata": {"size": 1073741824, "used": 382238720},
+            "system": {"size": 8388608, "used": 16384},
+        },
+    }
+
+    def test_flat_wire_form(self) -> None:
+        flat = convert.usage_to_dbus(self.CORE)
+        assert flat["device_size"] == 211618365440
+        assert flat["metadata_size"] == 1073741824
+        assert flat["metadata_used"] == 382238720
+        assert flat["metadata_ratio"] == 2.0
+        assert all(isinstance(v, (int, float)) for v in flat.values())
+
+    def test_roundtrip(self) -> None:
+        assert convert.usage_from_dbus(
+            convert.usage_to_dbus(self.CORE)
+        ) == self.CORE
+
+    def test_failed_query_stays_empty(self) -> None:
+        assert convert.usage_to_dbus({}) == {}
+        assert convert.usage_from_dbus({}) == {}
+
+    def test_from_dbus_coerces_dbus_types(self) -> None:
+        core = convert.usage_from_dbus(dbus.Dictionary({
+            dbus.String("metadata_size"): dbus.Int64(10),
+            dbus.String("metadata_used"): dbus.Int64(4),
+            dbus.String("metadata_ratio"): dbus.Double(2.0),
+        }))
+        metadata = core["overall"]["metadata"]
+        assert metadata == {"size": 10, "used": 4}
+        assert type(metadata["size"]) is int
+        assert type(core["overall"]["metadata_ratio"]) is float
+
+    def test_wire_form_marshals_with_int64(self) -> None:
+        """The exact conversion wire.py applies must fit an a{sv} reply
+        (a bare Python int is guessed as int32 and overflows)."""
+        import dbus.lowlevel
+
+        flat = convert.usage_to_dbus(self.CORE)
+        typed = dbus.Dictionary(
+            {k: dbus.Double(v) if isinstance(v, float) else dbus.Int64(v)
+             for k, v in flat.items()},
+            signature="sv",
+        )
+        message = dbus.lowlevel.MethodCallMessage("a.b", "/a", "a.b", "M")
+        message.append(typed, signature="a{sv}")
+        assert convert.usage_from_dbus(message.get_args_list()[0]) == self.CORE

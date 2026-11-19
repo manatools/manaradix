@@ -54,6 +54,7 @@ nav:
       - Pre-upgrade snapshots: pre-upgrade-snapshots.md
       - Tray applet: tray-applet.md
       - Usage tracker: usage-tracker.md
+      - Safe snapshot removal: removal-safety.md
   - D-Bus interface: api/dbus.md
   - API reference: api/python.md
   - Development: development.md
@@ -64,6 +65,7 @@ nav:
       - Tray menu on the About item: activity-about-menu.md
       - Tray icon became a menu: activity-tray-menu.md
       - Dashboard donut chart: activity-dashboard-pie-chart.md
+      - Safe snapshot removal: activity-safe-snapshot-removal.md
   - Roadmap & issues: SECURITY_AND_PERFORMANCES.md
 
 # docs/README.md is the index for repository browsing, not a site page.

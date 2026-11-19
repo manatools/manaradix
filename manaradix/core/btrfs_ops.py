@@ -52,6 +52,19 @@ class SubvolumeNotFoundError(BtrfsError):
     """Requested subvolume does not exist."""
 
 
+class InsufficientSpaceError(BtrfsError):
+    """Too little free metadata space to remove a snapshot safely.
+
+    Raised by ``SnapshotManager.delete(check_space=True)`` *before*
+    touching the filesystem; ``safety`` carries the
+    :class:`~manaradix.core.removal_safety.RemovalSafety` estimate.
+    """
+
+    def __init__(self, message: str, safety=None) -> None:
+        super().__init__(message)
+        self.safety = safety
+
+
 class BtrfsPermissionError(BtrfsError):
     """Insufficient privileges for a btrfs operation."""
 
@@ -768,7 +781,10 @@ class BtrfsOps:
     def filesystem_usage(self, mount: str = "/") -> dict:
         """Return filesystem usage info as a dict.
 
-        Runs ``btrfs filesystem usage -b <mount>`` and parses key sections.
+        Runs ``btrfs filesystem usage -b <mount>`` and parses key sections
+        (sizes, the per-profile ``Data``/``Metadata``/``System`` lines,
+        plus ``metadata_ratio`` and ``global_reserve`` — the inputs of
+        :mod:`manaradix.core.removal_safety`).
         Cached for ``_usage_cache_ttl`` seconds per mount.
         """
         now = time.monotonic()
@@ -800,6 +816,18 @@ class BtrfsOps:
                 m = re.search(r"(\d+)", line.replace(",", ""))
                 if m:
                     info["overall"]["free_estimated"] = int(m.group(1))
+            elif line.startswith("Metadata ratio:"):
+                m = re.search(r"(\d+(?:\.\d+)?)", line)
+                if m:
+                    info["overall"]["metadata_ratio"] = float(m.group(1))
+            elif line.startswith("Global reserve:"):
+                m = re.search(r"(\d+)(?:\s*\(used:\s*(\d+)\))?", line)
+                if m:
+                    info["overall"]["global_reserve"] = int(m.group(1))
+                    if m.group(2) is not None:
+                        info["overall"]["global_reserve_used"] = int(
+                            m.group(2)
+                        )
             elif line.startswith(("Data,", "Metadata,", "System,")):
                 m = _USAGE_PROFILE_RE.match(line)
                 if m:

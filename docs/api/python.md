@@ -15,6 +15,7 @@ UI descriptor layer.
 
 ::: manaradix.core.btrfs_ops
 ::: manaradix.core.snapshot_manager
+::: manaradix.core.removal_safety
 ::: manaradix.core.policy_engine
 ::: manaradix.core.grub_integration
 ::: manaradix.core.config_store

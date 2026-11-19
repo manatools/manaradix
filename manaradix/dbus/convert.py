@@ -37,6 +37,77 @@ def _i(value) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Filesystem usage <-> D-Bus
+# ---------------------------------------------------------------------------
+
+#: Scalar keys of ``filesystem_usage()["overall"]`` carried over the bus.
+_USAGE_INT_KEYS = (
+    "device_size", "unallocated", "free_estimated",
+    "global_reserve", "global_reserve_used",
+)
+_USAGE_SECTIONS = ("data", "metadata", "system")
+
+
+def usage_to_dbus(usage: dict) -> dict:
+    """Flatten a ``BtrfsOps.filesystem_usage()`` dict for an ``a{sv}`` reply.
+
+    The core dict is nested (``overall`` → ``metadata`` → ``size``) and
+    carries an empty ``device`` dict; dbus-python can marshal neither
+    (no signature for an empty dict, one value type per nested dict).
+    The wire form is flat: the scalar ``overall`` keys as-is, the
+    profile sections as ``<section>_size`` / ``<section>_used``, and
+    ``metadata_ratio`` as a float.  Byte counts exceed 32 bits, so the
+    wire layer must send ints as ``x`` (int64).
+
+    Args:
+        usage: The core usage dict (``{}`` when the query failed).
+
+    Returns:
+        The flat dict; inverse of :func:`usage_from_dbus`.
+    """
+    overall = usage.get("overall") or {}
+    flat: dict = {}
+    for key in _USAGE_INT_KEYS:
+        if key in overall:
+            flat[key] = int(overall[key])
+    if "metadata_ratio" in overall:
+        flat["metadata_ratio"] = float(overall["metadata_ratio"])
+    for section in _USAGE_SECTIONS:
+        values = overall.get(section)
+        if isinstance(values, dict):
+            flat[f"{section}_size"] = int(values.get("size", 0))
+            flat[f"{section}_used"] = int(values.get("used", 0))
+    return flat
+
+
+def usage_from_dbus(flat) -> dict:
+    """Rebuild the core usage dict from its flat wire form.
+
+    Args:
+        flat: The ``FilesystemUsage`` reply (``dbus.*`` values allowed).
+
+    Returns:
+        A dict shaped like ``BtrfsOps.filesystem_usage()`` — ``{}`` for
+        an empty reply — with plain ``int``/``float`` values.
+    """
+    if not flat:
+        return {}
+    overall: dict = {}
+    for key in _USAGE_INT_KEYS:
+        if key in flat:
+            overall[key] = int(flat[key])
+    if "metadata_ratio" in flat:
+        overall["metadata_ratio"] = float(flat["metadata_ratio"])
+    for section in _USAGE_SECTIONS:
+        if f"{section}_size" in flat:
+            overall[section] = {
+                "size": int(flat[f"{section}_size"]),
+                "used": int(flat.get(f"{section}_used", 0)),
+            }
+    return {"device": {}, "overall": overall}
+
+
+# ---------------------------------------------------------------------------
 # Model -> D-Bus
 # ---------------------------------------------------------------------------
 

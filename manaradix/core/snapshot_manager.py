@@ -15,7 +15,14 @@ from typing import Optional
 from manaradix.core.btrfs_ops import (
     BtrfsError,
     BtrfsOps,
+    InsufficientSpaceError,
     SnapshotNotFoundError,
+)
+from manaradix.core.removal_safety import (
+    UNKNOWN,
+    RemovalSafety,
+    assess_removal,
+    removal_message,
 )
 from manaradix.model.snapshot import Snapshot, SnapshotType
 
@@ -176,20 +183,51 @@ class SnapshotManager:
                 return snap
         return None
 
+    def removal_safety(self, path: str = "/") -> RemovalSafety:
+        """Estimate whether snapshots on *path*'s filesystem can be removed.
+
+        Removing a snapshot is a write (btrfs merges its extents back
+        through copy-on-write metadata updates), so it needs free
+        metadata space; see :mod:`manaradix.core.removal_safety`.
+
+        Args:
+            path: Any path inside the filesystem (a mount point or a
+                snapshot path).
+
+        Returns:
+            The assessment; level ``unknown`` when the usage cannot be
+            read — a failed probe never raises.
+        """
+        try:
+            usage = self.ops.filesystem_usage(path)
+        except Exception as exc:
+            logger.debug("Could not read usage of %s: %s", path, exc)
+            return UNKNOWN
+        return assess_removal(usage)
+
     def delete(
         self,
         snapshot: Snapshot,
         *,
         dry_run: bool = False,
+        check_space: bool = False,
     ) -> None:
         """Delete a snapshot and its metadata.
 
         Args:
             snapshot: The snapshot to delete.
             dry_run: Preview only.
+            check_space: Refuse (before touching anything) when the
+                filesystem is estimated to have too little free metadata
+                space for the removal to succeed.  Off by default:
+                automated pruning must always try, because pruning is
+                what frees the space.  Interactive callers turn it on
+                and retry without it once the user confirms.
 
         Raises:
             SnapshotNotFoundError: If the snapshot path does not exist.
+            InsufficientSpaceError: *check_space* is set and the
+                estimate is critical.
         """
         self._invalidate_list_cache()
         import shutil
@@ -198,6 +236,13 @@ class SnapshotManager:
             raise SnapshotNotFoundError(
                 f"Snapshot path not found: {snapshot.path}"
             )
+
+        if check_space:
+            safety = self.removal_safety(snapshot.path)
+            if safety.is_critical:
+                raise InsufficientSpaceError(
+                    removal_message(safety, snapshot.path), safety
+                )
 
         self.ops.delete_snapshot(snapshot.path, dry_run=dry_run)
 
@@ -262,6 +307,12 @@ class SnapshotManager:
 
         to_delete = matching[keep_count:]
         deleted_ids: list[str] = []
+
+        # Pruning is never blocked — it is the remedy — but a tight
+        # filesystem is worth a line in the journal of the timer unit.
+        safety = self.removal_safety(mount)
+        if not safety.is_safe:
+            logger.warning("%s", removal_message(safety, mount))
 
         for snap in to_delete:
             logger.info(
