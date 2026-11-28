@@ -1,7 +1,8 @@
 # Activity: a donut chart for internal filesystem usage
 
 A short write-up of the Dashboard change that followed the chart widgets
-landing in python-manatools (`feat/charts`, November 2026), in the
+landing in python-manatools `main` (November 2026, first released in
+0.99.4), in the
 "what, why, how" style used for the project's release posts.  Free to
 adapt for websites and blog posts.
 
@@ -52,9 +53,9 @@ far better than three squeezed together.
   (label, slices, donut ratio, center text, value formatter).  Pages
   stay pure data; only the renderer touches the widget.
 - The renderer maps the descriptor onto `createChartPie()`.  When the
-  installed python-manatools has no chart support, it renders the
-  slices as a plain *Section / Size / %* table instead, so the
-  Dashboard keeps working on older packages.
+  installed python-manatools has no chart support (0.99.3 and older),
+  it renders the slices as a plain *Section / Size / %* table instead,
+  so the Dashboard keeps working on older packages.
 
 ## Translations
 

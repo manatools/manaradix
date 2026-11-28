@@ -413,8 +413,9 @@ class AuiRenderer:
     def _render_pie(self, factory, parent, field: dict[str, Any]) -> None:
         """Pie descriptors map onto a ``YChartPie`` (display only).
 
-        python-manatools without chart support (no ``createChartPie``,
-        e.g. 0.99.3) gets a two-column table of the slices instead.
+        python-manatools without chart support (no ``createChartPie``:
+        0.99.3 and older; charts landed in ``main`` for 0.99.4) gets a
+        table of the slices instead.
         """
         slices = field.get("slices", [])
         if not slices:

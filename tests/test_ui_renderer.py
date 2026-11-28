@@ -1103,7 +1103,7 @@ class FakeChartPie(FakeWidget):
 
 
 class ChartFactory(FakeFactory):
-    """FakeFactory with chart support (python-manatools feat/charts)."""
+    """FakeFactory with chart support (python-manatools 0.99.4+ / main)."""
 
     def createChartPie(self, parent, label=""):
         widget = FakeChartPie(parent, label)

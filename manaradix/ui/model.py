@@ -169,7 +169,7 @@ class Widget:
         value_format: Callable[[float], str] | None = None,
     ) -> dict[str, Any]:
         """Pie / donut chart; renders as a YUI ``YChartPie``
-        (``createChartPie``, python-manatools with chart support).
+        (``createChartPie``, python-manatools 0.99.4+ / ``main``).
 
         Backends without chart support get a plain table of the slices
         instead, so the data is never lost.
