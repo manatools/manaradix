@@ -10,7 +10,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: manaradix 0.2.2\n"
+"Project-Id-Version: manaradix 0.3.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-19 14:20+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
@@ -795,11 +795,11 @@ msgstr "Σύστημα"
 
 #: manaradix/ui/pages/dashboard.py:337
 msgid "Allocated, unused"
-msgstr ""
+msgstr "Δεσμευμένος, αχρησιμοποίητος"
 
 #: manaradix/ui/pages/dashboard.py:345
 msgid "Unallocated"
-msgstr ""
+msgstr "Μη δεσμευμένος"
 
 #: manaradix/ui/pages/dashboard.py:377
 msgid "Collecting usage data..."
