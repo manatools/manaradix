@@ -8,7 +8,7 @@
 %global pypi_name manaradix
 
 Name:           manaradix
-Version:        0.3.0
+Version:        0.3.1
 Release:        %mkrel 1
 Summary:        Btrfs snapshot, subvolume, and filesystem management utility
 

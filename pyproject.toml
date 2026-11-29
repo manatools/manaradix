@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "manaradix"
-version = "0.3.0"
+version = "0.3.1"
 description = "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 readme = "README.md"
 license = {text = "GPLv2+"}
