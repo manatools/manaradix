@@ -64,12 +64,14 @@ msgstr "Δεν βρέθηκαν στιγμιότυπα."
 #: manaradix/module.py:731
 #, python-format
 msgid "Warning: %s"
-msgstr ""
+msgstr "Προειδοποίηση: %s"
 
 #: manaradix/module.py:741
 #, python-format
 msgid "Not deleting snapshot %s; use --force to try anyway."
 msgstr ""
+"Το στιγμιότυπο %s δεν διαγράφηκε. Για να επιχειρήσετε τη διαγραφή παρά την "
+"προειδοποίηση, χρησιμοποιήστε την επιλογή --force."
 
 #: manaradix/module.py:757
 #, python-format
@@ -526,12 +528,12 @@ msgstr "Διαγράψτε τα παλιά ή παρατείνετε την πε
 #: manaradix/core/removal_safety.py:178
 #, python-format
 msgid "Snapshot removal may fail on %s"
-msgstr ""
+msgstr "Η διαγραφή στιγμιοτύπων ενδέχεται να αποτύχει στο %s"
 
 #: manaradix/core/removal_safety.py:180
 #, python-format
 msgid "Space for snapshot removal is running out on %s"
-msgstr ""
+msgstr "Ο διαθέσιμος χώρος για τη διαγραφή στιγμιοτύπων στο %s εξαντλείται"
 
 #: manaradix/core/removal_safety.py:189
 #, python-format
@@ -540,6 +542,10 @@ msgid ""
 "filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
 "%(unallocated)s unallocated)."
 msgstr ""
+"Η διαγραφή ενός στιγμιοτύπου απαιτεί ελεύθερο χώρο για μεταδεδομένα, ώστε να "
+"ενσωματωθεί ξανά στο σύστημα αρχείων. Απομένουν περίπου %(headroom)s "
+"(%(metadata_free)s ελεύθερου χώρου για μεταδεδομένα και %(unallocated)s μη "
+"δεσμευμένου χώρου)."
 
 #: manaradix/core/removal_safety.py:203
 msgid ""
@@ -547,10 +553,13 @@ msgid ""
 "filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
 "space."
 msgstr ""
+"Ελευθερώστε πρώτα χώρο. Διαγράψτε μεγάλα αρχεία στα οποία δεν παραπέμπει "
+"κανένα στιγμιότυπο ή εκτελέστε εξισορρόπηση με φίλτρο (btrfs balance start "
+"-dusage=5) για να ανακτήσετε μη δεσμευμένο χώρο."
 
 #: manaradix/core/removal_safety.py:209
 msgid "Remove old snapshots now, while it is still possible."
-msgstr ""
+msgstr "Διαγράψτε τώρα τα παλιά στιγμιότυπα, όσο είναι ακόμη δυνατό."
 
 #: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
 msgid "Boot snapshots are not available: the root filesystem is not btrfs."
@@ -1194,10 +1203,12 @@ msgstr "Σφάλμα: %s"
 #, python-format
 msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
 msgstr ""
+"Το στιγμιότυπο %s δεν διαγράφηκε. Για να επιχειρήσετε τη διαγραφή παρά την "
+"προειδοποίηση, επιλέξτε ξανά «Διαγραφή»."
 
 #: manaradix/ui/pages/snapshots.py:92
 msgid "Warning"
-msgstr ""
+msgstr "Προειδοποίηση"
 
 #: manaradix/ui/pages/snapshots.py:101
 msgid "Target"
@@ -1225,19 +1236,19 @@ msgstr "Εξαγωγή επιλεγμένων"
 
 #: manaradix/ui/pages/snapshots.py:159
 msgid "Delete"
-msgstr ""
+msgstr "Διαγραφή"
 
 #: manaradix/ui/pages/snapshots.py:163
 msgid "Restore"
-msgstr ""
+msgstr "Επαναφορά"
 
 #: manaradix/ui/pages/snapshots.py:168
 msgid "Browse"
-msgstr ""
+msgstr "Εξερεύνηση"
 
 #: manaradix/ui/pages/snapshots.py:172
 msgid "Export"
-msgstr ""
+msgstr "Εξαγωγή"
 
 #: manaradix/ui/pages/snapshots.py:180
 msgid "Filters"
