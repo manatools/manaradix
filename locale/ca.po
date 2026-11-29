@@ -4,14 +4,14 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
-# Yuri Chornoivan <yurchor@ukr.net>, 2026
 # Robert Antoni Buj i Gelonch <rbuj@fedoraproject.org>, 2026
+# Yuri Chornoivan <yurchor@ukr.net>, 2026
 # Davidmp <medipas@gmail.com>, 2026
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: manaradix 0.3.0\n"
+"Project-Id-Version: manaradix 0.3.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-19 14:20+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
@@ -66,12 +66,13 @@ msgstr "No s'ha trobat cap instantània."
 #: manaradix/module.py:731
 #, python-format
 msgid "Warning: %s"
-msgstr ""
+msgstr "Avís: %s"
 
 #: manaradix/module.py:741
 #, python-format
 msgid "Not deleting snapshot %s; use --force to try anyway."
 msgstr ""
+"No se suprimeix la instantània %s; useu --force per intentar-ho tanmateix."
 
 #: manaradix/module.py:757
 #, python-format
@@ -512,12 +513,12 @@ msgstr "Suprimiu les antigues o amplieu la política de retenció."
 #: manaradix/core/removal_safety.py:178
 #, python-format
 msgid "Snapshot removal may fail on %s"
-msgstr ""
+msgstr "La supressió de la instantània pot fallar a %s"
 
 #: manaradix/core/removal_safety.py:180
 #, python-format
 msgid "Space for snapshot removal is running out on %s"
-msgstr ""
+msgstr "L'espai per a la supressió d'instantànies s'esgota a %s"
 
 #: manaradix/core/removal_safety.py:189
 #, python-format
@@ -526,6 +527,10 @@ msgid ""
 "filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
 "%(unallocated)s unallocated)."
 msgstr ""
+"La supressió d'una instantània requereix espai lliure a les metadades per "
+"poder-la fusionar de nou al sistema de fitxers: queden uns %(headroom)s "
+"(%(metadata_free)s d'espai lliure de metadades, %(unallocated)s sense "
+"assignar)."
 
 #: manaradix/core/removal_safety.py:203
 msgid ""
@@ -533,10 +538,13 @@ msgid ""
 "filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
 "space."
 msgstr ""
+"Primer, allibereu espai: suprimiu fitxers grossos als quals no faci "
+"referència cap instantània, o executeu un reequilibri filtrat (btrfs balance "
+"start -dusage=5) per recuperar espai no assignat."
 
 #: manaradix/core/removal_safety.py:209
 msgid "Remove old snapshots now, while it is still possible."
-msgstr ""
+msgstr "Suprimeix les instantànies antigues ara, mentre encara és possible."
 
 #: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
 msgid "Boot snapshots are not available: the root filesystem is not btrfs."
@@ -1181,10 +1189,12 @@ msgstr "Error: %s"
 #, python-format
 msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
 msgstr ""
+"La instantània %s no s'ha suprimit. Torneu a seleccionar «Suprimeix» per "
+"intentar-ho tanmateix."
 
 #: manaradix/ui/pages/snapshots.py:92
 msgid "Warning"
-msgstr ""
+msgstr "Avís"
 
 #: manaradix/ui/pages/snapshots.py:101
 msgid "Target"
@@ -1212,19 +1222,19 @@ msgstr "Exporta la selecció"
 
 #: manaradix/ui/pages/snapshots.py:159
 msgid "Delete"
-msgstr ""
+msgstr "Suprimeix"
 
 #: manaradix/ui/pages/snapshots.py:163
 msgid "Restore"
-msgstr ""
+msgstr "Restaura"
 
 #: manaradix/ui/pages/snapshots.py:168
 msgid "Browse"
-msgstr ""
+msgstr "Navega"
 
 #: manaradix/ui/pages/snapshots.py:172
 msgid "Export"
-msgstr ""
+msgstr "Exporta"
 
 #: manaradix/ui/pages/snapshots.py:180
 msgid "Filters"
