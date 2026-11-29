@@ -884,14 +884,18 @@ class TestFrontendChoices:
 class TestGridLayout:
     """PageModel.rows: explicit row/column placement with 50/50 cells."""
 
+    @staticmethod
+    def _table(id):
+        return Widget.tree(id=id, rows=[{"Col": "v"}])
+
     def _grid_model(self):
         return PageModel(
             sections=[
-                {"id": "full_a", "title": "Full A", "fields": [Widget.label(id="a", text="a")]},
-                {"id": "full_b", "title": "Full B", "fields": [Widget.label(id="b", text="b")]},
-                {"id": "left", "title": "Left", "fields": [Widget.label(id="l", text="l")]},
+                {"id": "full_a", "title": "Full A", "fields": [self._table("a")]},
+                {"id": "full_b", "title": "Full B", "fields": [self._table("b")]},
+                {"id": "left", "title": "Left", "fields": [self._table("l")]},
                 {"id": "right1", "title": "Right 1", "fields": [Widget.label(id="r1", text="r1")]},
-                {"id": "right2", "title": "Right 2", "fields": [Widget.label(id="r2", text="r2")]},
+                {"id": "right2", "title": "Right 2", "fields": [self._table("r2")]},
             ],
             columns=2,
             rows=[
@@ -900,6 +904,13 @@ class TestGridLayout:
                 ["left", ["right1", "right2"]],
             ],
         )
+
+    def _rows(self, model):
+        factory = FakeFactory([YCancelEvent()])
+        renderer = AuiRenderer([self.GridPage(model)], factory=factory)
+        renderer.run()
+        content = renderer._replace_point.children[0]  # page VBox
+        return [w for w in content.children if w.kind == "hbox"]
 
     class GridPage:
         title = "Grid"
@@ -961,6 +972,37 @@ class TestGridLayout:
                 spacer = cell.children[-1]
                 assert spacer.kind == "spacing"
                 assert spacer.stretch.get(YUIDimension.YD_VERT) is True
+
+    def test_compact_row_keeps_natural_height(self) -> None:
+        """A row with only fixed-height controls (buttons, labels) gets
+        no vertical weight and no spacer, so it stays at its natural
+        height instead of taking an equal share and leaving a blank band
+        under the controls."""
+        model = self._grid_model()
+        model.sections.append({
+            "id": "bar", "title": "Bar", "horizontal": True,
+            "fields": [Widget.button(id="go", label="Go"), Widget.label(text="x")],
+        })
+        model.rows.insert(0, ["bar"])
+        rows = self._rows(model)
+        bar, content_rows = rows[0], rows[1:]
+        assert YUIDimension.YD_VERT not in bar.weights
+        assert all(c.kind != "spacing" for c in bar.children[0].children)
+        for row in content_rows:
+            assert row.weights.get(YUIDimension.YD_VERT) == 1
+
+    def test_row_grows_when_any_cell_section_grows(self) -> None:
+        """One growing section anywhere in the row (even stacked under a
+        label-only section) keeps the row weighted."""
+        rows = self._rows(self._grid_model())
+        assert rows[2].weights.get(YUIDimension.YD_VERT) == 1
+
+    def test_pie_section_grows(self) -> None:
+        model = PageModel(
+            sections=[{"id": "p", "title": "P", "fields": [Widget.pie(slices=[])]}],
+            rows=[["p"]],
+        )
+        assert self._rows(model)[0].weights.get(YUIDimension.YD_VERT) == 1
 
     def test_grid_page_has_no_bottom_spacer(self) -> None:
         """Grid pages skip the page-level bottom spacer: their rows fill

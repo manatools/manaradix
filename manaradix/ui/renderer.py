@@ -244,12 +244,21 @@ class AuiRenderer:
         by_id = {s.get("id"): s for s in model.sections}
         for row in model.rows:
             row_box = factory.createHBox(parent)
-            # Equal vertical weights make every row share the window
-            # height equally — with the dashboard's 5 rows that caps
-            # each at 20%, so a maximized window never overflows the
-            # monitor (rows compress instead; the tables scroll).
+            row_sections = [
+                by_id[sid]
+                for cell in row
+                for sid in (cell if isinstance(cell, list) else [cell])
+                if sid in by_id
+            ]
+            compact = not any(self._section_grows(s) for s in row_sections)
+            # Equal vertical weights make the content rows share the
+            # window height equally, so a maximized window never
+            # overflows the monitor (rows compress instead; the tables
+            # scroll).  Compact rows (buttons, labels: nothing that
+            # scrolls) get no weight and stay at their natural height —
+            # an equal share would leave a blank band under them.
             weight = getattr(row_box, "setWeight", None)
-            if callable(weight):
+            if callable(weight) and not compact:
                 weight(YUIDimension.YD_VERT, 1)
             for cell in row:
                 cell_box = factory.createVBox(row_box)
@@ -270,7 +279,21 @@ class AuiRenderer:
                 # Top-align the cell content: the stretchable spacer
                 # absorbs the row's leftover height instead of letting
                 # the frames inflate (and the controls spread out).
-                factory.createSpacing(cell_box, YUIDimension.YD_VERT, stretchable=True)
+                # Compact rows get no leftover height, so no spacer.
+                if not compact:
+                    factory.createSpacing(cell_box, YUIDimension.YD_VERT, stretchable=True)
+
+    # Field kinds that take a share of the grid height (they scroll or
+    # scale); every other kind is fixed at its natural height.
+    _GROWING_FIELDS = frozenset({"tree", "pie"})
+
+    @classmethod
+    def _section_grows(cls, section: dict[str, Any]) -> bool:
+        """True when *section* holds a field that needs a height share."""
+        return any(
+            field.get("widget") in cls._GROWING_FIELDS
+            for field in section.get("fields", [])
+        )
 
     def _render_section(self, factory, parent, section: dict[str, Any]) -> None:
         """Render one titled section (a frame) into *parent*.
