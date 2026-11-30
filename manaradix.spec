@@ -226,8 +226,7 @@ appstream-util validate-relax --nonet \
 %post
 # D-Bus: pick up the bus policy. dbus-daemon watches system.d itself,
 # dbus-broker only watches the service directories.
-%{_bindir}/systemctl reload dbus >/dev/null 2>&1 || \
-    %{_bindir}/systemctl reload dbus-broker >/dev/null 2>&1 || true
+%{_bindir}/systemctl reload dbus >/dev/null 2>&1 || true
 
 # Usage collector timer: enabled exactly once -- on a fresh install, or on
 # the first upgrade from a release that did not ship it ($1 -eq 1 alone
@@ -263,8 +262,7 @@ if [ "$1" -eq 0 ]; then
           %{_sharedstatedir}/manaradix/usage.sqlite-journal \
           %{_sharedstatedir}/manaradix/.usage-timer-enabled 2>/dev/null || :
 fi
-%{_bindir}/systemctl reload dbus >/dev/null 2>&1 || \
-    %{_bindir}/systemctl reload dbus-broker >/dev/null 2>&1 || true
+%{_bindir}/systemctl reload dbus >/dev/null 2>&1 || true
 
 # --- Pre-upgrade snapshot trigger ---
 # Registered when manaradix is installed; rpm fires it once at the start
