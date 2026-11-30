@@ -1,0 +1,26 @@
+diff --git a/data/desktop/manaradix-tray.desktop b/data/desktop/manaradix-tray.desktop
+index d8dce0a..782e85a 100644
+--- a/data/desktop/manaradix-tray.desktop
++++ b/data/desktop/manaradix-tray.desktop
+@@ -24,7 +24,7 @@ Comment[zh_CN]=在系统托盘中监视磁盘空间、设备健康状况和快
+ Icon=manaradix
+ Exec=manaradix tray serve
+ Terminal=false
+-Categories=System;Utility;FileTools;
++Categories=System;FileTools;
+ Keywords=btrfs;snapshot;tray;notification;health;disk;
+ Keywords[ca]=btrfs;instantània;safata;notificació;estat;disc;
+ Keywords[el]=btrfs;στιγμιότυπο;πλαίσιο συστήματος;ειδοποίηση;υγεία;δίσκος;
+diff --git a/data/desktop/org.mageia.manaradix.desktop b/data/desktop/org.mageia.manaradix.desktop
+index 7485eb0..4d4e81b 100644
+--- a/data/desktop/org.mageia.manaradix.desktop
++++ b/data/desktop/org.mageia.manaradix.desktop
+@@ -24,7 +24,7 @@ Comment[zh_CN]=管理 Btrfs 快照、子卷和文件系统参数
+ Icon=manaradix
+ Exec=manaradix
+ Terminal=false
+-Categories=System;Utility;FileTools;
++Categories=System;FileTools;
+ Keywords=btrfs;snapshot;subvolume;filesystem;backup;restore;
+ Keywords[ca]=btrfs;instantània;subvolum;sistema de fitxers;còpia de seguretat;restauració;
+ Keywords[el]=btrfs;στιγμιότυπο;υποτόμος;σύστημα αρχείων;αντίγραφα ασφαλείας;επαναφορά;

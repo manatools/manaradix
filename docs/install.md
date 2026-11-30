@@ -9,7 +9,10 @@ Mageia:
 urpmi manaradix
 ```
 
-(or a graphical software center). Distributions without a package can
+(or a graphical software center). On Mageia the graphical frontends are
+separate packages: `manaradix-qt` or `manaradix-gtk` (one is pulled in
+automatically, matching the installed toolkit); the bare `manaradix`
+package still runs in a terminal (ncurses). Distributions without a package can
 build one from [Packaging for other distributions](packaging.md). The
 package installs:
 

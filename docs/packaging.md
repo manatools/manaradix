@@ -30,7 +30,7 @@ Install the Python package with your usual PEP 517 tooling (`pip install .`,
 |---|---|
 | `data/polkit/org.mageia.manaradix.policy` | `/usr/share/polkit-1/actions/` |
 | `data/dbus/org.mageia.manaradix.service` | `/usr/share/dbus-1/system-services/` |
-| `data/dbus/org.mageia.manaradix.conf` | `/etc/dbus-1/system.d/` (or `/usr/share/dbus-1/system.d/`) |
+| `data/dbus/org.mageia.manaradix.conf` | `/usr/share/dbus-1/system.d/` |
 | `data/systemd/manaradix-dbus.service` | systemd system unit dir (never enabled — bus-activated) |
 | `data/systemd/manaradix-usage.{service,timer}` | systemd system unit dir (enable the timer once on install) |
 | `data/libexec/manaradix-pre-upgrade` | `/usr/libexec/manaradix/pre-upgrade` (mode 0755) |

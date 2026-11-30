@@ -1,12 +1,3 @@
-# Mageia RPM spec for manaradix
-#
-# Build with:  bm -sl manaradix.spec   (SRPM packaging, source-only)
-# Validate with: iurt                  (clean-chroot build, the only build)
-#
-# No %%changelog -- Mageia builds the changelog from SVN/git commit messages.
-
-%global pypi_name manaradix
-
 Name:           manaradix
 Version:        0.3.1
 Release:        %mkrel 1
@@ -15,9 +6,15 @@ Summary:        Btrfs snapshot, subvolume, and filesystem management utility
 License:        GPLv2+
 Group:          System/Configuration
 URL:            https://github.com/manatools/manaradix
-Source0:        %{name}-%{version}.tar.gz
+Source0:        https://github.com/manatools/manaradix/archive/%{version}/%{name}-%{version}.tar.gz
+# Desktop files: keep a single main category (no duplicate menu entries)
+Patch0:         manaradix-0.3.1-desktop-single-main-category.patch
 
 BuildArch:      noarch
+
+# The GTK typelib is only named in a help string; the GTK frontend
+# dependencies come from manaradix-gtk
+%global __requires_exclude ^typelib\\(Gtk\\)
 
 # Python build tools
 BuildRequires:  python3-devel
@@ -27,6 +24,10 @@ BuildRequires:  python3-wheel
 
 # Translations (msgfmt for .mo compilation)
 BuildRequires:  gettext
+
+# %%check: desktop file and AppStream metadata validation
+BuildRequires:  desktop-file-utils
+BuildRequires:  appstream-util
 
 # Runtime Python deps
 BuildRequires:  python3dist(tomlkit) >= 0.12.0
@@ -41,8 +42,12 @@ Requires:       polkit >= 0.120
 Requires:       python3-dbus >= 1.2
 Requires:       python3-gobject
 
-# GUI (multi-frontend via python-manatools aui)
-Requires:       python3dist(python-manatools)
+# UI (multi-frontend via python-manatools aui, ncurses out of the box);
+# 0.99.4 is the first release with the chart widgets (createChartPie)
+# the Dashboard uses
+Requires:       python3dist(python-manatools) >= 0.99.4
+# Suggest users to select a GUI
+Recommends:     %{name}-gui = %{version}-%{release}
 
 # Optional: boot-from-snapshot
 Suggests:       grub2
@@ -63,8 +68,45 @@ Features:
   - Multi-frontend support via the python-manatools aui backend
     (Qt, GTK, ncurses)
 
+%package qt
+Summary:        Qt frontend for %{name}
+Group:          System/Configuration
+Provides:       %{name}-gui = %{version}-%{release}
+Requires:       %{name}-common = %{version}-%{release}
+Requires:       python3-manatools+qt
+Supplements:    (%{name} and qtbase6-common)
+
+%description qt
+This package pulls in the dependencies to run %{name} with a Qt6 GUI.
+
+%package gtk
+Summary:        GTK frontend for %{name}
+Group:          System/Configuration
+Provides:       %{name}-gui = %{version}-%{release}
+Requires:       %{name}-common = %{version}-%{release}
+Requires:       python3-manatools+gtk
+Supplements:    (%{name} and gtk4.0)
+
+%description gtk
+This package pulls in the dependencies to run %{name} with a GTK4 GUI.
+
+%package common
+Summary:        Shared files for Qt and GTK flavors of %{name}
+Group:          System/Configuration
+Requires:       %{name} = %{version}-%{release}
+# Without a GUI the desktop files would launch nothing
+Requires:       %{name}-gui = %{version}-%{release}
+# Owns the icon directories and refreshes the icon cache (file triggers)
+Requires:       hicolor-icon-theme
+
+%description common
+This package contains the files shared by the Qt and GTK flavors of
+%{name}: the desktop launcher, the AppStream metadata, the icons and the
+notification-area applet autostart entry. They are not needed for the
+ncurses flavor of the main %{name} package.
+
 %prep
-%autosetup -n %{name}-%{version}
+%autosetup -n %{name}-%{version} -p1
 
 %build
 %pyproject_wheel
@@ -122,7 +164,7 @@ install -D -m 0644 data/systemd/manaradix-dbus.service \
 install -D -m 0644 data/dbus/org.mageia.manaradix.service \
     %{buildroot}%{_datadir}/dbus-1/system-services/org.mageia.manaradix.service
 install -D -m 0644 data/dbus/org.mageia.manaradix.conf \
-    %{buildroot}%{_sysconfdir}/dbus-1/system.d/org.mageia.manaradix.conf
+    %{buildroot}%{_datadir}/dbus-1/system.d/org.mageia.manaradix.conf
 
 # --- Usage collector: systemd timer + oneshot service ---
 # Runs daily to collect snapshot usage data into SQLite
@@ -144,6 +186,13 @@ for po in locale/*.po; do
 done
 %find_lang %{name}
 
+%check
+desktop-file-validate \
+    %{buildroot}%{_datadir}/applications/org.mageia.manaradix.desktop \
+    %{buildroot}%{_sysconfdir}/xdg/autostart/manaradix-tray.desktop
+appstream-util validate-relax --nonet \
+    %{buildroot}%{_metainfodir}/org.mageia.manaradix.metainfo.xml
+
 %files -f %{name}.lang
 %license LICENSE
 %doc README.md
@@ -153,32 +202,30 @@ done
 %{python3_sitelib}/manaradix/
 %{python3_sitelib}/manaradix-%{version}*.dist-info/
 %{_datadir}/polkit-1/actions/org.mageia.manaradix.policy
-%{_datadir}/applications/org.mageia.manaradix.desktop
-%{_metainfodir}/org.mageia.manaradix.metainfo.xml
-%{_sysconfdir}/xdg/autostart/manaradix-tray.desktop
-%{_datadir}/icons/hicolor/
-%{_datadir}/manaradix/templates/
-%{_datadir}/manaradix/images/
-%{_libexecdir}/manaradix/pre-upgrade
+%{_datadir}/manaradix/
+%{_libexecdir}/manaradix/
 %{_unitdir}/manaradix-dbus.service
 %{_unitdir}/manaradix-usage.service
 %{_unitdir}/manaradix-usage.timer
 %{_datadir}/dbus-1/system-services/org.mageia.manaradix.service
-%config(noreplace) %{_sysconfdir}/dbus-1/system.d/org.mageia.manaradix.conf
+%{_datadir}/dbus-1/system.d/org.mageia.manaradix.conf
 %dir %attr(0755, root, root) %{_sharedstatedir}/manaradix
 
+%files qt
+# No files
+
+%files gtk
+# No files
+
+%files common
+%{_datadir}/applications/org.mageia.manaradix.desktop
+%{_metainfodir}/org.mageia.manaradix.metainfo.xml
+%{_sysconfdir}/xdg/autostart/manaradix-tray.desktop
+%{_datadir}/icons/hicolor/*/apps/%{name}*.png
+
 %post
-# Polkit: reload policy definitions
-%{_bindir}/pkcheck --action-id org.mageia.manaradix.read \
-    --process $$ 2>/dev/null || true
-
-# Desktop menu icon: refresh the icon theme cache (best effort)
-gtk-update-icon-cache %{_datadir}/icons/hicolor 2>/dev/null || :
-
-# D-Bus: pick up the new unit and the bus policy (system.d is read at
-# bus start/reload only; the unit is never enabled — activation comes
-# from the system-services file).
-%{_bindir}/systemctl daemon-reload >/dev/null 2>&1 || true
+# D-Bus: pick up the bus policy. dbus-daemon watches system.d itself,
+# dbus-broker only watches the service directories.
 %{_bindir}/systemctl reload dbus >/dev/null 2>&1 || \
     %{_bindir}/systemctl reload dbus-broker >/dev/null 2>&1 || true
 
@@ -194,8 +241,8 @@ fi
 %preun
 # Clean up any systemd units generated by the user's policies
 if [ "$1" -eq 0 ]; then
-    for unit in %{_unitdir}/manaradix-snapshot-*.timer \
-                %{_unitdir}/manaradix-snapshot-*.service; do
+    for unit in %{_sysconfdir}/systemd/system/manaradix-snapshot-*.timer \
+                %{_sysconfdir}/systemd/system/manaradix-snapshot-*.service; do
         [ -f "$unit" ] || continue
         %{_bindir}/systemctl stop "$(basename "$unit")" 2>/dev/null || true
         %{_bindir}/systemctl disable "$(basename "$unit")" 2>/dev/null || true
@@ -216,8 +263,6 @@ if [ "$1" -eq 0 ]; then
           %{_sharedstatedir}/manaradix/usage.sqlite-journal \
           %{_sharedstatedir}/manaradix/.usage-timer-enabled 2>/dev/null || :
 fi
-%{_bindir}/systemctl daemon-reload >/dev/null 2>&1 || true
-gtk-update-icon-cache %{_datadir}/icons/hicolor 2>/dev/null || :
 %{_bindir}/systemctl reload dbus >/dev/null 2>&1 || \
     %{_bindir}/systemctl reload dbus-broker >/dev/null 2>&1 || true
 
