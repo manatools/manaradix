@@ -1,5 +1,5 @@
 Name:           manaradix
-Version:        0.3.1
+Version:        0.3.2
 Release:        %mkrel 1
 Summary:        Btrfs snapshot, subvolume, and filesystem management utility
 
@@ -7,8 +7,6 @@ License:        GPLv2+
 Group:          System/Configuration
 URL:            https://github.com/manatools/manaradix
 Source0:        https://github.com/manatools/manaradix/archive/%{version}/%{name}-%{version}.tar.gz
-# Desktop files: keep a single main category (no duplicate menu entries)
-Patch0:         manaradix-0.3.1-desktop-single-main-category.patch
 
 BuildArch:      noarch
 
@@ -106,7 +104,7 @@ notification-area applet autostart entry. They are not needed for the
 ncurses flavor of the main %{name} package.
 
 %prep
-%autosetup -n %{name}-%{version} -p1
+%autosetup -n %{name}-%{version}
 
 %build
 %pyproject_wheel
