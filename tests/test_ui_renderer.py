@@ -750,6 +750,13 @@ def table_selected(factory):
     return YWidgetEvent(table, YEventReason.SelectionChanged)
 
 
+def table_activated(factory):
+    """Double click / Enter on a row (python-manatools >= 0.99.5)."""
+    table = widgets_of(factory, "table")[0]
+    table.select(table._items[1])
+    return YWidgetEvent(table, YEventReason.Activated)
+
+
 def tab_switched(factory):
     tabs = widgets_of(factory, "dumbtab")[0]
     tabs.select(tabs._items[1])
@@ -791,6 +798,15 @@ class TestDispatch:
     def test_tree_selection_reconstructs_row(self) -> None:
         page = PageA()
         renderer, factory = make_renderer([page], [table_selected, YCancelEvent()])
+        renderer.run()
+        assert page.selected == {"ID": "s2", "Type": "timed"}
+
+    def test_tree_activation_counts_as_selection(self) -> None:
+        """A row activation must sync the page's selection: on GTK, Enter
+        on a focused, not yet selected row selects it and posts only
+        Activated — ignoring it leaves the page acting on the old row."""
+        page = PageA()
+        renderer, factory = make_renderer([page], [table_activated, YCancelEvent()])
         renderer.run()
         assert page.selected == {"ID": "s2", "Type": "timed"}
 

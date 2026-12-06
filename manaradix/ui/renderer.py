@@ -41,9 +41,13 @@ _TABS_ID = "main_tabs"
 # Verified against manatools 0.99.3: pushbutton -> Activated; checkbox /
 # intfield -> ValueChanged; combobox -> SelectionChanged (ValueChanged when
 # editable); table selection -> SelectionChanged; dumbtab -> Activated.
+# Since 0.99.5 a table also posts Activated for a double click or Enter on
+# a row.  It counts as a selection: on GTK, Enter on a focused row that is
+# not selected yet selects it and posts only Activated, so ignoring it
+# would leave the page acting on the previously selected row.
 _BUTTON_REASONS = ("Activated",)
 _CHANGE_REASONS = ("Activated", "ValueChanged", "SelectionChanged")
-_SELECT_REASONS = ("SelectionChanged",)
+_SELECT_REASONS = ("SelectionChanged", "Activated")
 
 
 class AuiRenderer:
