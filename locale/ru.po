@@ -637,12 +637,12 @@ msgstr "(нет данных)"
 msgid ""
 "Manaradix is free software: you can redistribute it and/or modify it under "
 "the terms of the GNU General Public License as published by the Free "
-"Software Foundation, either version 2 of the License, or (at your option) "
+"Software Foundation, either version 3 of the License, or (at your option) "
 "any later version."
 msgstr ""
 "Manaradix — свободное программное обеспечение: вы можете распространять и/"
 "или изменять его в соответствии с условиями лицензии GNU General Public "
-"License версии 2 или любой более поздней версии по вашему выбору."
+"License версии 3 или любой более поздней версии по вашему выбору."
 
 #: manaradix/ui/pages/about.py:75
 #, python-format

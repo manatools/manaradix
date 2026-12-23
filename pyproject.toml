@@ -7,7 +7,7 @@ name = "manaradix"
 version = "0.3.2"
 description = "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 readme = "README.md"
-license = {text = "GPLv2+"}
+license = {text = "GPLv3+"}
 requires-python = ">=3.11"
 authors = [
     {name = "Matteo Pasotti", email = "xquiet@coriolite.com"},
@@ -16,7 +16,7 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",

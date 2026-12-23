@@ -3,7 +3,7 @@ Version:        0.3.2
 Release:        %mkrel 1
 Summary:        Btrfs snapshot, subvolume, and filesystem management utility
 
-License:        GPLv2+
+License:        GPLv3+
 Group:          System/Configuration
 URL:            https://github.com/manatools/manaradix
 Source0:        https://github.com/manatools/manaradix/archive/%{version}/%{name}-%{version}.tar.gz

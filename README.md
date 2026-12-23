@@ -665,4 +665,4 @@ and maintained by the author.
 
 Copyright © 2026 Matteo Pasotti <xquiet@coriolite.com>
 
-GPLv2+ — see [LICENSE](LICENSE).
+GPLv3+ — see [LICENSE](LICENSE).
