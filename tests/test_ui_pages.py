@@ -180,6 +180,27 @@ class TestSnapshotsPageTarget:
         page = SnapshotsPage(app_context=_mounts_with_browse_app())
         assert page._create_targets() == ["/", "/home"]
 
+    def test_every_action_resolves_on_selected_target(self) -> None:
+        """Delete/restore/browse/export/rename must look the snapshot up
+        on the chosen mount — ``get()`` defaults to "/", which silently
+        misses snapshots of other mounts (e.g. /home)."""
+        app = _mounts_app()
+        page = SnapshotsPage(app_context=app)
+        page.on_create_target_change("/home")
+        for action in (
+            page.on_delete_snapshot,
+            page.on_restore_snapshot,
+            page.on_browse_snapshot,
+            page.on_export_snapshot,
+            page.on_rename_snapshot,
+        ):
+            page.on_select_snapshot({"ID": "s1"})
+            app.snapshot_manager.get.reset_mock()
+            action()
+            app.snapshot_manager.get.assert_called_once_with(
+                "s1", mount="/home",
+            )
+
 
 class TestSnapshotsPageErrors:
     def test_failed_create_is_surfaced_in_model(self) -> None:
@@ -210,6 +231,21 @@ class TestSnapshotsPageErrors:
         assert all(
             s["title"] != "Error" for s in page.build_model().sections
         )
+
+    def test_vanished_selection_is_surfaced_not_silent(self) -> None:
+        """A selected snapshot that no longer resolves must show an
+        error banner instead of a silent no-op (the old behaviour hid
+        the /home lookup bug completely)."""
+        app = _app()
+        app.snapshot_manager.get.return_value = None
+        page = SnapshotsPage(app_context=app)
+        page.on_select_snapshot({"ID": "gone"})
+        page.on_delete_snapshot()
+        app.snapshot_manager.delete.assert_not_called()
+        assert page._selected_snapshot_id is None
+        model = page.build_model()
+        assert model.sections[0]["title"] == "Error"
+        assert "gone" in model.sections[0]["fields"][0]["text"]
 
 
 # ---------------------------------------------------------------------------

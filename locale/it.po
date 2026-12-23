@@ -1197,6 +1197,11 @@ msgstr "Nuova descrizione"
 msgid "Snapshot not found on disk: %s"
 msgstr "Snapshot non trovato su disco: %s"
 
+#: manaradix/ui/pages/snapshots.py:306
+#, python-format
+msgid "Snapshot %s no longer exists on %s"
+msgstr "Lo snapshot %s non esiste più su %s"
+
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
 msgstr "Servizio systemd (all'avvio)"
