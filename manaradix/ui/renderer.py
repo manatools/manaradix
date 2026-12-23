@@ -86,6 +86,9 @@ class AuiRenderer:
         # Widgets whose vertical size policy must be pinned to Fixed once
         # their Qt backend widgets exist (see _apply_pinned_policies).
         self._pinned: list = []
+        # Grid rows of all-fill sections, equalized to the tallest
+        # after the backend widgets exist (see _equalize_uniform_rows).
+        self._uniform_rows: list = []
         self._opened = False
 
     # -- Lifecycle ----------------------------------------------------------
@@ -177,6 +180,7 @@ class AuiRenderer:
         self._context_menus.clear()
         self._menu_actions.clear()
         self._pinned.clear()
+        self._uniform_rows = []
 
         # Lazy: keep manatools optional for CLI-only imports.
         from manatools.aui.yui_common import YUIDimension
@@ -227,6 +231,7 @@ class AuiRenderer:
             factory.createSpacing(content, YUIDimension.YD_VERT, stretchable=True)
 
         replace_point.showChild()
+        self._equalize_uniform_rows()
         self._current_index = index
         if self._opened:
             # Backend widgets exist now (showChild walks the tree); apply
@@ -255,6 +260,15 @@ class AuiRenderer:
                 if sid in by_id
             ]
             compact = not any(self._section_grows(s) for s in row_sections)
+            # A row whose sections all ask to fill their cells takes
+            # part in row equalization: after the backend widgets
+            # exist, every such row is pinned to the tallest one, so
+            # the grid renders uniform cells (the About page).
+            uniform = bool(row_sections) and all(
+                s.get("fill") for s in row_sections
+            )
+            if uniform:
+                self._uniform_rows.append((row_box, []))
             # Equal vertical weights make the content rows share the
             # window height equally, so a maximized window never
             # overflows the monitor (rows compress instead; the tables
@@ -266,6 +280,8 @@ class AuiRenderer:
                 weight(YUIDimension.YD_VERT, 1)
             for cell in row:
                 cell_box = factory.createVBox(row_box)
+                if uniform:
+                    self._uniform_rows[-1][1].append(cell_box)
                 stretch = getattr(cell_box, "setStretchable", None)
                 if callable(stretch):
                     stretch(YUIDimension.YD_HORIZ, True)
@@ -283,9 +299,92 @@ class AuiRenderer:
                 # Top-align the cell content: the stretchable spacer
                 # absorbs the row's leftover height instead of letting
                 # the frames inflate (and the controls spread out).
-                # Compact rows get no leftover height, so no spacer.
-                if not compact:
+                # Compact rows get no leftover height, so no spacer; a
+                # cell holding a "fill" section hands the leftover to
+                # that frame instead (uniform cells).
+                cell_fills = any(
+                    by_id.get(sid, {}).get("fill") for sid in section_ids
+                )
+                if not compact and not cell_fills:
                     factory.createSpacing(cell_box, YUIDimension.YD_VERT, stretchable=True)
+
+    def _equalize_uniform_rows(self) -> None:
+        """Make the cells of uniform grid rows the same size.
+
+        Rows whose sections all carry ``"fill": True`` (collected in
+        :meth:`_render_grid`) become a uniform grid: every row is
+        raised to the height of the tallest one, and the columns split
+        exactly evenly — on Qt by ignoring the cells\' size hints (the
+        equal stretch factors then rule alone), on GTK by making the
+        row boxes homogeneous.  Works on the backend widgets, which
+        exist only after ``showChild()``; other backends (curses, test
+        fakes) are a natural no-op.
+        """
+        rows = getattr(self, "_uniform_rows", None)
+        if not rows or len(rows) < 2:
+            return
+        # GTK: homogeneous rows give hard equal columns; heights are
+        # equalized below with measure()/set_size_request.
+        gtk = False
+        for row_box, _cells in rows:
+            try:
+                backend = row_box.get_backend_widget()
+                if hasattr(backend, "set_homogeneous"):
+                    backend.set_homogeneous(True)
+                    gtk = True
+            except Exception as exc:
+                logger.debug("Could not equalize grid columns: %s", exc)
+                return
+        # Qt: equal stretch factors split leftover space, not the total
+        # width, so cells with unlike content still end up unlike.
+        # Raising every cell to the widest cell\'s hint (and every row
+        # to the tallest row\'s) makes the minimums themselves uniform.
+        if not gtk:
+            cells = []
+            for _row_box, cell_boxes in rows:
+                for cell_box in cell_boxes:
+                    try:
+                        backend = cell_box.get_backend_widget()
+                        if not callable(getattr(backend, "sizeHint", None)):
+                            return  # fake/test backend: nothing to do
+                        cells.append(backend)
+                    except Exception as exc:
+                        logger.debug("Could not read a grid cell: %s", exc)
+                        return
+            try:
+                widest = max(c.sizeHint().width() for c in cells)
+                for cell in cells:
+                    cell.setMinimumWidth(widest)
+            except Exception as exc:
+                logger.debug("Could not equalize grid columns: %s", exc)
+                return
+        widgets, heights = [], []
+        for row_box, _cells in rows:
+            try:
+                backend = row_box.get_backend_widget()
+                size_hint = getattr(backend, "sizeHint", None)
+                if callable(size_hint):  # Qt
+                    height = int(size_hint().height())
+                else:  # GTK4: measure(orientation, for_size) -> (min, nat, ..)
+                    measure = getattr(backend, "measure", None)
+                    if not callable(measure):
+                        return
+                    height = int(measure(1, -1)[1])  # 1 = Gtk VERTICAL
+                widgets.append(backend)
+                heights.append(height)
+            except Exception as exc:
+                logger.debug("Could not measure a grid row: %s", exc)
+                return
+        tallest = max(heights)
+        for backend in widgets:
+            try:
+                set_min = getattr(backend, "setMinimumHeight", None)
+                if callable(set_min):  # Qt
+                    set_min(tallest)
+                else:  # GTK
+                    backend.set_size_request(-1, tallest)
+            except Exception as exc:
+                logger.debug("Could not equalize a grid row: %s", exc)
 
     # Field kinds that take a share of the grid height (they scroll or
     # scale); every other kind is fixed at its natural height.
@@ -293,7 +392,14 @@ class AuiRenderer:
 
     @classmethod
     def _section_grows(cls, section: dict[str, Any]) -> bool:
-        """True when *section* holds a field that needs a height share."""
+        """True when *section* takes a share of the grid height.
+
+        Either it holds a field that scrolls/scales (table, chart), or
+        it asks to fill its cell (``"fill": True``) — both make the row
+        weighted, so rows share the window height equally.
+        """
+        if section.get("fill"):
+            return True
         return any(
             field.get("widget") in cls._GROWING_FIELDS
             for field in section.get("fields", [])
@@ -304,7 +410,12 @@ class AuiRenderer:
 
         Fields stack in a VBox, or flow side by side when the section
         carries ``"horizontal": True`` (e.g. the snapshots Actions row).
+        A ``"fill": True`` section stretches its frame to the grid cell
+        (uniform cells, as on the About page); a trailing spacer inside
+        keeps the fields top-aligned instead of spreading out.
         """
+        from manatools.aui.yui_common import YUIDimension
+
         frame = factory.createFrame(parent, section.get("title", ""))
         if section.get("horizontal"):
             box = factory.createHBox(frame)
@@ -312,6 +423,11 @@ class AuiRenderer:
             box = factory.createVBox(frame)
         for field in section.get("fields", []):
             self._render_field(factory, box, field)
+        if section.get("fill"):
+            if hasattr(frame, "setStretchable"):
+                frame.setStretchable(YUIDimension.YD_VERT, True)
+            if not section.get("horizontal"):
+                factory.createSpacing(box, YUIDimension.YD_VERT, stretchable=True)
 
     def _render_field(self, factory, parent, field: dict[str, Any]) -> None:
         """Create the YUI widget for one field descriptor."""
@@ -321,7 +437,13 @@ class AuiRenderer:
             widget = factory.createLabel(parent, field.get("text", ""))
             if field.get("wrap") and hasattr(widget, "setAutoWrap"):
                 widget.setAutoWrap(True)
-            self._pin_vertical(widget)
+                # No Fixed pin: a wrapped label re-wraps when its cell
+                # narrows (uniform grids) and must be free to grow
+                # taller; height-for-width keeps it at content height.
+                self._shrink_vertical(widget)
+                self._let_label_shrink(widget)
+            else:
+                self._pin_vertical(widget)
 
         elif kind == "button":
             widget = factory.createPushButton(parent, field.get("label", ""))
@@ -515,6 +637,23 @@ class AuiRenderer:
 
         if hasattr(widget, "setStretchable"):
             widget.setStretchable(YUIDimension.YD_VERT, False)
+
+    @staticmethod
+    def _let_label_shrink(widget) -> None:
+        """Allow a wrapped label to go narrower than its size hint.
+
+        Qt gives word-wrapping labels a wide minimum-size hint, so a
+        narrowed cell (uniform grids) would clip the text instead of
+        re-wrapping it.  A 1px minimum width hands the decision to the
+        layout; backends without the API are a no-op.
+        """
+        try:
+            backend = widget.get_backend_widget()
+            set_min = getattr(backend, "setMinimumWidth", None)
+            if callable(set_min):
+                set_min(1)
+        except Exception as exc:
+            logger.debug("Could not relax a wrapped label: %s", exc)
 
     def _apply_pinned_policies(self) -> None:
         """Force a Fixed vertical Qt size policy on pinned widgets.

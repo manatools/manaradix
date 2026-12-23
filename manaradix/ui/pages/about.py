@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from manaradix.module import AppContext
 
 _AUTHOR = "Matteo Pasotti (xquiet)"
-_EMAIL = "me@matteopasotti.it"
+_EMAIL = "xquiet@coriolite.com"
 _COPYRIGHT = "© 2026 Matteo Pasotti"
 _LICENSE = "GPLv3+"
 _WEBSITE = "https://github.com/manatools/manaradix"
@@ -44,9 +44,10 @@ class AboutPage:
     def build_model(self):
         """Return a ``PageModel`` with the application information.
 
-        2×2 row grid: identity (small logo + description) next to the
-        details, the license notice next to the resources, so the GPL
-        text wraps at a readable half-width measure.  Plain-text URLs,
+        2×2 row grid of uniform cells (every section fills its cell,
+        so the four frames align and share the same size): identity
+        next to the details, the license notice next to the resources,
+        so the GPL text wraps at a readable half-width measure.  Plain-text URLs,
         no buttons: ``xdg-open`` would fail silently on ncurses and
         servers, and a typeable URL works everywhere.
         """
@@ -76,11 +77,13 @@ class AboutPage:
             {
                 "title": "Manaradix",
                 "id": "identity",
+                "fill": True,
                 "fields": identity_fields,
             },
             {
                 "title": _("Details"),
                 "id": "details",
+                "fill": True,
                 "fields": [
                     Widget.label(
                         id="about_version",
@@ -100,6 +103,7 @@ class AboutPage:
             {
                 "title": _("License"),
                 "id": "license",
+                "fill": True,
                 "fields": [
                     Widget.label(
                         id="about_license",
@@ -113,6 +117,7 @@ class AboutPage:
             {
                 "title": _("Resources"),
                 "id": "resources",
+                "fill": True,
                 "fields": [
                     Widget.label(
                         id="about_website",

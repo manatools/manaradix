@@ -594,7 +594,12 @@ class TestBuild:
 
         fixed = QtWidgets.QSizePolicy.Policy.Fixed
         for label in widgets_of(factory, "label"):
-            assert label._vpolicy == fixed
+            if getattr(label, "_auto_wrap", False):
+                # Wrapped labels stay un-pinned: they must re-wrap (and
+                # grow taller) when their cell narrows in uniform grids.
+                assert label._vpolicy is None
+            else:
+                assert label._vpolicy == fixed
         for heading in widgets_of(factory, "heading"):  # app heading only
             assert heading._vpolicy == fixed
         assert widgets_of(factory, "image")[0]._vpolicy == fixed

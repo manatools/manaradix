@@ -40,7 +40,7 @@ class TestBuildNavigation:
             for f in section["fields"]
         ]
         assert any("Matteo Pasotti" in t for t in texts)
-        assert any("me@matteopasotti.it" in t for t in texts)
+        assert any("xquiet@coriolite.com" in t for t in texts)
         assert any("© 2026" in t for t in texts)
         assert any("GPLv3+" in t for t in texts)
         # The logo is shown in the identity section (pre-scaled About
