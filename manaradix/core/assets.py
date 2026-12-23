@@ -20,6 +20,7 @@ APP_ID = "org.mageia.manaradix"
 
 _LOGO_NAME = "manaradix.svg"
 _LOGO_PNG_NAME = "manaradix.png"
+_ABOUT_LOGO_NAME = "manaradix-about.png"
 
 #: Repo checkout location of the shipped logo (editable installs).
 _REPO_IMAGES = Path(__file__).resolve().parents[2] / "data" / "images"
@@ -55,3 +56,13 @@ def logo_png_path() -> str | None:
     logo at its real size use the PNG raster instead.
     """
     return _asset_path(_LOGO_PNG_NAME)
+
+
+def about_logo_path() -> str | None:
+    """Absolute path to the small About-page logo, or None when not shipped.
+
+    A pre-scaled raster (180px wide): the YUI image widget shows rasters
+    at their pixel size on every backend, so shipping the About logo at
+    display size keeps it identical on Qt and GTK with no scaling API.
+    """
+    return _asset_path(_ABOUT_LOGO_NAME)

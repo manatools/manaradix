@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.1.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 14:20+0100\n"
+"POT-Creation-Date: 2026-12-24 00:06+0100\n"
 "PO-Revision-Date: 2026-08-14 15:51+0200\n"
 "Last-Translator: Matteo Pasotti <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
@@ -188,8 +188,8 @@ msgstr ""
 
 #: manaradix/module.py:980
 msgid ""
-"The manaradix D-Bus service is not running; it starts automatically on first "
-"use."
+"The manaradix D-Bus service is not running; it starts automatically on first"
+" use."
 msgstr ""
 
 #: manaradix/module.py:999
@@ -470,36 +470,36 @@ msgstr "%(count)d 个快照，最旧的来自 %(date)s。"
 msgid "Delete the old ones, or extend the retention policy."
 msgstr "请删除旧快照，或延长保留策略。"
 
-#: manaradix/core/removal_safety.py:178
+#: manaradix/core/removal_safety.py:179
 #, python-format
 msgid "Snapshot removal may fail on %s"
 msgstr "%s 上的快照删除可能失败"
 
-#: manaradix/core/removal_safety.py:180
+#: manaradix/core/removal_safety.py:181
 #, python-format
 msgid "Space for snapshot removal is running out on %s"
 msgstr "%s 上用于删除快照的空间即将耗尽"
 
-#: manaradix/core/removal_safety.py:189
+#: manaradix/core/removal_safety.py:190
 #, python-format
 msgid ""
 "Removing a snapshot needs free metadata space to merge it back into the "
 "filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
 "%(unallocated)s unallocated)."
 msgstr ""
-"删除快照需要可用的元数据空间才能将其合并回文件系统：大约还剩 %(headroom)s（可"
-"用元数据 %(metadata_free)s，未分配 %(unallocated)s）。"
+"删除快照需要可用的元数据空间才能将其合并回文件系统：大约还剩 %(headroom)s（可用元数据 %(metadata_free)s，未分配 "
+"%(unallocated)s）。"
 
-#: manaradix/core/removal_safety.py:203
+#: manaradix/core/removal_safety.py:204
 msgid ""
 "Free space first: delete large files that no snapshot references, or run a "
 "filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
 "space."
 msgstr ""
-"请先释放空间：删除未被任何快照引用的大文件，或运行带过滤条件的 balance"
-"（btrfs balance start -dusage=5）以回收未分配空间。"
+"请先释放空间：删除未被任何快照引用的大文件，或运行带过滤条件的 balance（btrfs balance start "
+"-dusage=5）以回收未分配空间。"
 
-#: manaradix/core/removal_safety.py:209
+#: manaradix/core/removal_safety.py:210
 msgid "Remove old snapshots now, while it is still possible."
 msgstr "请趁现在还能删除，尽快移除旧快照。"
 
@@ -531,8 +531,8 @@ msgstr ""
 #: manaradix/core/setup_wizard.py:270
 #, python-format
 msgid ""
-"The %s profile does not apply to this system: no btrfs subvolume matches its "
-"policies."
+"The %s profile does not apply to this system: no btrfs subvolume matches its"
+" policies."
 msgstr ""
 
 #: manaradix/core/template_strings.py:18
@@ -561,8 +561,8 @@ msgstr ""
 
 #: manaradix/core/template_strings.py:30
 msgid ""
-"Minimal setup for a single-purpose device: a snapshot at every boot with the "
-"GRUB recovery menu, no periodic snapshots."
+"Minimal setup for a single-purpose device: a snapshot at every boot with the"
+" GRUB recovery menu, no periodic snapshots."
 msgstr ""
 
 #: manaradix/dbus/service.py:95
@@ -585,11 +585,11 @@ msgstr ""
 msgid "Invalid snapshot type: %s"
 msgstr ""
 
-#: manaradix/dbus/wire.py:1048
+#: manaradix/dbus/wire.py:1051
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr "错误：'manaradix dbus serve' 必须以 root 身份运行（系统服务）。"
 
-#: manaradix/dbus/wire.py:1064
+#: manaradix/dbus/wire.py:1067
 msgid "error: the manaradix D-Bus service is already running."
 msgstr ""
 
@@ -611,7 +611,7 @@ msgstr "未发现问题"
 msgid "Open manaradix"
 msgstr "打开 manaradix"
 
-#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
+#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:68
 msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 msgstr "面向 Linux 的 Btrfs 快照、子卷和文件系统管理工具"
 
@@ -619,8 +619,7 @@ msgstr "面向 Linux 的 Btrfs 快照、子卷和文件系统管理工具"
 msgid "Check now"
 msgstr "立即检查"
 
-#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:38
-#: manaradix/ui/pages/about.py:63
+#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:39
 msgid "About"
 msgstr ""
 
@@ -628,11 +627,11 @@ msgstr ""
 msgid "Quit"
 msgstr "退出"
 
-#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
+#: manaradix/ui/renderer.py:386 manaradix/ui/renderer.py:449
 msgid "(no data)"
 msgstr ""
 
-#: manaradix/ui/pages/about.py:27
+#: manaradix/ui/pages/about.py:28
 msgid ""
 "Manaradix is free software: you can redistribute it and/or modify it under "
 "the terms of the GNU General Public License as published by the Free "
@@ -640,39 +639,54 @@ msgid ""
 "any later version."
 msgstr ""
 
-#: manaradix/ui/pages/about.py:75
+#: manaradix/ui/pages/about.py:82
+msgid "Details"
+msgstr "详细信息"
+
+#: manaradix/ui/pages/about.py:87
 #, python-format
 msgid "Version: %s"
 msgstr ""
 
-#: manaradix/ui/pages/about.py:79
+#: manaradix/ui/pages/about.py:91
 #, python-format
 msgid "Author: %s"
 msgstr ""
 
-#: manaradix/ui/pages/about.py:83
+#: manaradix/ui/pages/about.py:95
 #, python-format
 msgid "Email: %s"
 msgstr ""
 
-#: manaradix/ui/pages/about.py:87
-#, python-format
-msgid "Copyright: %s"
+#: manaradix/ui/pages/about.py:101
+msgid "License"
 msgstr ""
 
-#: manaradix/ui/pages/about.py:91
-#, python-format
-msgid "License: %s"
-msgstr ""
+#: manaradix/ui/pages/about.py:106
+msgid "GNU General Public License, version 3 or later (GPLv3+)"
+msgstr "GNU 通用公共许可证，第 3 版或更高版本（GPLv3+）"
 
-#: manaradix/ui/pages/about.py:95
+#: manaradix/ui/pages/about.py:114
+msgid "Resources"
+msgstr "资源"
+
+#: manaradix/ui/pages/about.py:119
 #, python-format
 msgid "Website: %s"
 msgstr ""
 
-#: manaradix/ui/pages/about.py:100
-msgid "License"
-msgstr ""
+#: manaradix/ui/pages/about.py:123
+#, python-format
+msgid "Report bugs: %s"
+msgstr "报告问题：%s"
+
+#: manaradix/ui/pages/about.py:127
+msgid "Manual: man manaradix"
+msgstr "手册：man manaradix"
+
+#: manaradix/ui/pages/about.py:131
+msgid "Translations by the Mageia community."
+msgstr "翻译由 Mageia 社区提供。"
 
 #: manaradix/ui/pages/dashboard.py:54
 msgid "Dashboard"
@@ -1036,8 +1050,8 @@ msgstr ""
 
 #: manaradix/ui/pages/setup.py:121
 msgid ""
-"No snapshots or snapshot policies are configured yet. Choose a setup profile "
-"for this system and apply it:"
+"No snapshots or snapshot policies are configured yet. Choose a setup profile"
+" for this system and apply it:"
 msgstr ""
 
 #: manaradix/ui/pages/setup.py:127

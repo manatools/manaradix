@@ -141,6 +141,8 @@ cp -a data/templates/*.toml %{buildroot}%{_datadir}/manaradix/templates/
 # --- Logo (PNG raster, used for the About page and the window icon) ---
 install -D -m 0644 data/images/manaradix.png \
     %{buildroot}%{_datadir}/manaradix/images/manaradix.png
+install -D -m 0644 data/images/manaradix-about.png \
+    %{buildroot}%{_datadir}/manaradix/images/manaradix-about.png
 
 # --- Desktop menu icon (hicolor theme; the .desktop file says Icon=manaradix) ---
 install -d %{buildroot}%{_datadir}/icons/hicolor

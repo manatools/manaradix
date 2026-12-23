@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.3.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 14:20+0100\n"
+"POT-Creation-Date: 2026-12-24 00:06+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
 "Last-Translator: Aurelian R, 2026\n"
 "Language-Team: Romanian (https://app.transifex.com/MageiaLinux/teams/9361/"
@@ -514,17 +514,17 @@ msgstr "%(count)d instantanee, cel mai vechi din %(date)s."
 msgid "Delete the old ones, or extend the retention policy."
 msgstr "Ștergeți-le pe cele vechi sau extindeți politica de retenție."
 
-#: manaradix/core/removal_safety.py:178
+#: manaradix/core/removal_safety.py:179
 #, python-format
 msgid "Snapshot removal may fail on %s"
 msgstr "Eliminarea instantaneului poate eșua pe %s"
 
-#: manaradix/core/removal_safety.py:180
+#: manaradix/core/removal_safety.py:181
 #, python-format
 msgid "Space for snapshot removal is running out on %s"
 msgstr "Spațiul pentru eliminarea instantaneului se epuizează pe %s"
 
-#: manaradix/core/removal_safety.py:189
+#: manaradix/core/removal_safety.py:190
 #, python-format
 msgid ""
 "Removing a snapshot needs free metadata space to merge it back into the "
@@ -535,7 +535,7 @@ msgstr ""
 "reintegrării acestuia în sistemul de fișiere: aproximativ %(headroom)s "
 "disponibil (%(metadata_free)s metadate libere, %(unallocated)s nealocate)."
 
-#: manaradix/core/removal_safety.py:203
+#: manaradix/core/removal_safety.py:204
 msgid ""
 "Free space first: delete large files that no snapshot references, or run a "
 "filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
@@ -545,7 +545,7 @@ msgstr ""
 "niciun snapshot sau rulează o operațiune de reechilibrare cu filtru (`btrfs "
 "balance start -dusage=5`) pentru a recupera spațiul nealocat."
 
-#: manaradix/core/removal_safety.py:209
+#: manaradix/core/removal_safety.py:210
 msgid "Remove old snapshots now, while it is still possible."
 msgstr "Ștergeți instantaneele vechi acum, cât încă mai este posibil."
 
@@ -648,13 +648,13 @@ msgstr "Instantaneu negăsit: %s"
 msgid "Invalid snapshot type: %s"
 msgstr "Tip de instantaneu nevalid: %s"
 
-#: manaradix/dbus/wire.py:1048
+#: manaradix/dbus/wire.py:1051
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr ""
 "eroare: „manaradix dbus serve” trebuie să ruleze ca root (serviciu de "
 "sistem)."
 
-#: manaradix/dbus/wire.py:1064
+#: manaradix/dbus/wire.py:1067
 msgid "error: the manaradix D-Bus service is already running."
 msgstr "eroare: serviciul D-Bus manaradix rulează deja."
 
@@ -676,7 +676,7 @@ msgstr "Nu au fost găsite probleme"
 msgid "Open manaradix"
 msgstr "Deschide manaradix"
 
-#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
+#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:68
 msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 msgstr ""
 "Utilitar pentru gestionarea snapshot-urilor, subvolumelor și sistemelor de "
@@ -686,8 +686,7 @@ msgstr ""
 msgid "Check now"
 msgstr "Verifică acum"
 
-#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:38
-#: manaradix/ui/pages/about.py:63
+#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:39
 msgid "About"
 msgstr "Despre"
 
@@ -695,11 +694,11 @@ msgstr "Despre"
 msgid "Quit"
 msgstr "Ieșire"
 
-#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
+#: manaradix/ui/renderer.py:386 manaradix/ui/renderer.py:449
 msgid "(no data)"
 msgstr "(fără date)"
 
-#: manaradix/ui/pages/about.py:27
+#: manaradix/ui/pages/about.py:28
 msgid ""
 "Manaradix is free software: you can redistribute it and/or modify it under "
 "the terms of the GNU General Public License as published by the Free "
@@ -711,39 +710,54 @@ msgstr ""
 "publicată de Free Software Foundation, fie versiunea 3 a Licenței, fie (la "
 "alegerea dumneavoastră) orice versiune ulterioară."
 
-#: manaradix/ui/pages/about.py:75
+#: manaradix/ui/pages/about.py:82
+msgid "Details"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:87
 #, python-format
 msgid "Version: %s"
 msgstr "Versiune: %s"
 
-#: manaradix/ui/pages/about.py:79
+#: manaradix/ui/pages/about.py:91
 #, python-format
 msgid "Author: %s"
 msgstr "Autor: %s"
 
-#: manaradix/ui/pages/about.py:83
+#: manaradix/ui/pages/about.py:95
 #, python-format
 msgid "Email: %s"
 msgstr "E-mail: %s"
 
-#: manaradix/ui/pages/about.py:87
-#, python-format
-msgid "Copyright: %s"
-msgstr "Drepturi de autor: %s"
+#: manaradix/ui/pages/about.py:101
+msgid "License"
+msgstr "Licenţă"
 
-#: manaradix/ui/pages/about.py:91
-#, python-format
-msgid "License: %s"
-msgstr "Licenţă: %s"
+#: manaradix/ui/pages/about.py:106
+msgid "GNU General Public License, version 3 or later (GPLv3+)"
+msgstr ""
 
-#: manaradix/ui/pages/about.py:95
+#: manaradix/ui/pages/about.py:114
+msgid "Resources"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:119
 #, python-format
 msgid "Website: %s"
 msgstr "Sit Internet: %s"
 
-#: manaradix/ui/pages/about.py:100
-msgid "License"
-msgstr "Licenţă"
+#: manaradix/ui/pages/about.py:123
+#, python-format
+msgid "Report bugs: %s"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:127
+msgid "Manual: man manaradix"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:131
+msgid "Translations by the Mageia community."
+msgstr ""
 
 #: manaradix/ui/pages/dashboard.py:54
 msgid "Dashboard"
@@ -1343,3 +1357,11 @@ msgstr "Disable Selected"
 #: manaradix/ui/pages/triggers.py:323
 msgid "next boot"
 msgstr "următoarea pornire"
+
+#, python-format
+#~ msgid "Copyright: %s"
+#~ msgstr "Drepturi de autor: %s"
+
+#, python-format
+#~ msgid "License: %s"
+#~ msgstr "Licenţă: %s"

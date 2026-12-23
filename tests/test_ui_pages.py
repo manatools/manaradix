@@ -30,21 +30,42 @@ class FakeRenderer:
 
 
 class TestAboutPageLayout:
-    def test_two_columns_logo_left_info_right(self) -> None:
+    def test_grid_identity_details_license_resources(self) -> None:
+        """2×2 grid: identity (small logo + description) | details,
+        license notice | resources — the GPL notice wraps at a readable
+        half-width measure."""
         page = AboutPage(app_context=None)
         model = page.build_model()
-        assert model.columns == 2
-        sections = model.sections
-        # Column 0: just the logo, small at its raster size.
-        assert sections[0]["column"] == 0
-        assert [f["widget"] for f in sections[0]["fields"]] == ["image"]
-        # Column 1: everything else, license included.
-        assert all(s["column"] == 1 for s in sections[1:])
-        assert any(s["title"] == "License" for s in sections)
-        info = next(s for s in sections if s["title"] == "About")
-        info_labels = [f["id"] for f in info["fields"] if f["widget"] == "label"]
-        assert "about_license" in info_labels
-        assert "about_website" in info_labels
+        assert model.rows == [
+            ["identity", "details"],
+            ["license", "resources"],
+        ]
+        by_id = {s["id"]: s for s in model.sections}
+        # Identity: the pre-scaled About logo plus a wrapped description.
+        identity = [f["widget"] for f in by_id["identity"]["fields"]]
+        assert identity == ["image", "label"]
+        assert by_id["identity"]["fields"][-1]["wrap"] is True
+        # License: stated once, inside the License section.
+        license_ids = [f["id"] for f in by_id["license"]["fields"]]
+        assert license_ids == ["about_license", "about_gpl"]
+        details_ids = [f["id"] for f in by_id["details"]["fields"]]
+        assert "about_license" not in details_ids
+        # Resources: website, bug tracker, manual, translators credit.
+        resource_ids = [f["id"] for f in by_id["resources"]["fields"]]
+        assert resource_ids == [
+            "about_website", "about_bugs", "about_manual", "about_translators",
+        ]
+
+    def test_small_about_logo_preferred(self) -> None:
+        """The identity section uses the pre-scaled 180px raster, not the
+        full-size logo."""
+        page = AboutPage(app_context=None)
+        model = page.build_model()
+        image = next(
+            f for s in model.sections for f in s["fields"]
+            if f["widget"] == "image"
+        )
+        assert image["path"].endswith("manaradix-about.png")
 
 
 # ---------------------------------------------------------------------------

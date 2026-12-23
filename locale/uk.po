@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 14:20+0100\n"
+"POT-Creation-Date: 2026-12-24 00:06+0100\n"
 "PO-Revision-Date: 2026-11-29 10:41+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -16,10 +16,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
-"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
-"14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100"
-" >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 "X-Generator: Lokalize 25.12.1\n"
 
 #: manaradix/module.py:302
@@ -504,38 +504,39 @@ msgstr "%(count)d знімків, найстаріший — від %(date)s."
 msgid "Delete the old ones, or extend the retention policy."
 msgstr "Вилучіть старі знімки або розширте правила зберігання."
 
-#: manaradix/core/removal_safety.py:178
+#: manaradix/core/removal_safety.py:179
 #, python-format
 msgid "Snapshot removal may fail on %s"
 msgstr "Вилучення знімка може зазнати невдачі на %s"
 
-#: manaradix/core/removal_safety.py:180
+#: manaradix/core/removal_safety.py:181
 #, python-format
 msgid "Space for snapshot removal is running out on %s"
 msgstr "Місце для вилучення знімків на %s завершується"
 
-#: manaradix/core/removal_safety.py:189
+#: manaradix/core/removal_safety.py:190
 #, python-format
 msgid ""
 "Removing a snapshot needs free metadata space to merge it back into the "
 "filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
 "%(unallocated)s unallocated)."
 msgstr ""
-"Для вилучення знімка потрібне вільне місце у просторі метаданих, щоб повернут"
-"и його до файлової системи: залишилося близько %(headroom)s (%(metadata_free)"
-"s вільного місця у метаданих, %(unallocated)s нерозподіленого простору)."
+"Для вилучення знімка потрібне вільне місце у просторі метаданих, щоб "
+"повернути його до файлової системи: залишилося близько %(headroom)s "
+"(%(metadata_free)s вільного місця у метаданих, %(unallocated)s "
+"нерозподіленого простору)."
 
-#: manaradix/core/removal_safety.py:203
+#: manaradix/core/removal_safety.py:204
 msgid ""
 "Free space first: delete large files that no snapshot references, or run a "
 "filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
 "space."
 msgstr ""
-"Спершу звільніть місце: вилучіть великі файли, на які не посилаються жодні зн"
-"імки, або виконайте операцію балансування з фільтром (btrfs balance start -du"
-"sage=5), щоб повернути нерозподілене місце."
+"Спершу звільніть місце: вилучіть великі файли, на які не посилаються жодні "
+"знімки, або виконайте операцію балансування з фільтром (btrfs balance start "
+"-dusage=5), щоб повернути нерозподілене місце."
 
-#: manaradix/core/removal_safety.py:209
+#: manaradix/core/removal_safety.py:210
 msgid "Remove old snapshots now, while it is still possible."
 msgstr "Вилучіть застарілі знімки зараз, доки це все ще можливо."
 
@@ -636,13 +637,13 @@ msgstr "Знімок не знайдено: %s"
 msgid "Invalid snapshot type: %s"
 msgstr "Некоректний тип знімка: %s"
 
-#: manaradix/dbus/wire.py:1048
+#: manaradix/dbus/wire.py:1051
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr ""
 "помилка: «manaradix dbus serve» має виконуватися від імені root (як системна "
 "служба)."
 
-#: manaradix/dbus/wire.py:1064
+#: manaradix/dbus/wire.py:1067
 msgid "error: the manaradix D-Bus service is already running."
 msgstr "помилка: службу D-Bus manaradix вже запущено."
 
@@ -664,7 +665,7 @@ msgstr "Проблем не виявлено"
 msgid "Open manaradix"
 msgstr "Відкрити manaradix"
 
-#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
+#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:68
 msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 msgstr ""
 "Допоміжна програма для керування знімками, підтомами та файловими системами "
@@ -674,8 +675,7 @@ msgstr ""
 msgid "Check now"
 msgstr "Перевірити зараз"
 
-#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:38
-#: manaradix/ui/pages/about.py:63
+#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:39
 msgid "About"
 msgstr "Про програму"
 
@@ -683,11 +683,11 @@ msgstr "Про програму"
 msgid "Quit"
 msgstr "Вийти"
 
-#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
+#: manaradix/ui/renderer.py:386 manaradix/ui/renderer.py:449
 msgid "(no data)"
 msgstr "(немає даних)"
 
-#: manaradix/ui/pages/about.py:27
+#: manaradix/ui/pages/about.py:28
 msgid ""
 "Manaradix is free software: you can redistribute it and/or modify it under "
 "the terms of the GNU General Public License as published by the Free "
@@ -699,39 +699,54 @@ msgstr ""
 "Free Software Foundation; або версії 3 ліцензії, або (на ваш розсуд) будь-"
 "якої більш пізньої версії."
 
-#: manaradix/ui/pages/about.py:75
+#: manaradix/ui/pages/about.py:82
+msgid "Details"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:87
 #, python-format
 msgid "Version: %s"
 msgstr "Версія: %s"
 
-#: manaradix/ui/pages/about.py:79
+#: manaradix/ui/pages/about.py:91
 #, python-format
 msgid "Author: %s"
 msgstr "Автор: %s"
 
-#: manaradix/ui/pages/about.py:83
+#: manaradix/ui/pages/about.py:95
 #, python-format
 msgid "Email: %s"
 msgstr "Ел. пошта: %s"
 
-#: manaradix/ui/pages/about.py:87
-#, python-format
-msgid "Copyright: %s"
-msgstr "Авторські права: %s"
+#: manaradix/ui/pages/about.py:101
+msgid "License"
+msgstr "Ліцензування"
 
-#: manaradix/ui/pages/about.py:91
-#, python-format
-msgid "License: %s"
-msgstr "Ліцензування: %s"
+#: manaradix/ui/pages/about.py:106
+msgid "GNU General Public License, version 3 or later (GPLv3+)"
+msgstr ""
 
-#: manaradix/ui/pages/about.py:95
+#: manaradix/ui/pages/about.py:114
+msgid "Resources"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:119
 #, python-format
 msgid "Website: %s"
 msgstr "Сайт: %s"
 
-#: manaradix/ui/pages/about.py:100
-msgid "License"
-msgstr "Ліцензування"
+#: manaradix/ui/pages/about.py:123
+#, python-format
+msgid "Report bugs: %s"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:127
+msgid "Manual: man manaradix"
+msgstr ""
+
+#: manaradix/ui/pages/about.py:131
+msgid "Translations by the Mageia community."
+msgstr ""
 
 #: manaradix/ui/pages/dashboard.py:54
 msgid "Dashboard"
@@ -1329,3 +1344,11 @@ msgstr "Вимкнути позначене"
 #: manaradix/ui/pages/triggers.py:323
 msgid "next boot"
 msgstr "наступне завантаження"
+
+#, python-format
+#~ msgid "Copyright: %s"
+#~ msgstr "Авторські права: %s"
+
+#, python-format
+#~ msgid "License: %s"
+#~ msgstr "Ліцензування: %s"

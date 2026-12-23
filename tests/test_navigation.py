@@ -43,11 +43,11 @@ class TestBuildNavigation:
         assert any("me@matteopasotti.it" in t for t in texts)
         assert any("© 2026" in t for t in texts)
         assert any("GPLv3+" in t for t in texts)
-        # The logo is shown at the top of the page (PNG raster preferred,
-        # SVG fallback).
+        # The logo is shown in the identity section (pre-scaled About
+        # raster preferred, full-size logo as fallback).
         paths = [
             f.get("path", "")
             for section in model.sections
             for f in section["fields"]
         ]
-        assert any("manaradix." in p for p in paths)
+        assert any("manaradix" in p for p in paths)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: manaradix 0.1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 14:20+0100\n"
+"POT-Creation-Date: 2026-12-24 00:06+0100\n"
 "PO-Revision-Date: 2026-08-01 19:00+0200\n"
 "Last-Translator: Mageia Community <mageia-community@mageia.org>\n"
 "Language-Team: Italian <https://www.mageia.org>\n"
@@ -99,8 +99,8 @@ msgstr "Configurazione non necessaria: esistono già snapshot o politiche."
 msgid "Setup needed, but no btrfs filesystem was found on this system."
 msgstr ""
 "Configurazione necessaria, ma nessun filesystem btrfs è stato trovato su "
-"questo sistema.Configurazione necessaria, ma nessun filesystem btrfs trovato "
-"su questo sistema.Configurazione necessaria, ma su questo sistema non è "
+"questo sistema.Configurazione necessaria, ma nessun filesystem btrfs trovato"
+" su questo sistema.Configurazione necessaria, ma su questo sistema non è "
 "stato trovato alcun filesystem btrfs."
 
 #: manaradix/module.py:832
@@ -133,7 +133,8 @@ msgstr "Esegui 'manaradix setup apply' per applicarlo."
 #: manaradix/module.py:853
 #, python-format
 msgid "[DRY RUN] Would apply the setup profile %s:"
-msgstr "[SOLA SIMULAZIONE] Verrebbe applicato il profilo di configurazione %s:"
+msgstr ""
+"[SOLA SIMULAZIONE] Verrebbe applicato il profilo di configurazione %s:"
 
 #: manaradix/module.py:855
 #, python-format
@@ -198,11 +199,11 @@ msgstr "Il servizio D-Bus di manaradix è in esecuzione."
 
 #: manaradix/module.py:980
 msgid ""
-"The manaradix D-Bus service is not running; it starts automatically on first "
-"use."
+"The manaradix D-Bus service is not running; it starts automatically on first"
+" use."
 msgstr ""
-"Il servizio D-Bus di manaradix non è in esecuzione; si avvia automaticamente "
-"al primo utilizzo."
+"Il servizio D-Bus di manaradix non è in esecuzione; si avvia automaticamente"
+" al primo utilizzo."
 
 #: manaradix/module.py:999
 msgid "The manaradix tray applet is running."
@@ -213,8 +214,8 @@ msgstr "L'applet della barra di sistema di manaradix è in esecuzione."
 msgid ""
 "The manaradix tray applet is not running; it starts automatically at login."
 msgstr ""
-"Il servizio D-Bus di manaradix non è in esecuzione; si avvia automaticamente "
-"al primo utilizzo."
+"Il servizio D-Bus di manaradix non è in esecuzione; si avvia automaticamente"
+" al primo utilizzo."
 
 #: manaradix/module.py:1051
 #, python-format
@@ -500,17 +501,17 @@ msgstr "%(count)d snapshot, il più vecchio di %(date)s."
 msgid "Delete the old ones, or extend the retention policy."
 msgstr "Elimina i più vecchi o estendi la policy di conservazione."
 
-#: manaradix/core/removal_safety.py:178
+#: manaradix/core/removal_safety.py:179
 #, python-format
 msgid "Snapshot removal may fail on %s"
 msgstr "La rimozione degli snapshot potrebbe fallire su %s"
 
-#: manaradix/core/removal_safety.py:180
+#: manaradix/core/removal_safety.py:181
 #, python-format
 msgid "Space for snapshot removal is running out on %s"
 msgstr "Lo spazio per rimuovere gli snapshot si sta esaurendo su %s"
 
-#: manaradix/core/removal_safety.py:189
+#: manaradix/core/removal_safety.py:190
 #, python-format
 msgid ""
 "Removing a snapshot needs free metadata space to merge it back into the "
@@ -521,7 +522,7 @@ msgstr ""
 "necessario a fonderlo nel filesystem: ne restano circa %(headroom)s "
 "(%(metadata_free)s di metadati liberi, %(unallocated)s non allocati)."
 
-#: manaradix/core/removal_safety.py:203
+#: manaradix/core/removal_safety.py:204
 msgid ""
 "Free space first: delete large files that no snapshot references, or run a "
 "filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
@@ -531,7 +532,7 @@ msgstr ""
 "referenziati da alcuno snapshot, oppure esegui un bilanciamento filtrato "
 "(btrfs balance start -dusage=5) per recuperare spazio non allocato."
 
-#: manaradix/core/removal_safety.py:209
+#: manaradix/core/removal_safety.py:210
 msgid "Remove old snapshots now, while it is still possible."
 msgstr "Rimuovi ora i vecchi snapshot, finché è ancora possibile."
 
@@ -553,8 +554,8 @@ msgid ""
 "The GRUB recovery menu is not available: it needs a btrfs root filesystem "
 "and GRUB."
 msgstr ""
-"Il menu di ripristino GRUB non è disponibile: richiede un filesystem di root "
-"btrfs e GRUB."
+"Il menu di ripristino GRUB non è disponibile: richiede un filesystem di root"
+" btrfs e GRUB."
 
 #: manaradix/core/setup_wizard.py:217
 msgid ""
@@ -571,8 +572,8 @@ msgstr "Profilo di configurazione sconosciuto: %s"
 #: manaradix/core/setup_wizard.py:270
 #, python-format
 msgid ""
-"The %s profile does not apply to this system: no btrfs subvolume matches its "
-"policies."
+"The %s profile does not apply to this system: no btrfs subvolume matches its"
+" policies."
 msgstr ""
 "Il profilo %s non è applicabile a questo sistema: nessun subvolume btrfs "
 "corrisponde ai suoi criteri."
@@ -586,8 +587,8 @@ msgid ""
 "Daily and weekly snapshots with a boot-time recovery point, plus the GRUB "
 "recovery menu — suited for a graphical workstation."
 msgstr ""
-"Snapshot giornalieri e settimanali con un punto di ripristino all'avvio, più "
-"il menu di ripristino GRUB — adatto a una workstation grafica."
+"Snapshot giornalieri e settimanali con un punto di ripristino all'avvio, più"
+" il menu di ripristino GRUB — adatto a una workstation grafica."
 
 #: manaradix/core/template_strings.py:23
 msgid "Server"
@@ -608,8 +609,8 @@ msgstr "Chiosco"
 
 #: manaradix/core/template_strings.py:30
 msgid ""
-"Minimal setup for a single-purpose device: a snapshot at every boot with the "
-"GRUB recovery menu, no periodic snapshots."
+"Minimal setup for a single-purpose device: a snapshot at every boot with the"
+" GRUB recovery menu, no periodic snapshots."
 msgstr ""
 "Configurazione minima per un dispositivo monouso: uno snapshot a ogni avvio "
 "con il menu di ripristino GRUB, nessuno snapshot periodico."
@@ -634,7 +635,7 @@ msgstr "Snapshot non trovato: %s"
 msgid "Invalid snapshot type: %s"
 msgstr "Tipo di snapshot non valido: %s"
 
-#: manaradix/dbus/wire.py:1048
+#: manaradix/dbus/wire.py:1051
 msgid "error: 'manaradix dbus serve' must run as root (system service)."
 msgstr ""
 "errore: 'manaradix dbus serve' deve essere eseguito come root (servizio di "
@@ -642,7 +643,7 @@ msgstr ""
 "sistema).errore: 'manaradix dbus serve' deve essere eseguito come root "
 "(servizio di sistema)."
 
-#: manaradix/dbus/wire.py:1064
+#: manaradix/dbus/wire.py:1067
 msgid "error: the manaradix D-Bus service is already running."
 msgstr "errore: il servizio D-Bus di manaradix è già in esecuzione."
 
@@ -664,7 +665,7 @@ msgstr "Nessun problema trovato"
 msgid "Open manaradix"
 msgstr "Apri manaradix"
 
-#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
+#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:68
 msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
 msgstr ""
 "Utilità di gestione di snapshot, subvolume e filesystem Btrfs per Linux"
@@ -673,8 +674,7 @@ msgstr ""
 msgid "Check now"
 msgstr "Controlla ora"
 
-#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:38
-#: manaradix/ui/pages/about.py:63
+#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:39
 msgid "About"
 msgstr "Informazioni"
 
@@ -682,11 +682,11 @@ msgstr "Informazioni"
 msgid "Quit"
 msgstr "Esci"
 
-#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
+#: manaradix/ui/renderer.py:386 manaradix/ui/renderer.py:449
 msgid "(no data)"
 msgstr "(nessun dato)"
 
-#: manaradix/ui/pages/about.py:27
+#: manaradix/ui/pages/about.py:28
 msgid ""
 "Manaradix is free software: you can redistribute it and/or modify it under "
 "the terms of the GNU General Public License as published by the Free "
@@ -694,43 +694,58 @@ msgid ""
 "any later version."
 msgstr ""
 "Manaradix è software libero: puoi ridistribuirlo e/o modificarlo secondo i "
-"termini della GNU General Public License come pubblicata dalla Free Software "
-"Foundation, versione 3 della Licenza, o (a tua scelta) qualsiasi versione "
+"termini della GNU General Public License come pubblicata dalla Free Software"
+" Foundation, versione 3 della Licenza, o (a tua scelta) qualsiasi versione "
 "successiva."
 
-#: manaradix/ui/pages/about.py:75
+#: manaradix/ui/pages/about.py:82
+msgid "Details"
+msgstr "Dettagli"
+
+#: manaradix/ui/pages/about.py:87
 #, python-format
 msgid "Version: %s"
 msgstr "Versione: %s"
 
-#: manaradix/ui/pages/about.py:79
+#: manaradix/ui/pages/about.py:91
 #, python-format
 msgid "Author: %s"
 msgstr "Autore: %s"
 
-#: manaradix/ui/pages/about.py:83
+#: manaradix/ui/pages/about.py:95
 #, python-format
 msgid "Email: %s"
 msgstr "Email: %s"
 
-#: manaradix/ui/pages/about.py:87
-#, python-format
-msgid "Copyright: %s"
-msgstr "Copyright: %s"
+#: manaradix/ui/pages/about.py:101
+msgid "License"
+msgstr "Licenza"
 
-#: manaradix/ui/pages/about.py:91
-#, python-format
-msgid "License: %s"
-msgstr "Licenza: %s"
+#: manaradix/ui/pages/about.py:106
+msgid "GNU General Public License, version 3 or later (GPLv3+)"
+msgstr "GNU General Public License, versione 3 o successiva (GPLv3+)"
 
-#: manaradix/ui/pages/about.py:95
+#: manaradix/ui/pages/about.py:114
+msgid "Resources"
+msgstr "Risorse"
+
+#: manaradix/ui/pages/about.py:119
 #, python-format
 msgid "Website: %s"
 msgstr "Sito web: %s"
 
-#: manaradix/ui/pages/about.py:100
-msgid "License"
-msgstr "Licenza"
+#: manaradix/ui/pages/about.py:123
+#, python-format
+msgid "Report bugs: %s"
+msgstr "Segnala problemi: %s"
+
+#: manaradix/ui/pages/about.py:127
+msgid "Manual: man manaradix"
+msgstr "Manuale: man manaradix"
+
+#: manaradix/ui/pages/about.py:131
+msgid "Translations by the Mageia community."
+msgstr "Traduzioni a cura della comunità Mageia."
 
 #: manaradix/ui/pages/dashboard.py:54
 msgid "Dashboard"
@@ -1102,8 +1117,8 @@ msgstr ""
 
 #: manaradix/ui/pages/setup.py:121
 msgid ""
-"No snapshots or snapshot policies are configured yet. Choose a setup profile "
-"for this system and apply it:"
+"No snapshots or snapshot policies are configured yet. Choose a setup profile"
+" for this system and apply it:"
 msgstr ""
 "Non sono ancora configurati snapshot né criteri di snapshot. Scegli un "
 "profilo di configurazione per questo sistema e applicalo:"
@@ -1341,6 +1356,14 @@ msgstr "Disattiva Selezionato"
 #, fuzzy
 msgid "next boot"
 msgstr "al prossimo avvio"
+
+#, python-format
+#~ msgid "Copyright: %s"
+#~ msgstr "Copyright: %s"
+
+#, python-format
+#~ msgid "License: %s"
+#~ msgstr "Licenza: %s"
 
 #~ msgid "Measure Usage"
 #~ msgstr "Misura Utilizzo"
