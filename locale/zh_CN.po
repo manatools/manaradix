@@ -1218,6 +1218,11 @@ msgstr ""
 msgid "Snapshot not found on disk: %s"
 msgstr ""
 
+#: manaradix/ui/pages/snapshots.py:395
+#, python-format
+msgid "Snapshot %s no longer exists on %s"
+msgstr "快照 %s 在 %s 上已不存在"
+
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
 msgstr ""

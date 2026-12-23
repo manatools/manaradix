@@ -1272,6 +1272,11 @@ msgstr "Nieuwe beschrijving"
 msgid "Snapshot not found on disk: %s"
 msgstr "Snapshot niet gevonden op disk: %s"
 
+#: manaradix/ui/pages/snapshots.py:395
+#, python-format
+msgid "Snapshot %s no longer exists on %s"
+msgstr "Snapshot %s bestaat niet meer op %s"
+
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
 msgstr "systemd-service (opstarten)"

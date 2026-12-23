@@ -1285,6 +1285,11 @@ msgstr "Новий опис"
 msgid "Snapshot not found on disk: %s"
 msgstr "Знімка не знайдено на диску: %s"
 
+#: manaradix/ui/pages/snapshots.py:395
+#, python-format
+msgid "Snapshot %s no longer exists on %s"
+msgstr "Знімка %s більше не існує на %s"
+
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
 msgstr "служба systemd (завантаження)"

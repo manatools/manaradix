@@ -1309,6 +1309,11 @@ msgstr "Νέα περιγραφή"
 msgid "Snapshot not found on disk: %s"
 msgstr "Δεν βρέθηκε το στιγμιότυπο στον δίσκο: %s"
 
+#: manaradix/ui/pages/snapshots.py:395
+#, python-format
+msgid "Snapshot %s no longer exists on %s"
+msgstr "Το στιγμιότυπο %s δεν υπάρχει πλέον στο %s"
+
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
 msgstr "υπηρεσία systemd (εκκίνηση)"

@@ -1295,6 +1295,11 @@ msgstr "Descripció nova"
 msgid "Snapshot not found on disk: %s"
 msgstr "No s'ha trobat la instantània al disc: %s"
 
+#: manaradix/ui/pages/snapshots.py:395
+#, python-format
+msgid "Snapshot %s no longer exists on %s"
+msgstr "La instantània %s ja no existeix a %s"
+
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
 msgstr "servei de systemd (arrencada)"

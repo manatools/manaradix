@@ -252,11 +252,7 @@ class SnapshotsPage:
         confirmation — the Warning banner explains — and a second one
         on the same snapshot goes ahead.
         """
-        if not self._selected_snapshot_id:
-            return
-        snap = self.app.snapshot_manager.get(
-            self._selected_snapshot_id, mount=self._target or "/",
-        )
+        snap = self._selected_snapshot()
         if snap is None:
             return
         self._last_error = None
@@ -285,9 +281,7 @@ class SnapshotsPage:
            Restoring the currently-mounted root requires booting from
            a rescue environment first.  The UI should warn about this.
         """
-        if not self._selected_snapshot_id:
-            return
-        snap = self.app.snapshot_manager.get(self._selected_snapshot_id)
+        snap = self._selected_snapshot()
         if snap is None:
             return
         self._last_error = None
@@ -303,9 +297,7 @@ class SnapshotsPage:
 
     def on_browse_snapshot(self) -> None:
         """Mount the selected snapshot for browsing."""
-        if not self._selected_snapshot_id:
-            return
-        snap = self.app.snapshot_manager.get(self._selected_snapshot_id)
+        snap = self._selected_snapshot()
         if snap is None:
             return
         self._last_error = None
@@ -321,9 +313,7 @@ class SnapshotsPage:
 
         The output path would normally come from a file-save dialog.
         """
-        if not self._selected_snapshot_id:
-            return
-        snap = self.app.snapshot_manager.get(self._selected_snapshot_id)
+        snap = self._selected_snapshot()
         if snap is None:
             return
         self._last_error = None
@@ -340,9 +330,7 @@ class SnapshotsPage:
 
     def on_rename_snapshot(self) -> None:
         """Update the description of the selected snapshot."""
-        if not self._selected_snapshot_id:
-            return
-        snap = self.app.snapshot_manager.get(self._selected_snapshot_id)
+        snap = self._selected_snapshot()
         if snap is None:
             return
         # In a full UI the new description would come from the text widget.
@@ -375,6 +363,27 @@ class SnapshotsPage:
         self._target = value or None
 
     # -- Helpers ------------------------------------------------------------
+
+    def _selected_snapshot(self) -> Snapshot | None:
+        """Resolve the selected snapshot on the selected target.
+
+        Every action must look the snapshot up on the mount the list was
+        built from (the Target dropdown) — ``get()`` defaults to "/",
+        which silently misses snapshots of other mounts (e.g. /home).
+        A vanished snapshot surfaces as an error banner instead of a
+        silent no-op.
+        """
+        if not self._selected_snapshot_id:
+            return None
+        snap = self.app.snapshot_manager.get(
+            self._selected_snapshot_id, mount=self._target or "/",
+        )
+        if snap is None:
+            self._last_error = _(
+                "Snapshot %s no longer exists on %s"
+            ) % (self._selected_snapshot_id, self._target or "/")
+            self._selected_snapshot_id = None
+        return snap
 
     def _list_snapshots(self) -> list[Snapshot]:
         """Return the snapshots of the selected target, swallowing errors."""

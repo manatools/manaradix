@@ -1298,6 +1298,11 @@ msgstr "Descriere nouă"
 msgid "Snapshot not found on disk: %s"
 msgstr "Instantaneul nu a fost găsit pe disc: %s"
 
+#: manaradix/ui/pages/snapshots.py:395
+#, python-format
+msgid "Snapshot %s no longer exists on %s"
+msgstr "Instantaneul %s nu mai există pe %s"
+
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
 msgstr "serviciu systemd (pornire)"
