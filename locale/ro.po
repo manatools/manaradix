@@ -1,0 +1,1345 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the manaradix package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Florin Cătălin RUSSEN <cfrussen@yahoo.co.uk>, 2026
+# Yuri Chornoivan <yurchor@ukr.net>, 2026
+# Aurelian R, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: manaradix 0.3.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-19 14:20+0100\n"
+"PO-Revision-Date: 2026-11-05 15:14+0000\n"
+"Last-Translator: Aurelian R, 2026\n"
+"Language-Team: Romanian (https://app.transifex.com/MageiaLinux/teams/9361/"
+"ro/)\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?"
+"2:1));\n"
+
+#: manaradix/module.py:302
+#, python-format
+msgid "Path to config file (default: %(default)s)"
+msgstr "Calea către fișierul de configurare (implicit: %(default)s)"
+
+#: manaradix/module.py:640
+#, python-format
+msgid "Created snapshot: %s"
+msgstr "Instantaneu creat: %s"
+
+#: manaradix/module.py:641
+#, python-format
+msgid "  Subvolume:   %s"
+msgstr "Subvolum: %s"
+
+#: manaradix/module.py:642
+#, python-format
+msgid "  Path:        %s"
+msgstr "Cale: %s"
+
+#: manaradix/module.py:643
+#, python-format
+msgid "  Type:        %s"
+msgstr "Tip:  %s"
+
+#: manaradix/module.py:645
+#, python-format
+msgid "  Schedule:    %s"
+msgstr "Programa:  %s"
+
+#: manaradix/module.py:647
+#, python-format
+msgid "  Description: %s"
+msgstr " Description:   %s"
+
+#: manaradix/module.py:704
+msgid "No snapshots found."
+msgstr "Nu s-au găsit instantanee."
+
+#: manaradix/module.py:731
+#, python-format
+msgid "Warning: %s"
+msgstr "Avertizare:  %s"
+
+#: manaradix/module.py:741
+#, python-format
+msgid "Not deleting snapshot %s; use --force to try anyway."
+msgstr ""
+"Nu se șterge instantaneul %s; utilizați --force pentru a încerca totuși."
+
+#: manaradix/module.py:757
+#, python-format
+msgid "Deleted snapshot: %s"
+msgstr "Instantaneu șters: %s"
+
+#: manaradix/module.py:797
+#, python-format
+msgid "[DRY RUN] Would delete %d snapshot(s):"
+msgstr "[SIMULARE] Ar șterge snapshot-ul/snapshot-urile %d:"
+
+#: manaradix/module.py:801
+#, python-format
+msgid "[DRY RUN] Nothing to prune (%d kept, 0 excess)."
+msgstr "[SIMULARE] Nimic de eliminat (%d păstrat, 0 în plus)."
+
+#: manaradix/module.py:803
+#, python-format
+msgid "Pruned %d snapshot(s):"
+msgstr "%d Instantaneu(e) eliminat(e): "
+
+#: manaradix/module.py:807
+#, python-format
+msgid "Nothing to prune (%d kept, no excess)."
+msgstr "Nimic de tăiat (%d păstrat, fără exces)."
+
+#: manaradix/module.py:822
+msgid "Setup not needed: snapshots or policies already exist."
+msgstr "Nu este necesară configurarea: există deja instantanee sau politici."
+
+#: manaradix/module.py:827
+msgid "Setup needed, but no btrfs filesystem was found on this system."
+msgstr ""
+"Este necesară configurarea, dar pe acest sistem nu a fost găsit niciun "
+"sistem de fișiere btrfs."
+
+#: manaradix/module.py:832
+msgid "Setup needed: no snapshots and no snapshot policies are configured."
+msgstr ""
+"Configurare necesară: nu sunt configurate instantanee și nici politici "
+"privind instantaneele."
+
+#: manaradix/module.py:833
+#, python-format
+msgid "Detected role: %s"
+msgstr "Rol detectat: %s"
+
+#: manaradix/module.py:835 manaradix/module.py:883
+#: manaradix/core/setup_wizard.py:263 manaradix/ui/pages/setup.py:90
+msgid "No setup profiles are available on this system."
+msgstr "Pe acest sistem nu sunt disponibile profiluri de configurare."
+
+#: manaradix/module.py:837
+#, python-format
+msgid "Default profile: %s"
+msgstr "Profil implicit: %s"
+
+#: manaradix/module.py:838
+msgid "Run 'manaradix setup apply' to apply it."
+msgstr "Rulează „manaradix setup apply” pentru a aplica setările."
+
+#: manaradix/module.py:853
+#, python-format
+msgid "[DRY RUN] Would apply the setup profile %s:"
+msgstr "[SIMULARE] Ar aplica profilul de configurare %s:"
+
+#: manaradix/module.py:855
+#, python-format
+msgid "Applied the setup profile %s:"
+msgstr "Profilul de configurare a fost aplicat %s:"
+
+#: manaradix/module.py:860
+#, python-format
+msgid "  %s: %s (retention: %s)"
+msgstr "%s: %s (retenție: %s)"
+
+#: manaradix/module.py:867
+msgid "would be installed"
+msgstr "ar fi instalat"
+
+#: manaradix/module.py:869
+msgid "not available"
+msgstr "nu este disponibil"
+
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
+#: manaradix/ui/pages/setup.py:271
+msgid "installed"
+msgstr "instalat"
+
+#: manaradix/module.py:872 manaradix/ui/pages/settings.py:190
+#: manaradix/ui/pages/setup.py:271
+msgid "not installed"
+msgstr "neinstalat"
+
+#: manaradix/module.py:873
+#, python-format
+msgid "  GRUB recovery menu: %s"
+msgstr "Meniu de recuperare GRUB: %s"
+
+#: manaradix/module.py:886
+msgid "Available setup profiles:"
+msgstr "Profiluri de configurare disponibile:"
+
+#: manaradix/module.py:909
+msgid "No activities are configured."
+msgstr "Nu sunt configurate activități."
+
+#: manaradix/module.py:912
+msgid "Activity status:"
+msgstr "Starea activității:"
+
+#: manaradix/module.py:916 manaradix/ui/pages/dashboard.py:542
+#: manaradix/ui/pages/triggers.py:313
+msgid "never"
+msgstr "niciodată"
+
+#: manaradix/module.py:918 manaradix/ui/pages/dashboard.py:544
+#: manaradix/ui/pages/triggers.py:316
+#, python-format
+msgid "%s (%s)"
+msgstr " %s (%s)"
+
+#: manaradix/module.py:976
+msgid "The manaradix D-Bus service is running."
+msgstr "Serviciul D-Bus manaradix rulează."
+
+#: manaradix/module.py:980
+msgid ""
+"The manaradix D-Bus service is not running; it starts automatically on first "
+"use."
+msgstr ""
+"Serviciul D-Bus manaradix nu rulează; acesta pornește automat la prima "
+"utilizare."
+
+#: manaradix/module.py:999
+msgid "The manaradix tray applet is running."
+msgstr "Apletul din tavă Manaradix rulează."
+
+#: manaradix/module.py:1003
+msgid ""
+"The manaradix tray applet is not running; it starts automatically at login."
+msgstr ""
+"Apletul din zona de notificare „manaradix” nu rulează; acesta pornește "
+"automat la autentificare."
+
+#: manaradix/module.py:1051
+#, python-format
+msgid "Status: %s"
+msgstr "Stare: %s"
+
+#: manaradix/module.py:1053
+#, python-format
+msgid "Last started: %s"
+msgstr "Ultima pornire: %s"
+
+#: manaradix/module.py:1055
+#, python-format
+msgid "Last finished: %s"
+msgstr "Ultima finalizare: %s"
+
+#: manaradix/module.py:1057
+#, python-format
+msgid "Last error: %s"
+msgstr "Ultima eroare: %s"
+
+#: manaradix/module.py:1068
+msgid "No usage data available. Run 'manaradix usage collect' first."
+msgstr ""
+"Nu sunt disponibile date de utilizare. Executați mai întâi „manaradix usage "
+"collect”."
+
+#: manaradix/module.py:1071
+msgid "Snapshot disk usage (last collected):"
+msgstr "Utilizarea discului la momentul instantaneului (ultima colectare):"
+
+#: manaradix/module.py:1106
+#, python-format
+msgid "ID:          %s"
+msgstr "ID:    %s"
+
+#: manaradix/module.py:1107
+#, python-format
+msgid "Subvolume:   %s"
+msgstr "Subvolum:    %s"
+
+#: manaradix/module.py:1108
+#, python-format
+msgid "Path:        %s"
+msgstr "Cale:    %s"
+
+#: manaradix/module.py:1109
+#, python-format
+msgid "Date:        %s"
+msgstr "Data:    %s"
+
+#: manaradix/module.py:1110
+#, python-format
+msgid "Type:        %s"
+msgstr "Tip:    %s"
+
+#: manaradix/module.py:1111
+#, python-format
+msgid "Read-only:   %s"
+msgstr "Doar citire:    %s"
+
+#: manaradix/module.py:1112
+#, python-format
+msgid "Schedule:    %s"
+msgstr "Programa:    %s"
+
+#: manaradix/module.py:1113
+#, python-format
+msgid "Description: %s"
+msgstr "Descriere:    %s"
+
+#: manaradix/utils/pkexec.py:152
+#, python-format
+msgid ""
+"error: %s not found. Install polkit to use privileged manaradix commands."
+msgstr ""
+"eroare: %s nu a fost găsit. Instalați polkit pentru a utiliza comenzi "
+"manaradix privilegiate."
+
+#: manaradix/utils/pkexec.py:158
+#, python-format
+msgid "error: pkexec failed: %s"
+msgstr "eroare: pkexec a eșuat: %s"
+
+#: manaradix/core/health.py:175
+#, python-format
+msgid "Disk space critical on %s"
+msgstr "Spațiu pe disc critic pe %s"
+
+#: manaradix/core/health.py:177
+#, python-format
+msgid "%(percent)d%% of %(total)s used, only %(free)s free"
+msgstr "%(percent)d%% %(total)s utilizat, doar %(free)s liber"
+
+#: manaradix/core/health.py:180
+#, python-format
+msgid "Disk space low on %s"
+msgstr "Spațiu pe disc insuficient pe %s"
+
+#: manaradix/core/health.py:182
+#, python-format
+msgid "%(percent)d%% of %(total)s used, %(free)s free"
+msgstr " %(percent)d %% din %(total)s utilizat, %(free)s liber"
+
+#: manaradix/core/health.py:191
+msgid "Free some space, or let the retention profile prune old snapshots."
+msgstr ""
+"Eliberează ceva spațiu sau lasă profilul de retenție să elimine "
+"instantaneele vechi."
+
+#: manaradix/core/health.py:224
+#, python-format
+msgid "Data integrity errors on %s"
+msgstr "Erori de integritate a datelor pe %s"
+
+#: manaradix/core/health.py:226
+#, python-format
+msgid ""
+"%(corruption)d corruption, %(generation)d generation errors recorded by "
+"btrfs."
+msgstr ""
+"%(corruption)d corupere, %(generation)d erori de generație înregistrate de "
+"btrfs."
+
+#: manaradix/core/health.py:230
+msgid "Check the device and restore from the newest good snapshot."
+msgstr ""
+"Verifică dispozitivul și restaurează-l din cel mai recent instantaneu valid."
+
+#: manaradix/core/health.py:240
+#, python-format
+msgid "IO errors on %s"
+msgstr "Erori I/O pe %s"
+
+#: manaradix/core/health.py:242
+#, python-format
+msgid ""
+"%(write)d write, %(read)d read, %(flush)d flush errors recorded by btrfs."
+msgstr ""
+"%(write)d scrieri, %(read)d citiri, %(flush)d ștergeri de erori înregistrate "
+"de btrfs."
+
+#: manaradix/core/health.py:247
+msgid "Inspect the device, cabling, and enclosure."
+msgstr "Inspectați dispozitivul, cablajul și carcasa."
+
+#: manaradix/core/health.py:258
+#, python-format
+msgid "SMART health failing on %s"
+msgstr "Starea de sănătate SMART eșuează pe %s"
+
+#: manaradix/core/health.py:259
+msgid "The drive reports an imminent failure.  Back up your data now."
+msgstr ""
+"Unitatea raportează o defecțiune iminentă. Faceți o copie de rezervă a "
+"datelor acum."
+
+#: manaradix/core/health.py:261
+msgid "Replace the drive as soon as possible."
+msgstr "Înlocuiește unitatea cât mai curând posibil."
+
+#: manaradix/core/health.py:271
+#, python-format
+msgid "Drive running hot on %s"
+msgstr "Unitatea se supraîncălzește pe %s"
+
+#: manaradix/core/health.py:272
+#, python-format
+msgid "The drive is at %(temp)d °C."
+msgstr "Unitatea se află la %(temp)d °C."
+
+#: manaradix/core/health.py:275
+msgid "Check airflow and cooling."
+msgstr "Verificați fluxul de aer și răcirea."
+
+#: manaradix/core/health.py:305
+msgid "Scrub found errors"
+msgstr "Scrub a găsit erori"
+
+#: manaradix/core/health.py:306
+#, python-format
+msgid "%d errors were found by the last scrub."
+msgstr "%d erori au fost găsite la ultima verificare."
+
+#: manaradix/core/health.py:307
+msgid "Run a new scrub and inspect the devices."
+msgstr "Rulează o nouă verificare și inspectează dispozitivele."
+
+#: manaradix/core/health.py:319
+msgid "Scrub appears stuck"
+msgstr "Funcția de derulare pare blocată"
+
+#: manaradix/core/health.py:321
+#, python-format
+msgid "The scrub has been running for more than %d hours."
+msgstr "Procesul de curățare rulează de mai bine de %d ore."
+
+#: manaradix/core/health.py:323
+msgid "Check the scrub progress in the GUI."
+msgstr ""
+"Verifică progresul operațiunii de verificare și reparare (scrub) în "
+"interfața grafică."
+
+#: manaradix/core/health.py:333
+msgid "No scrub recorded"
+msgstr "Nu s-a înregistrat nicio verificare și reparare (scrub)"
+
+#: manaradix/core/health.py:335
+msgid ""
+"No scrub run is recorded.  Regular scrubs catch bit-rot on long-lived "
+"servers."
+msgstr ""
+"Nu este înregistrată nicio rulare a procesului de verificare (scrub). "
+"Verificările periodice detectează degradarea datelor (bit-rot) pe serverele "
+"cu durată lungă de funcționare."
+
+#: manaradix/core/health.py:338
+msgid "Run a scrub now and schedule it regularly."
+msgstr "Rulează o curățare acum și programeaz-o să se execute periodic."
+
+#: manaradix/core/health.py:347
+msgid "Last scrub is stale"
+msgstr "Ultima verificare și curățare este blocată"
+
+#: manaradix/core/health.py:349
+#, python-format
+msgid "The last scrub is %d days old; run a new one."
+msgstr "Ultima curățare a fost făcută acum %d zile; rulează una nouă."
+
+#: manaradix/core/health.py:351
+msgid "Run a scrub now."
+msgstr "Rulează o curățare și verificare acum."
+
+#: manaradix/core/health.py:440
+#, python-format
+msgid "Too many %(tier)s snapshots on %(subvol)s"
+msgstr "Prea multe %(tier)s instantanee pe %(subvol)s"
+
+#: manaradix/core/health.py:444
+#, python-format
+msgid "%(count)d snapshots kept, retention caps at %(cap)d."
+msgstr "%(count)d instantanee păstrate, limite de retenție la %(cap)d."
+
+#: manaradix/core/health.py:446
+msgid "Delete the oldest ones, or adjust the retention on the Policies page."
+msgstr ""
+"Șterge-le pe cele mai vechi sau ajustează setările de păstrare în pagina "
+"Politici."
+
+#: manaradix/core/health.py:460
+#, python-format
+msgid "Too many snapshots on %s (kiosk)"
+msgstr "Prea multe instantanee pe %s (chioșc)"
+
+#: manaradix/core/health.py:462
+#, python-format
+msgid "Kiosk profiles keep at most %(max)d snapshots; %(count)d exist."
+msgstr ""
+"Profilurile de chioșc păstrează cel mult %(max)d de instantanee; %(count)d "
+"există."
+
+#: manaradix/core/health.py:465
+msgid "Delete the oldest snapshots and keep the last good state."
+msgstr "Șterge cele mai vechi instantanee și păstrează ultima stare validă."
+
+#: manaradix/core/health.py:479
+#, python-format
+msgid "Free space below %d%% on %s"
+msgstr "Spațiu liber sub %d%% pe %s"
+
+#: manaradix/core/health.py:483
+msgid "The kiosk is nearly full; new snapshots may fail."
+msgstr ""
+"Chioșcul este aproape plin; este posibil ca realizarea de noi instantanee să "
+"eșueze."
+
+#: manaradix/core/health.py:485
+msgid "Consider pausing the hourly and daily snapshot schedules."
+msgstr ""
+"Luați în considerare suspendarea programărilor pentru instantaneele orare și "
+"zilnice."
+
+#: manaradix/core/health.py:505
+#, python-format
+msgid "%(tier)s snapshots older than %(days)d days on %(subvol)s"
+msgstr "%(tier)s instantanee mai vechi de %(days)d zile pe %(subvol)s"
+
+#: manaradix/core/health.py:511
+#, python-format
+msgid "%(count)d snapshots, oldest from %(date)s."
+msgstr "%(count)d instantanee, cel mai vechi din %(date)s."
+
+#: manaradix/core/health.py:513
+msgid "Delete the old ones, or extend the retention policy."
+msgstr "Ștergeți-le pe cele vechi sau extindeți politica de retenție."
+
+#: manaradix/core/removal_safety.py:178
+#, python-format
+msgid "Snapshot removal may fail on %s"
+msgstr "Eliminarea instantaneului poate eșua pe %s"
+
+#: manaradix/core/removal_safety.py:180
+#, python-format
+msgid "Space for snapshot removal is running out on %s"
+msgstr "Spațiul pentru eliminarea instantaneului se epuizează pe %s"
+
+#: manaradix/core/removal_safety.py:189
+#, python-format
+msgid ""
+"Removing a snapshot needs free metadata space to merge it back into the "
+"filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
+"%(unallocated)s unallocated)."
+msgstr ""
+"Eliminarea unui snapshot necesită spațiu liber pentru metadate, în vederea "
+"reintegrării acestuia în sistemul de fișiere: aproximativ %(headroom)s "
+"disponibil (%(metadata_free)s metadate libere, %(unallocated)s nealocate)."
+
+#: manaradix/core/removal_safety.py:203
+msgid ""
+"Free space first: delete large files that no snapshot references, or run a "
+"filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
+"space."
+msgstr ""
+"Mai întâi eliberează spațiu: șterge fișierele mari la care nu face referire "
+"niciun snapshot sau rulează o operațiune de reechilibrare cu filtru (`btrfs "
+"balance start -dusage=5`) pentru a recupera spațiul nealocat."
+
+#: manaradix/core/removal_safety.py:209
+msgid "Remove old snapshots now, while it is still possible."
+msgstr "Ștergeți instantaneele vechi acum, cât încă mai este posibil."
+
+#: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
+msgid "Boot snapshots are not available: the root filesystem is not btrfs."
+msgstr ""
+"Instantaneele de boot nu sunt disponibile: sistemul de fișiere rădăcină nu "
+"este btrfs."
+
+#: manaradix/core/setup_wizard.py:185 manaradix/ui/pages/setup.py:208
+#: manaradix/ui/pages/setup.py:232
+msgid "Not available on this system"
+msgstr "Nu este disponibil pe acest sistem"
+
+#: manaradix/core/setup_wizard.py:211
+msgid ""
+"The GRUB recovery menu is not available: it needs a btrfs root filesystem "
+"and GRUB."
+msgstr ""
+"Meniul de recuperare GRUB nu este disponibil: acesta necesită un sistem de "
+"fișiere rădăcină de tip btrfs și GRUB."
+
+#: manaradix/core/setup_wizard.py:217
+msgid ""
+"Pre-upgrade snapshots are not available: the root filesystem is not btrfs."
+msgstr ""
+"Instantaneele de dinaintea actualizării nu sunt disponibile: sistemul de "
+"fișiere rădăcină nu este btrfs."
+
+#: manaradix/core/setup_wizard.py:258
+#, python-format
+msgid "Unknown setup profile: %s"
+msgstr "Profil de configurare necunoscut: %s"
+
+#: manaradix/core/setup_wizard.py:270
+#, python-format
+msgid ""
+"The %s profile does not apply to this system: no btrfs subvolume matches its "
+"policies."
+msgstr ""
+"Profilul %s nu se aplică acestui sistem: niciun subvolum btrfs nu corespunde "
+"politicilor sale."
+
+#: manaradix/core/template_strings.py:18
+msgid "Desktop workstation"
+msgstr "Stație de lucru desktop"
+
+#: manaradix/core/template_strings.py:20
+msgid ""
+"Daily and weekly snapshots with a boot-time recovery point, plus the GRUB "
+"recovery menu — suited for a graphical workstation."
+msgstr ""
+"Instantanee zilnice și săptămânale cu un punct de recuperare la momentul "
+"pornirii, plus meniul de recuperare GRUB — potrivite pentru o stație de "
+"lucru grafică."
+
+#: manaradix/core/template_strings.py:23
+msgid "Server"
+msgstr "Server"
+
+#: manaradix/core/template_strings.py:25
+msgid ""
+"Frequent hourly snapshots with long retention, extra coverage for data "
+"subvolumes, a boot-time recovery point and the GRUB recovery menu."
+msgstr ""
+"Instantanee orare frecvente cu perioadă lungă de păstrare, acoperire "
+"suplimentară pentru subvolumele de date, un punct de recuperare la pornire "
+"și meniul de recuperare GRUB."
+
+#: manaradix/core/template_strings.py:28
+msgid "Kiosk"
+msgstr "Chioşc"
+
+#: manaradix/core/template_strings.py:30
+msgid ""
+"Minimal setup for a single-purpose device: a snapshot at every boot with the "
+"GRUB recovery menu, no periodic snapshots."
+msgstr ""
+"Configurație minimală pentru un dispozitiv cu un singur scop: o instantanee "
+"la fiecare pornire, prin intermediul meniului de recuperare GRUB; fără "
+"instantanee periodice."
+
+#: manaradix/dbus/service.py:95
+#, python-format
+msgid "Unknown method: %s"
+msgstr "Metodă necunoscută: %s"
+
+#: manaradix/dbus/service.py:101
+#, python-format
+msgid "Unhandled method: %s"
+msgstr "Metodă negestionată: %s"
+
+#: manaradix/dbus/service.py:125
+#, python-format
+msgid "Snapshot not found: %s"
+msgstr "Instantaneu negăsit: %s"
+
+#: manaradix/dbus/service.py:135
+#, python-format
+msgid "Invalid snapshot type: %s"
+msgstr "Tip de instantaneu nevalid: %s"
+
+#: manaradix/dbus/wire.py:1048
+msgid "error: 'manaradix dbus serve' must run as root (system service)."
+msgstr ""
+"eroare: „manaradix dbus serve” trebuie să ruleze ca root (serviciu de "
+"sistem)."
+
+#: manaradix/dbus/wire.py:1064
+msgid "error: the manaradix D-Bus service is already running."
+msgstr "eroare: serviciul D-Bus manaradix rulează deja."
+
+#: manaradix/tray/app.py:365
+#, python-format
+msgid "Manaradix: %d issue(s)"
+msgstr "Manaradix: %d problemă/probleme"
+
+#: manaradix/tray/app.py:369
+msgid "Manaradix"
+msgstr "Manaradix"
+
+#: manaradix/tray/app.py:369
+msgid "No issues found"
+msgstr "Nu au fost găsite probleme"
+
+#: manaradix/tray/app.py:384 manaradix/tray/app.py:410
+#: manaradix/tray/dbus_menu.py:64
+msgid "Open manaradix"
+msgstr "Deschide manaradix"
+
+#: manaradix/tray/app.py:407 manaradix/ui/pages/about.py:69
+msgid "Btrfs snapshot, subvolume, and filesystem management utility for Linux"
+msgstr ""
+"Utilitar pentru gestionarea snapshot-urilor, subvolumelor și sistemelor de "
+"fișiere Btrfs pe Linux"
+
+#: manaradix/tray/dbus_menu.py:70
+msgid "Check now"
+msgstr "Verifică acum"
+
+#: manaradix/tray/dbus_menu.py:75 manaradix/ui/pages/about.py:38
+#: manaradix/ui/pages/about.py:63
+msgid "About"
+msgstr "Despre"
+
+#: manaradix/tray/dbus_menu.py:86
+msgid "Quit"
+msgstr "Ieșire"
+
+#: manaradix/ui/renderer.py:359 manaradix/ui/renderer.py:421
+msgid "(no data)"
+msgstr "(fără date)"
+
+#: manaradix/ui/pages/about.py:27
+msgid ""
+"Manaradix is free software: you can redistribute it and/or modify it under "
+"the terms of the GNU General Public License as published by the Free "
+"Software Foundation, either version 2 of the License, or (at your option) "
+"any later version."
+msgstr ""
+"Manaradix este un program liber: îl puteți redistribui și/sau modifica în "
+"conformitate cu termenii Licenței Publice Generale GNU, așa cum a fost "
+"publicată de Free Software Foundation, fie versiunea 2 a Licenței, fie (la "
+"alegerea dumneavoastră) orice versiune ulterioară."
+
+#: manaradix/ui/pages/about.py:75
+#, python-format
+msgid "Version: %s"
+msgstr "Versiune: %s"
+
+#: manaradix/ui/pages/about.py:79
+#, python-format
+msgid "Author: %s"
+msgstr "Autor: %s"
+
+#: manaradix/ui/pages/about.py:83
+#, python-format
+msgid "Email: %s"
+msgstr "E-mail: %s"
+
+#: manaradix/ui/pages/about.py:87
+#, python-format
+msgid "Copyright: %s"
+msgstr "Drepturi de autor: %s"
+
+#: manaradix/ui/pages/about.py:91
+#, python-format
+msgid "License: %s"
+msgstr "Licenţă: %s"
+
+#: manaradix/ui/pages/about.py:95
+#, python-format
+msgid "Website: %s"
+msgstr "Sit Internet: %s"
+
+#: manaradix/ui/pages/about.py:100
+msgid "License"
+msgstr "Licenţă"
+
+#: manaradix/ui/pages/dashboard.py:54
+msgid "Dashboard"
+msgstr "Bord"
+
+#: manaradix/ui/pages/dashboard.py:114 manaradix/ui/pages/dashboard.py:138
+#: manaradix/ui/pages/dashboard.py:154
+msgid "Physical Disks"
+msgstr "Discuri fizice"
+
+#: manaradix/ui/pages/dashboard.py:117
+msgid "No physical disks found."
+msgstr "Nu au fost găsite discuri fizice."
+
+#: manaradix/ui/pages/dashboard.py:144
+msgid "Physical Disk"
+msgstr "Disc fizic"
+
+#: manaradix/ui/pages/dashboard.py:166 manaradix/ui/pages/dashboard.py:223
+#: manaradix/ui/pages/dashboard.py:243
+msgid "Btrfs Filesystems"
+msgstr "Sisteme de fișiere Btrfs"
+
+#: manaradix/ui/pages/dashboard.py:170
+msgid "No btrfs filesystems found."
+msgstr "Nu au fost găsite sisteme de fișiere btrfs."
+
+#: manaradix/ui/pages/dashboard.py:229 manaradix/ui/pages/dashboard.py:298
+msgid "Filesystem"
+msgstr "Sistem de fișiere"
+
+#: manaradix/ui/pages/dashboard.py:306
+msgid "Internal Filesystem Usage"
+msgstr "Utilizarea sistemului de fișiere intern"
+
+#: manaradix/ui/pages/dashboard.py:321
+msgid "Data"
+msgstr "Date"
+
+#: manaradix/ui/pages/dashboard.py:322
+msgid "Metadata"
+msgstr "Metadata"
+
+#: manaradix/ui/pages/dashboard.py:323
+msgid "System"
+msgstr "Sistem"
+
+#: manaradix/ui/pages/dashboard.py:337
+msgid "Allocated, unused"
+msgstr "Alocat, neutilizat"
+
+#: manaradix/ui/pages/dashboard.py:345
+msgid "Unallocated"
+msgstr "Nealocat"
+
+#: manaradix/ui/pages/dashboard.py:377
+msgid "Collecting usage data..."
+msgstr "Colectarea datelor de utilizare..."
+
+#: manaradix/ui/pages/dashboard.py:379
+#, python-format
+msgid "Last updated: %s"
+msgstr "Ultima actualizare: %s"
+
+#: manaradix/ui/pages/dashboard.py:383
+#, python-format
+msgid "Last collection failed: %s"
+msgstr "Ultima colectare a eșuat: %s"
+
+#: manaradix/ui/pages/dashboard.py:385
+msgid "No usage data collected yet"
+msgstr "Încă nu au fost colectate date privind utilizarea"
+
+#: manaradix/ui/pages/dashboard.py:408
+msgid "Snapshot Usage"
+msgstr "Utilizarea instantaneelor"
+
+#: manaradix/ui/pages/dashboard.py:420
+msgid "Force Usage Data Update"
+msgstr "Actualizare forțată a datelor de utilizare"
+
+#: manaradix/ui/pages/dashboard.py:430 manaradix/ui/pages/dashboard.py:438
+msgid "Recent Snapshots"
+msgstr "Instantanee recente"
+
+#: manaradix/ui/pages/dashboard.py:433
+msgid "No snapshots yet."
+msgstr "Încă nu există instantanee."
+
+#: manaradix/ui/pages/dashboard.py:469 manaradix/ui/pages/dashboard.py:476
+msgid "Active Policies"
+msgstr "Politici active"
+
+#: manaradix/ui/pages/dashboard.py:472
+msgid "No active policies."
+msgstr "Nicio politică activă."
+
+#: manaradix/ui/pages/dashboard.py:517
+msgid "Activity Status"
+msgstr "Stare activitate"
+
+#: manaradix/ui/pages/dashboard.py:550
+msgid "Quick Actions"
+msgstr "Acțiuni rapide"
+
+#: manaradix/ui/pages/dashboard.py:557
+msgid "Create Snapshot"
+msgstr "Creează instantaneu"
+
+#: manaradix/ui/pages/dashboard.py:562 manaradix/ui/pages/settings.py:164
+msgid "Start Scrub"
+msgstr "Începe curățarea"
+
+#: manaradix/ui/pages/dashboard.py:567 manaradix/ui/pages/triggers.py:238
+msgid "Refresh"
+msgstr "Reîmprospătare"
+
+#: manaradix/ui/pages/dashboard.py:676
+#, python-format
+msgid "%s (property)"
+msgstr "%s (proprietate)"
+
+#: manaradix/ui/pages/dashboard.py:677
+msgid "off"
+msgstr "oprit"
+
+#: manaradix/ui/pages/dashboard.py:696
+#, python-format
+msgid "%d (+%d snapshots)"
+msgstr "%d (+%d instantanee)"
+
+#: manaradix/ui/pages/policies.py:31 manaradix/ui/pages/setup.py:36
+msgid "Hourly"
+msgstr "Orar"
+
+#: manaradix/ui/pages/policies.py:32 manaradix/ui/pages/setup.py:37
+msgid "Daily"
+msgstr "Cotidian"
+
+#: manaradix/ui/pages/policies.py:33 manaradix/ui/pages/setup.py:38
+msgid "Weekly"
+msgstr "Săptămînal"
+
+#: manaradix/ui/pages/policies.py:34 manaradix/ui/pages/setup.py:39
+msgid "Monthly"
+msgstr "Lunar"
+
+#: manaradix/ui/pages/policies.py:35 manaradix/ui/pages/setup.py:40
+msgid "Boot"
+msgstr "Demaraj"
+
+#: manaradix/ui/pages/policies.py:39
+msgid "Keep hourly"
+msgstr "Păstrează pe ore"
+
+#: manaradix/ui/pages/policies.py:40
+msgid "Keep daily"
+msgstr "Păstrează zilnic"
+
+#: manaradix/ui/pages/policies.py:41
+msgid "Keep weekly"
+msgstr "Păstrează săptămânal"
+
+#: manaradix/ui/pages/policies.py:42
+msgid "Keep monthly"
+msgstr "Păstrează lunar"
+
+#: manaradix/ui/pages/policies.py:43
+msgid "Keep boot"
+msgstr "Păstrează boot-ul"
+
+#: manaradix/ui/pages/policies.py:44
+msgid "Keep pre-upgrade"
+msgstr "Păstrează înainte de actualizare"
+
+#: manaradix/ui/pages/policies.py:52
+msgid "Policies"
+msgstr "Politici"
+
+#: manaradix/ui/pages/policies.py:77 manaradix/ui/pages/policies.py:82
+msgid "Configured Policies"
+msgstr "Politici configurate"
+
+#: manaradix/ui/pages/policies.py:78
+msgid "No policies configured."
+msgstr "Nu sunt configurate politici."
+
+#: manaradix/ui/pages/policies.py:116 manaradix/ui/pages/policies.py:121
+msgid "Add Policy"
+msgstr "Adaugă politică"
+
+#: manaradix/ui/pages/policies.py:118
+msgid "Subvolume path"
+msgstr "Cale subvolum"
+
+#: manaradix/ui/pages/policies.py:136
+#, python-format
+msgid "On %s"
+msgstr "Pe %s"
+
+#: manaradix/ui/pages/policies.py:158
+#, python-format
+msgid "Edit Policy: %s"
+msgstr "Editare politică: %s"
+
+#: manaradix/ui/pages/policies.py:162 manaradix/ui/pages/setup.py:230
+msgid "Enabled"
+msgstr "Activat"
+
+#: manaradix/ui/pages/policies.py:170
+msgid "Apply Policy"
+msgstr "Aplică politica"
+
+#: manaradix/ui/pages/policies.py:175
+msgid "Dry-Run Preview"
+msgstr "Previzualizare simulare"
+
+#: manaradix/ui/pages/policies.py:180
+msgid "Remove Policy"
+msgstr "Elimină politica"
+
+#: manaradix/ui/pages/policies.py:196 manaradix/ui/pages/policies.py:201
+msgid "systemd Units"
+msgstr "Unități systemd"
+
+#: manaradix/ui/pages/policies.py:197
+msgid "No units installed."
+msgstr "Nicio unitate instalată."
+
+#: manaradix/ui/pages/settings.py:26
+msgid "Settings"
+msgstr "Configurări"
+
+#: manaradix/ui/pages/settings.py:55
+msgid "Global Configuration"
+msgstr "Configurare globală"
+
+#: manaradix/ui/pages/settings.py:60
+msgid "Default subvolume"
+msgstr "Subvolum implicit"
+
+#: manaradix/ui/pages/settings.py:65 manaradix/ui/pages/setup.py:224
+msgid "Snapshot directory"
+msgstr "Director de instantanee"
+
+#: manaradix/ui/pages/settings.py:70 manaradix/ui/pages/setup.py:228
+msgid "Boot-from-snapshot (GRUB menu)"
+msgstr "Boot-of-snapshot (meniul GRUB)"
+
+#: manaradix/ui/pages/settings.py:76
+msgid "Snapshot / before system upgrades"
+msgstr "Instantaneu / înainte de actualizările sistemului"
+
+#: manaradix/ui/pages/settings.py:82
+msgid "Save Settings"
+msgstr "Salvează setările"
+
+#: manaradix/ui/pages/settings.py:99
+msgid "Compression"
+msgstr "Comprimare"
+
+#: manaradix/ui/pages/settings.py:104
+#, python-format
+msgid "Compression for %s: %s"
+msgstr "Comprimarea %s: %s"
+
+#: manaradix/ui/pages/settings.py:108
+msgid "Algorithm"
+msgstr "Algoritm"
+
+#: manaradix/ui/pages/settings.py:114
+msgid "Apply Compression"
+msgstr "Aplică comprimare"
+
+#: manaradix/ui/pages/settings.py:128
+#, python-format
+msgid "running (%s/%s relocated)"
+msgstr "în funcțiune (%s/%s relocat)"
+
+#: manaradix/ui/pages/settings.py:134
+#, python-format
+msgid "running (%s extents, %s errors)"
+msgstr "în execuție (%s extinderi, %s erori)"
+
+#: manaradix/ui/pages/settings.py:136
+#, python-format
+msgid "errors: %s"
+msgstr "erori: %s"
+
+#: manaradix/ui/pages/settings.py:141
+msgid "Filesystem Maintenance"
+msgstr "Întreținerea sistemului de fișiere"
+
+#: manaradix/ui/pages/settings.py:146
+#, python-format
+msgid "Balance: %s"
+msgstr "Echilibru: %s"
+
+#: manaradix/ui/pages/settings.py:150
+msgid "Start Balance"
+msgstr "Începe echilibrarea"
+
+#: manaradix/ui/pages/settings.py:155
+msgid "Cancel Balance"
+msgstr "Oprește echilibrarea"
+
+#: manaradix/ui/pages/settings.py:160
+#, python-format
+msgid "Scrub: %s"
+msgstr "Curățare: %s"
+
+#: manaradix/ui/pages/settings.py:169
+msgid "Cancel Scrub"
+msgstr "Anulează curățarea"
+
+#: manaradix/ui/pages/settings.py:174
+msgid "Defragment /"
+msgstr "Defragmentare /"
+
+#: manaradix/ui/pages/settings.py:185
+msgid "GRUB Boot Menu"
+msgstr "Meniul de pornire GRUB"
+
+#: manaradix/ui/pages/settings.py:190
+#, python-format
+msgid "GRUB snapshot script: %s"
+msgstr "Script pentru instantanee GRUB: %s"
+
+#: manaradix/ui/pages/settings.py:194
+msgid "Install GRUB Script"
+msgstr "Script de instalare GRUB"
+
+#: manaradix/ui/pages/settings.py:199
+msgid "Remove GRUB Script"
+msgstr "Elimină scriptul GRUB"
+
+#: manaradix/ui/pages/settings.py:204
+msgid "Update GRUB Config"
+msgstr "Actualizare configurație GRUB"
+
+#: manaradix/ui/pages/setup.py:48 manaradix/ui/pages/setup.py:86
+#: manaradix/ui/pages/setup.py:100
+msgid "Setup Wizard"
+msgstr "Asistent de configurare"
+
+#: manaradix/ui/pages/setup.py:67
+msgid "Setup Skipped"
+msgstr "Configurare omisă"
+
+#: manaradix/ui/pages/setup.py:72
+msgid ""
+"You can configure snapshots and policies later from the Policies and "
+"Settings pages."
+msgstr ""
+"Puteți configura instantanee și politici ulterior, din paginile Politici și "
+"Setări."
+
+#: manaradix/ui/pages/setup.py:105
+msgid ""
+"No btrfs filesystem was found on this system. Manaradix only manages btrfs "
+"storage, so there is nothing to set up here."
+msgstr ""
+"Pe acest sistem nu a fost găsit niciun sistem de fișiere btrfs. Manaradix "
+"gestionează exclusiv stocarea btrfs, așadar nu există nimic de configurat "
+"aici."
+
+#: manaradix/ui/pages/setup.py:121
+msgid ""
+"No snapshots or snapshot policies are configured yet. Choose a setup profile "
+"for this system and apply it:"
+msgstr ""
+"Nu sunt încă configurate instantanee sau politici de instantanee. Alegeți un "
+"profil de configurare pentru acest sistem și aplicați-l:"
+
+#: manaradix/ui/pages/setup.py:127
+msgid "Profile"
+msgstr "Profil"
+
+#: manaradix/ui/pages/setup.py:139
+msgid "Setup Plan"
+msgstr "Plan de configurare"
+
+#: manaradix/ui/pages/setup.py:190
+msgid "Apply Setup"
+msgstr "Aplică configurarea"
+
+#: manaradix/ui/pages/setup.py:195
+msgid "Skip"
+msgstr "Omite"
+
+#: manaradix/ui/pages/setup.py:198 manaradix/ui/pages/snapshots.py:95
+#: manaradix/ui/pages/triggers.py:224
+msgid "Actions"
+msgstr "Acțiuni"
+
+#: manaradix/ui/pages/setup.py:206
+#, python-format
+msgid "Subvolume: %s"
+msgstr "Subvolum: %s"
+
+#: manaradix/ui/pages/setup.py:217
+msgid "Retention"
+msgstr "Retenţie"
+
+#: manaradix/ui/pages/setup.py:241
+msgid "Setup Failed"
+msgstr "Configurarea a eșuat"
+
+#: manaradix/ui/pages/setup.py:245
+#, python-format
+msgid "The setup could not be applied: %s"
+msgstr "Configurarea nu a putut fi aplicată: %s"
+
+#: manaradix/ui/pages/setup.py:255
+msgid "The setup is now in place:"
+msgstr "Cadrul este acum pregătit:"
+
+#: manaradix/ui/pages/setup.py:268
+#, python-format
+msgid "Subvolume: %s — %s (retention: %s)"
+msgstr "Subvolum: %s — %s (retenție: %s)"
+
+#: manaradix/ui/pages/setup.py:274
+#, python-format
+msgid "GRUB recovery menu: %s"
+msgstr "Meniu de recuperare GRUB: %s"
+
+#: manaradix/ui/pages/setup.py:278
+msgid "Setup Applied"
+msgstr "Configurare aplicată"
+
+#: manaradix/ui/pages/snapshots.py:36 manaradix/ui/pages/snapshots.py:134
+msgid "Snapshots"
+msgstr "Instantanee"
+
+#: manaradix/ui/pages/snapshots.py:62
+msgid "Error"
+msgstr "Eroare"
+
+#: manaradix/ui/pages/snapshots.py:66
+#, python-format
+msgid "Error: %s"
+msgstr "Eroare: %s"
+
+#: manaradix/ui/pages/snapshots.py:86
+#, python-format
+msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
+msgstr ""
+"Instantaneul %s nu a fost șters. Selectați din nou Ștergere pentru a încerca "
+"totuși."
+
+#: manaradix/ui/pages/snapshots.py:92
+msgid "Warning"
+msgstr "Avertizare"
+
+#: manaradix/ui/pages/snapshots.py:101
+msgid "Target"
+msgstr "Țintă"
+
+#: manaradix/ui/pages/snapshots.py:108
+msgid "Create Snapshot…"
+msgstr "Creați un instantaneu..."
+
+#: manaradix/ui/pages/snapshots.py:113
+msgid "Delete Selected"
+msgstr "Șterge elementele selectate"
+
+#: manaradix/ui/pages/snapshots.py:118
+msgid "Restore Selected"
+msgstr "Restabilește elementele selectate"
+
+#: manaradix/ui/pages/snapshots.py:123
+msgid "Browse Selected"
+msgstr "Răsfoiește elementele selectate"
+
+#: manaradix/ui/pages/snapshots.py:128
+msgid "Export Selected"
+msgstr "Exportă elementele selectate"
+
+#: manaradix/ui/pages/snapshots.py:159
+msgid "Delete"
+msgstr "Șterge"
+
+#: manaradix/ui/pages/snapshots.py:163
+msgid "Restore"
+msgstr "Restaurează"
+
+#: manaradix/ui/pages/snapshots.py:168
+msgid "Browse"
+msgstr "Răsfoiește"
+
+#: manaradix/ui/pages/snapshots.py:172
+msgid "Export"
+msgstr "Export"
+
+#: manaradix/ui/pages/snapshots.py:180
+msgid "Filters"
+msgstr "Filtre"
+
+#: manaradix/ui/pages/snapshots.py:184
+msgid "Subvolume"
+msgstr "Subvolum"
+
+#: manaradix/ui/pages/snapshots.py:191
+msgid "Type"
+msgstr "Tip"
+
+#: manaradix/ui/pages/snapshots.py:204
+#, python-format
+msgid "Snapshot Detail: %s"
+msgstr "Detalii instantaneu: %s"
+
+#: manaradix/ui/pages/snapshots.py:206
+#, python-format
+msgid "Path: %s"
+msgstr "Cale: %s"
+
+#: manaradix/ui/pages/snapshots.py:207
+#, python-format
+msgid "Date: %s"
+msgstr "Data: %s"
+
+#: manaradix/ui/pages/snapshots.py:208
+#, python-format
+msgid "Read-only: %s"
+msgstr "Doar citire: %s"
+
+#: manaradix/ui/pages/snapshots.py:211
+msgid "Update Description"
+msgstr "Actualizează descrierea"
+
+#: manaradix/ui/pages/snapshots.py:216
+msgid "New description"
+msgstr "Descriere nouă"
+
+#: manaradix/ui/pages/snapshots.py:276
+#, python-format
+msgid "Snapshot not found on disk: %s"
+msgstr "Instantaneul nu a fost găsit pe disc: %s"
+
+#: manaradix/ui/pages/triggers.py:43
+msgid "systemd service (boot)"
+msgstr "serviciu systemd (pornire)"
+
+#: manaradix/ui/pages/triggers.py:44
+msgid "systemd timer"
+msgstr "temporizator systemd"
+
+#: manaradix/ui/pages/triggers.py:51
+msgid "Triggers"
+msgstr "Declanșatori"
+
+#: manaradix/ui/pages/triggers.py:169
+msgid "script missing"
+msgstr "scriptul lipsește"
+
+#: manaradix/ui/pages/triggers.py:171
+msgid "enabled"
+msgstr "activat"
+
+#: manaradix/ui/pages/triggers.py:171
+msgid "disabled"
+msgstr "dezactivat"
+
+#: manaradix/ui/pages/triggers.py:180
+msgid "rpm file trigger"
+msgstr "declanșator de fișier RPM"
+
+#: manaradix/ui/pages/triggers.py:183
+msgid "next package update"
+msgstr "următoarea actualizare a pachetelor"
+
+#: manaradix/ui/pages/triggers.py:205
+msgid "No triggers are configured."
+msgstr "Nu sunt configurate declanșatoare."
+
+#: manaradix/ui/pages/triggers.py:212
+msgid ""
+"Select a trigger and use Enable/Disable. Schedules and retention are edited "
+"on the Policies tab."
+msgstr ""
+"Selectați un declanșator și utilizați opțiunea Activare/Dezactivare. "
+"Programele și retenția se modifică în fila Politici."
+
+#: manaradix/ui/pages/triggers.py:217
+msgid "Configured Triggers"
+msgstr "Declanșatoare configurate"
+
+#: manaradix/ui/pages/triggers.py:228
+msgid "Enable Selected"
+msgstr "Activează elementele selectate"
+
+#: manaradix/ui/pages/triggers.py:233
+msgid "Disable Selected"
+msgstr "Disable Selected"
+
+#: manaradix/ui/pages/triggers.py:323
+msgid "next boot"
+msgstr "următoarea pornire"
