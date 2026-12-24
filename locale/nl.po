@@ -6,14 +6,14 @@
 # Translators:
 # Dennis Holierhoek <dennis.hh@hotmail.com>, 2026
 # dragnadh, 2026
-# Marja van Waes, 2026
 # Yuri Chornoivan <yurchor@ukr.net>, 2026
+# Marja van Waes, 2026
 # Marc Laan, 2026
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: manaradix 0.2.2\n"
+"Project-Id-Version: manaradix 0.3.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-24 00:06+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
@@ -67,12 +67,13 @@ msgstr "Geen snapshot gevonden."
 #: manaradix/module.py:731
 #, python-format
 msgid "Warning: %s"
-msgstr ""
+msgstr "Waarschuwing: %s"
 
 #: manaradix/module.py:741
 #, python-format
 msgid "Not deleting snapshot %s; use --force to try anyway."
 msgstr ""
+"Snapshot wordt niet verwijderd %s; gebruik --force om het alsnog te proberen."
 
 #: manaradix/module.py:757
 #, python-format
@@ -505,12 +506,12 @@ msgstr "Verwijder de oudste, of verruim het bewaarbeleid."
 #: manaradix/core/removal_safety.py:179
 #, python-format
 msgid "Snapshot removal may fail on %s"
-msgstr ""
+msgstr "Snapshot verwijderen kan mislukken op %s"
 
 #: manaradix/core/removal_safety.py:181
 #, python-format
 msgid "Space for snapshot removal is running out on %s"
-msgstr ""
+msgstr "Ruimte om snapshot te verwijderen raakt op op %s"
 
 #: manaradix/core/removal_safety.py:190
 #, python-format
@@ -519,6 +520,10 @@ msgid ""
 "filesystem: about %(headroom)s left (%(metadata_free)s free metadata, "
 "%(unallocated)s unallocated)."
 msgstr ""
+"Voor het verwijderen van een snapshot is vrije meta-dataruimte vereist om "
+"deze terug te kunnen voegen in het bestandssysteem: er is ongeveer "
+"%(headroom)s over (%(metadata_free)s vrije metadata, %(unallocated)s niet-"
+"toegewezen)."
 
 #: manaradix/core/removal_safety.py:204
 msgid ""
@@ -526,10 +531,13 @@ msgid ""
 "filtered balance (btrfs balance start -dusage=5) to reclaim unallocated "
 "space."
 msgstr ""
+"Maak eerst ruimte vrij: verwijder grote bestanden waarnaar geen enkele "
+"snapshot verwijst, of voer een gefilterde 'balance'-operatie uit (btrfs "
+"balance start -dusage=5) om niet-toegewezen schijfruimte terug te winnen."
 
 #: manaradix/core/removal_safety.py:210
 msgid "Remove old snapshots now, while it is still possible."
-msgstr ""
+msgstr "Verwijders oude snapshots nu, nu het nog kan."
 
 #: manaradix/core/setup_wizard.py:179 manaradix/core/setup_wizard.py:205
 msgid "Boot snapshots are not available: the root filesystem is not btrfs."
@@ -684,12 +692,12 @@ msgid ""
 msgstr ""
 "Manaradix is ​​vrije software: u mag het verspreiden en/of aanpassen onder de "
 "voorwaarden van de GNU General Public License, zoals gepubliceerd door de "
-"Free Software Foundation; ofwel versie 3 van de licentie, of (naar uw keuze) "
+"Free Software Foundation; ofwel versie 3 van de Licentie, of (naar uw keuze) "
 "een latere versie."
 
 #: manaradix/ui/pages/about.py:82
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 #: manaradix/ui/pages/about.py:87
 #, python-format
@@ -712,11 +720,11 @@ msgstr "Licentie"
 
 #: manaradix/ui/pages/about.py:106
 msgid "GNU General Public License, version 3 or later (GPLv3+)"
-msgstr ""
+msgstr "GNU General Public License, versie 3 of later (GPLv3+)"
 
 #: manaradix/ui/pages/about.py:114
 msgid "Resources"
-msgstr ""
+msgstr "Bronnen"
 
 #: manaradix/ui/pages/about.py:119
 #, python-format
@@ -726,15 +734,15 @@ msgstr "Website: %s"
 #: manaradix/ui/pages/about.py:123
 #, python-format
 msgid "Report bugs: %s"
-msgstr ""
+msgstr "Meld fouten: %s"
 
 #: manaradix/ui/pages/about.py:127
 msgid "Manual: man manaradix"
-msgstr ""
+msgstr "Handleiding: man manaradix"
 
 #: manaradix/ui/pages/about.py:131
 msgid "Translations by the Mageia community."
-msgstr ""
+msgstr "Vertalingen door de Mageia-gemeenschap."
 
 #: manaradix/ui/pages/dashboard.py:54
 msgid "Dashboard"
@@ -784,11 +792,11 @@ msgstr "Systeem"
 
 #: manaradix/ui/pages/dashboard.py:337
 msgid "Allocated, unused"
-msgstr ""
+msgstr "Toegewezen, ongebruikt"
 
 #: manaradix/ui/pages/dashboard.py:345
 msgid "Unallocated"
-msgstr ""
+msgstr "Niet-toegewezen"
 
 #: manaradix/ui/pages/dashboard.py:377
 msgid "Collecting usage data..."
@@ -1182,10 +1190,12 @@ msgstr "Fout: %s"
 #, python-format
 msgid "Snapshot %s was not deleted. Choose Delete again to try anyway."
 msgstr ""
+"Snapshot %s is niet verwijderd. Kies nogmaals Verwijderen om het nog eens te "
+"proberen."
 
 #: manaradix/ui/pages/snapshots.py:92
 msgid "Warning"
-msgstr ""
+msgstr "Waarschuwing"
 
 #: manaradix/ui/pages/snapshots.py:101
 msgid "Target"
@@ -1213,19 +1223,19 @@ msgstr "Het geselecteerde exporteren"
 
 #: manaradix/ui/pages/snapshots.py:159
 msgid "Delete"
-msgstr ""
+msgstr "Verwijderen"
 
 #: manaradix/ui/pages/snapshots.py:163
 msgid "Restore"
-msgstr ""
+msgstr "Herstel"
 
 #: manaradix/ui/pages/snapshots.py:168
 msgid "Browse"
-msgstr ""
+msgstr "Bladeren"
 
 #: manaradix/ui/pages/snapshots.py:172
 msgid "Export"
-msgstr ""
+msgstr "Exporteren"
 
 #: manaradix/ui/pages/snapshots.py:180
 msgid "Filters"
@@ -1275,7 +1285,7 @@ msgstr "Snapshot niet gevonden op disk: %s"
 #: manaradix/ui/pages/snapshots.py:395
 #, python-format
 msgid "Snapshot %s no longer exists on %s"
-msgstr "Snapshot %s bestaat niet meer op %s"
+msgstr "Snapshot %s bestaat niet langer op %s"
 
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
@@ -1336,11 +1346,3 @@ msgstr "Selecteer Uitgeschakeld "
 #: manaradix/ui/pages/triggers.py:323
 msgid "next boot"
 msgstr "volgende opstart"
-
-#, python-format
-#~ msgid "Copyright: %s"
-#~ msgstr "Copyright: %s"
-
-#, python-format
-#~ msgid "License: %s"
-#~ msgstr "Licentie: %s"
