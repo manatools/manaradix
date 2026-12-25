@@ -11,7 +11,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: manaradix 0.3.1\n"
+"Project-Id-Version: manaradix 0.3.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-24 00:06+0100\n"
 "PO-Revision-Date: 2026-11-05 15:14+0000\n"
@@ -684,13 +684,14 @@ msgid ""
 "Software Foundation, either version 3 of the License, or (at your option) "
 "any later version."
 msgstr ""
-"Manaradix — свободное программное обеспечение: вы можете распространять и/"
-"или изменять его в соответствии с условиями лицензии GNU General Public "
-"License версии 3 или любой более поздней версии по вашему выбору."
+"Manaradix является свободным программным обеспечением: вы можете "
+"распространять его и/или изменять на условиях Стандартной общественной "
+"лицензии GNU (GPL), опубликованной Фондом свободного программного "
+"обеспечения, версии 3 или (на ваш выбор) любой более поздней версии."
 
 #: manaradix/ui/pages/about.py:82
 msgid "Details"
-msgstr ""
+msgstr "Подробности"
 
 #: manaradix/ui/pages/about.py:87
 #, python-format
@@ -713,11 +714,11 @@ msgstr "Лицензия"
 
 #: manaradix/ui/pages/about.py:106
 msgid "GNU General Public License, version 3 or later (GPLv3+)"
-msgstr ""
+msgstr "Стандартная общественная лицензия GNU версии 3 или новее (GPLv3+)"
 
 #: manaradix/ui/pages/about.py:114
 msgid "Resources"
-msgstr ""
+msgstr "Ресурсы"
 
 #: manaradix/ui/pages/about.py:119
 #, python-format
@@ -727,15 +728,15 @@ msgstr "Веб-сайт: %s"
 #: manaradix/ui/pages/about.py:123
 #, python-format
 msgid "Report bugs: %s"
-msgstr ""
+msgstr "Сообщить об ошибке: %s"
 
 #: manaradix/ui/pages/about.py:127
 msgid "Manual: man manaradix"
-msgstr ""
+msgstr "Руководство: man manaradix"
 
 #: manaradix/ui/pages/about.py:131
 msgid "Translations by the Mageia community."
-msgstr ""
+msgstr "Переводы выполнены сообществом Mageia."
 
 #: manaradix/ui/pages/dashboard.py:54
 msgid "Dashboard"
@@ -1278,7 +1279,7 @@ msgstr "Снимок не найден на диске: %s"
 #: manaradix/ui/pages/snapshots.py:395
 #, python-format
 msgid "Snapshot %s no longer exists on %s"
-msgstr "Снимок %s больше не существует на %s"
+msgstr "Снимок %s более не существует на %s"
 
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
@@ -1339,11 +1340,3 @@ msgstr "Отключить выбранное"
 #: manaradix/ui/pages/triggers.py:323
 msgid "next boot"
 msgstr "следующая загрузка"
-
-#, python-format
-#~ msgid "Copyright: %s"
-#~ msgstr "Авторские права: %s"
-
-#, python-format
-#~ msgid "License: %s"
-#~ msgstr "Лицензия: %s"
