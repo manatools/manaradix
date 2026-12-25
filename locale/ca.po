@@ -702,6 +702,10 @@ msgid ""
 "Software Foundation, either version 3 of the License, or (at your option) "
 "any later version."
 msgstr ""
+"El Manaradix és programari lliure: podeu redistribuir-lo i/o modificar-lo "
+"d'acord amb els termes de la Llicència Pública General GNU tal com l'ha "
+"publicada la Free Software Foundation, ja sigui la versió 3 de la Llicència "
+"o (a la vostra elecció) qualsevol versió posterior."
 
 #: manaradix/ui/pages/about.py:82
 msgid "Details"
@@ -728,11 +732,11 @@ msgstr "Llicència"
 
 #: manaradix/ui/pages/about.py:106
 msgid "GNU General Public License, version 3 or later (GPLv3+)"
-msgstr ""
+msgstr "Llicència Pública General GNU, versió 3 o posterior (GPLv3+)"
 
 #: manaradix/ui/pages/about.py:114
 msgid "Resources"
-msgstr ""
+msgstr "Recursos"
 
 #: manaradix/ui/pages/about.py:119
 #, python-format
@@ -742,15 +746,15 @@ msgstr "Lloc web: %s"
 #: manaradix/ui/pages/about.py:123
 #, python-format
 msgid "Report bugs: %s"
-msgstr ""
+msgstr "Informeu d'errors: %s"
 
 #: manaradix/ui/pages/about.py:127
 msgid "Manual: man manaradix"
-msgstr ""
+msgstr "Manual: man manaradix"
 
 #: manaradix/ui/pages/about.py:131
 msgid "Translations by the Mageia community."
-msgstr ""
+msgstr "Traduccions de la comunitat de Mageia."
 
 #: manaradix/ui/pages/dashboard.py:54
 msgid "Dashboard"
@@ -1294,7 +1298,7 @@ msgstr "No s'ha trobat la instantània al disc: %s"
 #: manaradix/ui/pages/snapshots.py:395
 #, python-format
 msgid "Snapshot %s no longer exists on %s"
-msgstr ""
+msgstr "La instantània %s ja no existeix a %s."
 
 #: manaradix/ui/pages/triggers.py:43
 msgid "systemd service (boot)"
